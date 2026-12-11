@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+{{!
+    @template local_berufsbildung/naechster_schritt
+
+    Der gemeinsame Baustein "Nächster Schritt", siehe output\naechster_schritt.
+
+    Context variables required for this template:
+    * ruhig - bool, nichts zu tun: nur Titel mit Haekchen
+    * ueberfaellig - bool, Titelzeile und Zeile rot
+    * titelzeile - string, nur ohne ruhig
+    * titel - string
+    * haszeile - bool
+    * zeile - string, Frist oder Erklaerung
+    * haskontext - bool
+    * kontext - string
+    * hasaktionen - bool
+    * aktionen - string, fertiges HTML der Schaltflaechen
+    * hasweitere - bool
+    * weitere - array of {text, zeile, aktionen}
+
+    Example context (json):
+    {
+        "ruhig": false,
+        "ueberfaellig": true,
+        "titelzeile": "Überfällig · 2",
+        "titel": "Entwürfe in Semester 2 abschliessen",
+        "haszeile": true,
+        "zeile": "seit 133 Tagen überfällig, Fr., 31.07.",
+        "haskontext": true,
+        "kontext": "Gerade im Einsatz «Diagnose», bis So., 03.01.",
+        "hasaktionen": true,
+        "aktionen": "<a class=\"btn btn-primary\" href=\"#\">Abschliessen</a>",
+        "hasweitere": true,
+        "weitere": [{"text": "Nachträge abschliessen", "zeile": "seit 98 Tagen überfällig, Fr., 04.09.",
+            "aktionen": "<a class=\"btn btn-outline-primary btn-sm\" href=\"#\">Abschliessen</a>"}]
+    }
+}}
+<div class="card local-berufsbildung-schritt">
+    <div class="card-body local-berufsbildung-schritt-inhalt">
+        <div class="local-berufsbildung-schritt-text">
+            {{#ruhig}}
+            <p class="d-flex align-items-center gap-2 mb-0">
+                <span class="text-success">{{#pix}} i/checkedcircle, core {{/pix}}</span><span>{{titel}}</span>
+            </p>
+            {{/ruhig}}
+            {{^ruhig}}
+            <p class="small fw-bold mb-1 {{#ueberfaellig}}text-danger-emphasis{{/ueberfaellig}}{{^ueberfaellig}}text-primary-emphasis{{/ueberfaellig}}">{{titelzeile}}</p>
+            <h3 class="h5 mb-1">{{titel}}</h3>
+            {{#haszeile}}<p class="mb-1{{#ueberfaellig}} text-danger-emphasis{{/ueberfaellig}}">{{zeile}}</p>{{/haszeile}}
+            {{/ruhig}}
+            {{#haskontext}}<p class="small text-muted mb-0{{#ruhig}} mt-1{{/ruhig}}">{{kontext}}</p>{{/haskontext}}
+        </div>
+        {{#hasaktionen}}<div class="local-berufsbildung-schritt-aktionen">{{{aktionen}}}</div>{{/hasaktionen}}
+    </div>
+    {{#hasweitere}}
+    <ul class="list-group list-group-flush">
+        {{#weitere}}
+        <li class="list-group-item local-berufsbildung-schritt-weitere">
+            <div class="local-berufsbildung-schritt-text">
+                <div class="fw-bold">{{text}}</div>
+                <div class="small text-danger-emphasis">{{zeile}}</div>
+            </div>
+            <div class="local-berufsbildung-schritt-aktionen">{{{aktionen}}}</div>
+        </li>
+        {{/weitere}}
+    </ul>
+    {{/hasweitere}}
+</div>

@@ -1664,3 +1664,32 @@
         padding: 0.5rem;
     }
 }
+
+/*
+ * Gemeinsamer Baustein "Naechster Schritt" (output\naechster_schritt, ab
+ * 2.3.0): Text links, Schaltflaechen rechts; ist die Spalte zu schmal,
+ * rutschen die Schaltflaechen unter den Text.
+ */
+.local-berufsbildung-schritt {
+    /* Ohne mb-3: eine Utility-Klasse liesse sich in engeren Spalten nicht mehr aufheben. */
+    margin-bottom: 1rem;
+}
+
+.local-berufsbildung-schritt-inhalt,
+.local-berufsbildung-schritt-weitere {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+}
+
+.local-berufsbildung-schritt-text {
+    flex: 1 1 18rem;
+    min-width: 0;
+}
+
+.local-berufsbildung-schritt-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}

@@ -38,6 +38,7 @@ use local_berufsbildung\output\faelligkeiten_liste;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\output\kompetenzraster;
 use local_berufsbildung\output\nachweis_liste;
+use local_berufsbildung\output\naechster_schritt;
 use local_berufsbildung\output\seitennavigation;
 use local_berufsbildung\output\semester_stepper;
 use local_berufsbildung\output\stationen_leiste;
@@ -160,40 +161,40 @@ if ($stand !== null) {
     if (!$istbeendet) {
         // Direktlinks zum Erfassen, pro registrierter Quelle, die eine
         // eigene Erfassung anbietet - siehe classes/nachweis/erfassbare_quelle.php.
-        // Das ist die einzige Handlung der Seite und steht deshalb als
-        // Primaerschaltflaeche oben rechts, nicht als graue Schaltflaeche
-        // im Lesefluss. Ein gestylter Link statt single_button(): der Weg
-        // dahin ist ein GET, und die Klasse des Buttons laesst sich hier
-        // direkt setzen, ohne dass sie auf dem umschliessenden Block-
-        // Element landet und zum vollflaechigen Balken wird.
+        // Seit 2.3.0 stehen sie nicht mehr in der Kopfkarte, sondern als
+        // Nebenschaltflaechen im Baustein "Nächster Schritt" darunter.
         $aktionen = $collector->get_erfassen_aktionen($lernendeid, $lernendeid);
-        if (!empty($aktionen)) {
-            echo html_writer::start_tag('div', ['class' => 'local-berufsbildung-herokarte-aktionen']);
-            foreach ($aktionen as $aktion) {
-                echo html_writer::start_tag('div', ['class' => 'local-berufsbildung-herokarte-aktion']);
-                echo html_writer::link(
-                    new moodle_url($aktion->url),
-                    $aktion->label,
-                    ['class' => 'btn btn-primary']
-                );
-                // Der Hinweis der Quelle, z.B. bis wann der naechste Eintrag
-                // faellig ist. Er steht unter der Schaltflaeche, zu der er
-                // gehoert - bei mehreren Quellen waere sonst nicht erkennbar,
-                // welche gemeint ist. Formuliert hat ihn die Quelle, dieses
-                // Plugin gibt ihn unveraendert aus (quelle_mit_hinweis).
-                if ($aktion->hinweis !== null) {
-                    echo html_writer::tag('p', $aktion->hinweis, ['class' => 'small text-muted mt-1 mb-0']);
-                }
-                echo html_writer::end_tag('div');
-            }
-            echo html_writer::end_tag('div');
-        }
     }
 
     echo html_writer::div(
         html_writer::div(ob_get_clean(), 'card-body local-berufsbildung-herokarte-body'),
         'card local-berufsbildung-herokarte mb-3'
     );
+
+    // Was als Naechstes ansteht, im gemeinsamen Baustein - derselbe wie auf
+    // dem Dashboard und in der Lerndokumentation. Nur die eigenen Aufgaben
+    // (wie im Kalender); die Erfassen-Links der Quellen daneben, ausser die
+    // Quelle steht schon als Aufgabe da.
+    if (!$istbeendet) {
+        $jetzt = time();
+        $eigene = array_values(array_filter(
+            $collector->get_faelligkeiten($lernendeid, $lernendeid),
+            static fn ($f): bool => $f->im_kalender_von(true)
+        ));
+        $ueberfaellige = array_filter($eigene, static fn ($f): bool => $f->ist_ueberfaellig($jetzt));
+        $gezeigt = !empty($ueberfaellige) ? $ueberfaellige : array_slice(array_filter(
+            $eigene,
+            static fn ($f): bool => !$f->ist_ueberfaellig($jetzt)
+        ), 0, 1);
+        $gezeigtequellen = array_flip(array_map(static fn ($f): string => $f->quellekey, $gezeigt));
+        $nebenaktionen = '';
+        foreach ($aktionen as $aktion) {
+            if (!isset($gezeigtequellen[$aktion->quellekey])) {
+                $nebenaktionen .= html_writer::link(new moodle_url($aktion->url), $aktion->label, ['class' => 'btn btn-outline-primary']);
+            }
+        }
+        echo naechster_schritt::fuer_faelligkeiten($eigene, $jetzt, $nebenaktionen);
+    }
 
     // Die Erfassen-Aktion einer Quelle mit Stationen, etwa die
     // Rueckmeldung zum Bildungsbericht, steht oben bei den Aufgaben und
