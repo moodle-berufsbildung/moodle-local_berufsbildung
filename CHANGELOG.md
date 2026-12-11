@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.3.0] — 2026-12-11
+
+Einheitlicher Auftritt aller Plugins der Berufsbildung.
+
+### Neu
+
+- **`output\status_ton`**: eine Sprache für den Stand eines Dokuments, für alle Plugins gleich. Vier Töne als ruhige Badges (helle Fläche, dunkle Schrift): grau (noch nicht fertig), blau (wartet auf jemand anderen oder läuft), grün (erledigt), rot (nur für überschrittene Fristen). Fachliche Markierungen wie Kompetenz-Codes oder die Marken im Kompetenzraster sind keine Status und bleiben, wie sie sind.
+- **`output\naechster_schritt`**: der gemeinsame Baustein «Nächster Schritt» (Template `naechster_schritt`). Weisser Kasten mit farbiger Zeile über dem Titel, Schaltflächen rechts, in schmalen Spalten darunter. Drei Zustände: etwas steht an, etwas ist überfällig (weitere kompakt darunter), nichts zu tun. `fuer_faelligkeiten()` baut ihn aus den eigenen Fälligkeiten.
+
+### Geändert
+
+- **Meine Lehre**: Die Kopfkarte zeigt nur noch Beruf, Semester und Einsatz. Darunter steht der neue Baustein mit der nächsten Aufgabe oder allem Überfälligen; die Erfassen-Schaltflächen der Quellen stehen darin als Nebenschaltflächen, ausser die Quelle steht schon als Aufgabe da.
+- **Meine Lernenden** und Stationen: «überfällig», Lücken, aufgelöste Lehrverträge und die Unterpunkte der Stationen in den ruhigen Tönen statt in kräftigen Farbflächen; überfällige Fristen in gedämpftem Rot.
+
 ## [2.2.0] — 2026-12-11
 
 ### Neu

@@ -190,7 +190,11 @@ if ($stand !== null) {
         $nebenaktionen = '';
         foreach ($aktionen as $aktion) {
             if (!isset($gezeigtequellen[$aktion->quellekey])) {
-                $nebenaktionen .= html_writer::link(new moodle_url($aktion->url), $aktion->label, ['class' => 'btn btn-outline-primary']);
+                $nebenaktionen .= html_writer::link(
+                    new moodle_url($aktion->url),
+                    $aktion->label,
+                    ['class' => 'btn btn-outline-primary']
+                );
             }
         }
         echo naechster_schritt::fuer_faelligkeiten($eigene, $jetzt, $nebenaktionen);

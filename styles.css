@@ -1676,7 +1676,8 @@
 }
 
 .local-berufsbildung-schritt-inhalt,
-.local-berufsbildung-schritt-weitere {
+.local-berufsbildung-schritt .local-berufsbildung-schritt-weitere {
+    /* Doppelte Klasse: Boost laedt nach dem Plugin und setzt .list-group-item auf block. */
     display: flex;
     flex-wrap: wrap;
     align-items: center;

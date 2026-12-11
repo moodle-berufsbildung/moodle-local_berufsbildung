@@ -45,8 +45,16 @@ final class naechster_schritt_test extends advanced_testcase {
      * @return faelligkeit
      */
     private function aufgabe(string $text, int $datum, ?string $aktion = null): faelligkeit {
-        return new faelligkeit('test', $text, $datum, 'https://example.org/', null, true,
-            faelligkeit::AUFGABE_LERNENDE, aktion: $aktion);
+        return new faelligkeit(
+            'test',
+            $text,
+            $datum,
+            'https://example.org/',
+            null,
+            true,
+            faelligkeit::AUFGABE_LERNENDE,
+            aktion: $aktion
+        );
     }
 
     public function test_ueberfaelliges_kommt_zuerst_und_vollstaendig(): void {
