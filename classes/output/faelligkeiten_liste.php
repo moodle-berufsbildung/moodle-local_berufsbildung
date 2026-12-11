@@ -60,7 +60,7 @@ final class faelligkeiten_liste {
                 new \moodle_url($zeile->url),
                 $beschreibung . html_writer::div(
                     $status,
-                    $zeile->ueberfaellig ? 'text-danger small' : 'text-muted small'
+                    $zeile->ueberfaellig ? status_ton::text_ueberfaellig() . ' small' : 'text-muted small'
                 ),
                 ['class' => 'list-group-item list-group-item-action']
             );

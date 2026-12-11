@@ -76,7 +76,7 @@ foreach ($eintraege as $eintrag) {
     if ((string) $eintrag->get('quelle') !== '') {
         $erfasst .= html_writer::empty_tag('br') . html_writer::span(
             get_string('aufloesung:quelle', 'local_berufsbildung', get_string('pluginname', (string) $eintrag->get('quelle'))),
-            'badge bg-secondary text-white'
+            'badge ' . \local_berufsbildung\output\status_ton::klassen(\local_berufsbildung\output\status_ton::OFFEN)
         );
     }
 

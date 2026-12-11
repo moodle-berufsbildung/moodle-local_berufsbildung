@@ -110,8 +110,8 @@
                         {{/hasaktion}}
                         {{#hasaktuelle}}
                             {{#aktuelle}}
-                                {{^hasaktion}}<span class="d-block">{{kurzbezeichnung}}: <span class="{{#istueberfaellig}}text-danger{{/istueberfaellig}}">{{statustext}}</span></span>{{/hasaktion}}
-                                {{#hasstand}}<span class="d-block small {{#istueberfaellig}}text-danger{{/istueberfaellig}}{{^istueberfaellig}}text-muted{{/istueberfaellig}} mt-1">{{stand}}</span>{{/hasstand}}
+                                {{^hasaktion}}<span class="d-block">{{kurzbezeichnung}}: <span class="{{#istueberfaellig}}text-danger-emphasis{{/istueberfaellig}}">{{statustext}}</span></span>{{/hasaktion}}
+                                {{#hasstand}}<span class="d-block small {{#istueberfaellig}}text-danger-emphasis{{/istueberfaellig}}{{^istueberfaellig}}text-muted{{/istueberfaellig}} mt-1">{{stand}}</span>{{/hasstand}}
                             {{/aktuelle}}
                         {{/hasaktuelle}}
                     </td>

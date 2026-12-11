@@ -121,7 +121,7 @@
                 <span class="d-block text-muted small">{{ausbildungsstand}}</span>
             {{/hatstand}}
             {{#hasaufloesung}}
-                <span class="badge bg-secondary text-white">{{aufloesungtext}}</span>
+                <span class="badge bg-secondary-subtle text-secondary-emphasis">{{aufloesungtext}}</span>
             {{/hasaufloesung}}
         </span>
         {{! Die Semesterleiste steht zwischen Name und Kennzahlen, nicht unter
@@ -160,12 +160,12 @@
         {{#hasstationenspalte}}
             <span class="local-berufsbildung-kachel-stationen">
                 {{#stationen}}
-                    <span class="local-berufsbildung-kachel-station bg-light border rounded{{#istueberfaellig}} border-danger{{/istueberfaellig}}" title="{{bezeichnung}} · {{statustext}}{{#hasstand}} · {{stand}}{{/hasstand}}">
+                    <span class="local-berufsbildung-kachel-station bg-light border rounded{{#istueberfaellig}} border-danger-subtle{{/istueberfaellig}}" title="{{bezeichnung}} · {{statustext}}{{#hasstand}} · {{stand}}{{/hasstand}}">
                         <span class="local-berufsbildung-station-punkt local-berufsbildung-station-punkt-klein border {{punktklasse}}" aria-hidden="true">
                             {{#hasicon}}<i class="icon fa {{icon}} fa-fw m-0"></i>{{/hasicon}}
                         </span>
                         <span class="local-berufsbildung-kachel-station-text">
-                            <span class="local-berufsbildung-kachel-station-titel">{{bezeichnung}} · <span class="{{#istueberfaellig}}text-danger{{/istueberfaellig}}">{{statustext}}</span></span>
+                            <span class="local-berufsbildung-kachel-station-titel">{{bezeichnung}} · <span class="{{#istueberfaellig}}text-danger-emphasis{{/istueberfaellig}}">{{statustext}}</span></span>
                             {{#hasstand}}<span class="local-berufsbildung-kachel-station-stand small text-muted">{{stand}}</span>{{/hasstand}}
                         </span>
                     </span>
@@ -179,7 +179,7 @@
             {{! Nur Überfälliges muss schon vor dem Aufklappen sichtbar sein;
                 künftige Fälligkeiten gehören in den Detailkontext. }}
             {{#hasueberfaellig}}
-                <span class="badge bg-danger text-white">
+                <span class="badge bg-danger-subtle text-danger-emphasis">
                     <i class="icon fa fa-exclamation-circle fa-fw" aria-hidden="true"></i>
                     {{#str}} faelligkeiten:ueberfaellig_anzahl, local_berufsbildung, {{anzahlueberfaellig}} {{/str}}
                 </span>
@@ -189,13 +189,13 @@
             {{! Erst bei einem Plan bis zum Lehrende gesetzt, dann aber eine
                 echte Luecke - deshalb in der Warnfarbe. }}
             {{#hasluecken}}
-                <span class="badge bg-warning text-dark" title="{{lueckentitel}}">
+                <span class="badge bg-warning-subtle text-warning-emphasis" title="{{lueckentitel}}">
                     <i class="icon fa fa-lightbulb fa-fw" aria-hidden="true"></i>
                     {{#str}} luecken:titel_anzahl, local_berufsbildung, {{anzahlluecken}} {{/str}}
                 </span>
             {{/hasluecken}}
             {{#haswahlpflichtoffen}}
-                <span class="badge bg-warning text-dark" title="{{wahlpflichtoffentitel}}">
+                <span class="badge bg-warning-subtle text-warning-emphasis" title="{{wahlpflichtoffentitel}}">
                     <i class="icon fa fa-lightbulb fa-fw" aria-hidden="true"></i>
                     {{#str}} luecken:wahlpflicht_offen, local_berufsbildung, {{anzahlwahlpflichtoffen}} {{/str}}
                 </span>

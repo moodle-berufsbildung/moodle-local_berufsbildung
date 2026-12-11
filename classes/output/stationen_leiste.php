@@ -194,12 +194,12 @@ class stationen_leiste {
      * @return string
      */
     private static function unterpunkt_klasse(string $status): string {
+        // Die Toene aus status_ton: offen steht an (blau), entfaellt ist grau.
         return match ($status) {
-            station::STATUS_ERLEDIGT => 'bg-success text-white',
-            station::STATUS_OFFEN => 'bg-info text-white',
-            station::STATUS_UEBERFAELLIG => 'bg-danger text-white',
-            // Das Grau von Boost ist hell: dunkle Schrift, sonst fehlt der Kontrast.
-            station::STATUS_ENTFAELLT => 'bg-secondary text-dark',
+            station::STATUS_ERLEDIGT => status_ton::klassen(status_ton::ERLEDIGT),
+            station::STATUS_OFFEN => status_ton::klassen(status_ton::WARTET),
+            station::STATUS_UEBERFAELLIG => status_ton::klassen(status_ton::UEBERFAELLIG),
+            station::STATUS_ENTFAELLT => status_ton::klassen(status_ton::OFFEN),
             default => 'bg-white text-dark border',
         };
     }

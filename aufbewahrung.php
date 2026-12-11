@@ -70,7 +70,7 @@ if (empty($anstehend)) {
         if ($eintrag['faellig']) {
             $loeschungab .= ' ' . html_writer::span(
                 get_string('aufbewahrung:loeschung_faellig', 'local_berufsbildung'),
-                'badge bg-warning text-dark'
+                'badge bg-warning-subtle text-warning-emphasis'
             );
         }
 

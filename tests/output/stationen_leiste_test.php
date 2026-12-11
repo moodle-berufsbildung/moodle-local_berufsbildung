@@ -247,8 +247,8 @@ final class stationen_leiste_test extends advanced_testcase {
         $this->assertStringContainsString('besprochen', $html);
         $this->assertStringContainsString('verzichtet', $html);
         // Badges in der Farbe des Stands, der Stand in Worten fuer Screenreader.
-        $this->assertStringContainsString('class="badge bg-success text-white"', $html);
-        $this->assertStringContainsString('class="badge bg-secondary text-dark"', $html);
+        $this->assertStringContainsString('class="badge bg-success-subtle text-success-emphasis"', $html);
+        $this->assertStringContainsString('class="badge bg-secondary-subtle text-secondary-emphasis"', $html);
         $this->assertStringContainsString('title="Lager: verzichtet"', $html);
         // Im Kasten der aktuellen Station stehen sie ausgeschrieben, darunter die Legende.
         $this->assertStringContainsString('Arbeitsplatzberichte 1. Semester: Werkstatt besprochen · Lager verzichtet', $html);
