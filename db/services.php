@@ -29,7 +29,7 @@ $functions = [
         'classname' => 'local_berufsbildung\external\import_versetzungsplan',
         'methodname' => 'execute',
         'description' => 'Importiert eine Versetzungsplan-Lieferung. Schnittstelle: '
-            . 'https://github.com/jsAce7/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md',
+            . 'https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md',
         'type' => 'write',
         'capabilities' => 'local/berufsbildung:importplan',
         'ajax' => false,
