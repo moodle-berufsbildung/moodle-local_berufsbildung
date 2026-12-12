@@ -368,7 +368,7 @@ $string['planimport:alterung_nachricht_text'] = 'Die letzte erfolgreiche Versetz
 
 Letzter Import und Upload von Hand: {$a->url}';
 $string['planimport:ausserhalb_geltungsbereich'] = 'Ohne aktive Zuordnung (übersprungen, nicht protokolliert)';
-$string['planimport:beschreibung'] = 'Rückfallweg, falls der wöchentliche Webservice-Import nicht läuft oder ausserplanmässig etwas nachgezogen werden muss. Erwartet dieselbe CSV wie der Webservice (siehe <a href="https://github.com/jsAce7/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md">Schnittstellenbeschreibung im Repository</a>).';
+$string['planimport:beschreibung'] = 'Rückfallweg, falls der wöchentliche Webservice-Import nicht läuft oder ausserplanmässig etwas nachgezogen werden muss. Erwartet dieselbe CSV wie der Webservice (siehe <a href="https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md">Schnittstellenbeschreibung im Repository</a>).';
 $string['planimport:datei'] = 'CSV-Datei';
 $string['planimport:einsaetze_erzeugt'] = 'Einsätze erzeugt';
 $string['planimport:ergebnis'] = 'Ergebnis';
@@ -593,7 +593,7 @@ $string['termin:oeffnen'] = 'Öffnen';
 $string['termin:titel'] = '{$a->bezeichnung} – {$a->name}';
 
 $string['ws:import_versetzungsplan'] = 'Versetzungsplan importieren';
-$string['ws:import_versetzungsplan_desc'] = 'Nimmt eine Versetzungsplan-CSV entgegen und verarbeitet sie gemäss der Schnittstellenbeschreibung im Repository: https://github.com/jsAce7/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md';
+$string['ws:import_versetzungsplan_desc'] = 'Nimmt eine Versetzungsplan-CSV entgegen und verarbeitet sie gemäss der Schnittstellenbeschreibung im Repository: https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md';
 $string['zuordnung:angelegt'] = '{$a} Zuordnung(en) angelegt.';
 $string['zuordnung:anlegen'] = 'Zuordnung anlegen';
 $string['zuordnung:bearbeiten'] = 'Gültig bis bearbeiten';

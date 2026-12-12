@@ -368,7 +368,7 @@ $string['planimport:alterung_nachricht_text'] = 'The last successful rotation-pl
 
 Last import and manual upload: {$a->url}';
 $string['planimport:ausserhalb_geltungsbereich'] = 'Without an active assignment (skipped, not logged)';
-$string['planimport:beschreibung'] = 'Fallback if the weekly webservice import is not running, or if something needs to be applied outside the schedule. Expects the same CSV as the webservice (see the <a href="https://github.com/jsAce7/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md">interface description in the repository</a>).';
+$string['planimport:beschreibung'] = 'Fallback if the weekly webservice import is not running, or if something needs to be applied outside the schedule. Expects the same CSV as the webservice (see the <a href="https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md">interface description in the repository</a>).';
 $string['planimport:datei'] = 'CSV file';
 $string['planimport:einsaetze_erzeugt'] = 'Placements created';
 $string['planimport:ergebnis'] = 'Result';
@@ -593,7 +593,7 @@ $string['termin:oeffnen'] = 'Open';
 $string['termin:titel'] = '{$a->bezeichnung} – {$a->name}';
 
 $string['ws:import_versetzungsplan'] = 'Import rotation plan';
-$string['ws:import_versetzungsplan_desc'] = 'Accepts a rotation-plan CSV and processes it per the interface description in the repository: https://github.com/jsAce7/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md';
+$string['ws:import_versetzungsplan_desc'] = 'Accepts a rotation-plan CSV and processes it per the interface description in the repository: https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/schnittstelle_versetzungsplan.md';
 $string['zuordnung:angelegt'] = '{$a} assignment(s) created.';
 $string['zuordnung:anlegen'] = 'Create assignment';
 $string['zuordnung:bearbeiten'] = 'Edit end date';
