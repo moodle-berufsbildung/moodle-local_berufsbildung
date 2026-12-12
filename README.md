@@ -6,7 +6,7 @@ Basis-Plugin für die berufliche Grundbildung in Moodle, im Lehrbetrieb wie in d
 
 Dieses Plugin hat keine eigene Fachfunktion. Alles Fachliche — Lerndokumentation (`local_lerndokumentation`), üK-Kompetenznachweise (`local_uekkn`) und Bildungsbericht (`local_bildungsbericht`) — baut über `\local_berufsbildung\api` darauf auf.
 
-> **Status:** Version 1.0.0, `MATURITY_STABLE`. Funktional vollständig und automatisiert getestet, freigegeben für den Betrieb, siehe [CHANGELOG.md](CHANGELOG.md).
+> **Teil von [Moodle-Berufsbildung](https://github.com/moodle-berufsbildung)**, Basis für alle anderen Plugins der Sammlung. Stabil (`MATURITY_STABLE`), für Moodle 5.3 LTS. Version und Änderungen stehen im [CHANGELOG](CHANGELOG.md).
 
 ## Inhalt
 
@@ -262,7 +262,7 @@ Aus der Entwicklungsumgebung `~/moodle-dev/`:
 ./scripts/lint.sh local/berufsbildung    # phpcs (moodle-cs)
 ```
 
-Es gibt 435 PHPUnit-Tests in 43 Dateien. Behat deckt mit 15 Szenarien Zuordnungen, die Kompetenzauswahl und das Kopieren von Blöcken, die LK-Übersicht, das Kompetenzraster auf „Meine Lehre“ und „Meine Lernenden“ ab, nicht jede Seite. Die CI ([.github/workflows/ci.yml](.github/workflows/ci.yml), `moodle-plugin-ci`) läuft bei jedem Push und Pull Request auf GitHub Actions, mit Moodle 5.3 / PHP 8.4 / MariaDB.
+PHPUnit deckt Dienste, API und Datenschutz ab. Behat prüft Zuordnungen, die Kompetenzauswahl und das Kopieren von Blöcken, die LK-Übersicht, das Kompetenzraster auf „Meine Lehre“ und „Meine Lernenden“ ab, nicht jede Seite. Die CI ([.github/workflows/ci.yml](.github/workflows/ci.yml), `moodle-plugin-ci`) läuft bei jedem Push und Pull Request auf GitHub Actions, mit Moodle 5.3 / PHP 8.4 / MariaDB.
 
 **JavaScript** liegt als AMD-Modul in `amd/src`, das gebaute `amd/build` gehört mit ins Repository. Nach einer Änderung im Webserver-Container neu bauen, dort ist das Plugin unter `public/local/berufsbildung` eingehängt (Node unter `/tmp/node22` und `node_modules` im Moodle-Verzeichnis vorausgesetzt):
 
