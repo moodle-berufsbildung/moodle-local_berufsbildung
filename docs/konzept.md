@@ -1,6 +1,6 @@
 # Konzept: `local_berufsbildung`
 
-Basis-Plugin für die betriebliche Berufsbildung in Moodle. Es besitzt die Zuordnung zwischen Berufsbildner/innen und Lernenden sowie die Auflösung von Beruf, Lehrjahr und Semester — und stellt beides als API für aufsetzende Plugins bereit.
+Basis-Plugin für die berufliche Grundbildung in Moodle, im Lehrbetrieb wie in den überbetrieblichen Kursen. Es besitzt die Zuordnung zwischen Berufsbildner/innen und Lernenden sowie die Auflösung von Beruf, Lehrjahr und Semester — und stellt beides als API für aufsetzende Plugins bereit.
 
 Dieses Plugin hat **keine eigene Fachfunktion**. Es liefert keine Berichte, keine Formulare für Lernende, keine Beurteilung. Es beantwortet drei Fragen: *Wer ist für wen zuständig?*, *In welchem Beruf und Semester steht diese Person?* und *In welcher Abteilung war sie wann?*
 

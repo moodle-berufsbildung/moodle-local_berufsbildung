@@ -2,7 +2,7 @@
 
 # Berufsbildung (`local_berufsbildung`)
 
-Basis-Plugin für die betriebliche Berufsbildung in Moodle. Beantwortet zwei Fragen für alle aufsetzenden Plugins: **wer ist wofür zuständig** (Zuordnung Berufsbildner/in ↔ Lernende) und **in welchem Semester steht diese Person** (Ausbildungsstand). Zusätzlich: Import und Verwaltung des betrieblichen Versetzungsplans und eine gemeinsame Gestaltung für alle PDF-Dokumente der Berufsbildung.
+Basis-Plugin für die berufliche Grundbildung in Moodle, im Lehrbetrieb wie in den überbetrieblichen Kursen. Beantwortet zwei Fragen für alle aufsetzenden Plugins: **wer ist wofür zuständig** (Zuordnung Berufsbildner/in ↔ Lernende) und **in welchem Semester steht diese Person** (Ausbildungsstand). Zusätzlich: Import und Verwaltung des betrieblichen Versetzungsplans und eine gemeinsame Gestaltung für alle PDF-Dokumente der Berufsbildung.
 
 Dieses Plugin hat keine eigene Fachfunktion. Alles Fachliche — Lerndokumentation (`local_lerndokumentation`), üK-Kompetenznachweise (`local_uekkn`) und Bildungsbericht (`local_bildungsbericht`) — baut über `\local_berufsbildung\api` darauf auf.
 
