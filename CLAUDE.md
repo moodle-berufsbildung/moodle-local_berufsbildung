@@ -4,7 +4,7 @@ Projektkonventionen für die Arbeit an diesem Moodle-Plugin. Diese Datei gehört
 
 ## Was dieses Plugin ist
 
-Basis-Plugin für die betriebliche Berufsbildung in Moodle. Besitzt die Zuordnung zwischen Berufsbildner/innen und Lernenden, die Auflösung von Beruf/Jahrgang/Semester, den Versetzungsplan-Import und das Einsammeln externer Leistungsnachweise. Hat **keine eigene Fachfunktion** — es beantwortet nur „wer ist wofür zuständig" und „in welchem Semester steht diese Person".
+Basis-Plugin für die berufliche Grundbildung in Moodle, im Lehrbetrieb wie in den überbetrieblichen Kursen. Besitzt die Zuordnung zwischen Berufsbildner/innen und Lernenden, die Auflösung von Beruf/Jahrgang/Semester, den Versetzungsplan-Import und das Einsammeln externer Leistungsnachweise. Hat **keine eigene Fachfunktion** — es beantwortet nur „wer ist wofür zuständig" und „in welchem Semester steht diese Person".
 
 Das Konzept mit Datenmodell, API und Begründungen liegt in `docs/konzept.md`. Bei Widersprüchen zwischen dieser Datei und dem Konzept gilt das Konzept. Für Schnitt 1 gilt zusätzlich `docs/schnitt1.md` (liegt im Repo von `local_lerndokumentation`, das darauf aufsetzt) — dort steht die aktuelle Reihenfolge und der reduzierte Umfang.
 
