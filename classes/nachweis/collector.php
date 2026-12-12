@@ -128,6 +128,67 @@ class collector {
     }
 
     /**
+     * Ausfuehrlich dokumentierte Nachweise einer lernenden Person im
+     * Zeitraum, aus allen Quellen, die \`quelle_mit_dokumentation\`
+     * implementieren, aelteste zuerst - etwa fuer den Anhang eines Berichts.
+     *
+     * Dieselbe Zustaendigkeitspruefung wie get_nachweise(), bevor eine
+     * Quelle gefragt wird (Architekturregel 7).
+     *
+     * @param int $abrufendeid Wer fragt ab
+     * @param int $lernendeid Fuer wen
+     * @param int $von Timestamp
+     * @param int $bis Timestamp
+     * @param int|null $berechtigungsstichtag Wie bei get_nachweise()
+     * @return dokumentation[]
+     */
+    public function get_dokumentation(
+        int $abrufendeid,
+        int $lernendeid,
+        int $von,
+        int $bis,
+        ?int $berechtigungsstichtag = null
+    ): array {
+        if (
+            $abrufendeid !== $lernendeid
+            && !($berechtigungsstichtag === null
+                ? $this->ist_zustaendig_jetzt($abrufendeid, $lernendeid)
+                : api::is_zustaendig($abrufendeid, $lernendeid, $berechtigungsstichtag))
+        ) {
+            throw new moodle_exception('error:keinezustaendigkeit', 'local_berufsbildung');
+        }
+
+        $ergebnis = [];
+        foreach ($this->providers as $einzelprovider) {
+            if (!$einzelprovider instanceof quelle_mit_dokumentation) {
+                continue;
+            }
+            foreach ($einzelprovider->get_dokumentation($lernendeid, $von, $bis) as $eintrag) {
+                $ergebnis[] = $eintrag;
+            }
+        }
+        usort($ergebnis, static fn (dokumentation $a, dokumentation $b): int => $a->datum <=> $b->datum);
+
+        return $ergebnis;
+    }
+
+    /**
+     * Gibt es eine Quelle mit ausfuehrlicher Dokumentation? Fuer
+     * Einstellungen, die ohne eine solche Quelle nichts bewirken.
+     *
+     * @return bool
+     */
+    public function hat_dokumentation(): bool {
+        foreach ($this->providers as $einzelprovider) {
+            if ($einzelprovider instanceof quelle_mit_dokumentation) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
      * api::is_zustaendig() zum jetzigen Zeitpunkt, je Paar nur einmal
      * gefragt: "Meine Lernenden" ruft fuer jede Person mehrere Methoden
      * dieses Objekts auf, die alle dieselbe Pruefung brauchen.
