@@ -40,7 +40,7 @@ hilfe_link::fuer_seite('berufsbildung-aufloesung');
 echo $OUTPUT->header();
 
 echo html_writer::tag('p', get_string('aufloesung:beschreibung', 'local_berufsbildung'));
-echo html_writer::div($OUTPUT->single_button(
+echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
     new moodle_url('/local/berufsbildung/aufloesung_bearbeiten.php'),
     get_string('aufloesung:neu', 'local_berufsbildung')
 ), 'mb-3');

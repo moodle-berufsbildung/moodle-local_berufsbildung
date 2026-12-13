@@ -46,6 +46,16 @@ Aufsetzende Plugins: `local_lerndokumentation`, `local_bildungsbericht` und `loc
 - Den Nachweis-Collector nie als Standardwert eines Parameters bauen (`= new collector()`): er bindet die `lib.php` aller Plugins ein, und ab PHP 8.3 löst ein relatives `require_once` darin gegen das Verzeichnis der deklarierenden Datei auf (so brach `local_bildungsbericht` unter Moodle 5.2). Stattdessen `?collector $collector = null` und im Rumpf `$collector ?? new collector()`.
 - Deutsche Bezeichner in Datenbankfeldern sind gewollt (`gueltig_von`, `beruf`) — Fachdomäne ist deutschsprachig. Klassen- und Methodennamen bleiben englisch.
 
+## Gestaltung
+
+Massgebend ist `docs/gestaltung.md`, für alle fünf Plugins der Berufsbildung. Vor jeder sichtbaren Änderung lesen. Dieses Plugin besitzt die gemeinsamen Bausteine: `output\status_ton`, `output\naechster_schritt`, `output\hinweis`, `output\knopf`, `output\datum` und das Template `erledigt`. Die Kurzfassung:
+
+- Moodle Boost, ruhig: keine grossen Farbflächen, keine eigenen Hex-Farben, Akzent nur Moodle-Blau.
+- Status nur in den vier Tönen von `status_ton` (grau offen, blau wartet, grün erledigt, rot nur überfällig).
+- Eine Hauptaktion je Bereich, sonst umrandet blau; grau nur in Formularen; Knöpfe heissen wie die Handlung.
+- Zahlen in Überschriften als Text («Zu erledigen · 2»); Datum über `output\datum`.
+- Fehlt ein Baustein, den zwei Plugins brauchen, kommt er hierher und in `docs/gestaltung.md`.
+
 ## Befehle
 
 Aus `~/moodle-dev/` (Entwicklungsumgebung, Details in deren eigener README):

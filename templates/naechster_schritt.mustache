@@ -53,9 +53,7 @@
     <div class="card-body local-berufsbildung-schritt-inhalt">
         <div class="local-berufsbildung-schritt-text">
             {{#ruhig}}
-            <p class="d-flex align-items-center gap-2 mb-0">
-                <span class="text-success">{{#pix}} i/checkedcircle, core {{/pix}}</span><span>{{titel}}</span>
-            </p>
+            {{< local_berufsbildung/erledigt }}{{$text}}{{titel}}{{/text}}{{/ local_berufsbildung/erledigt }}
             {{/ruhig}}
             {{^ruhig}}
             <p class="small fw-bold mb-1 {{#ueberfaellig}}text-danger-emphasis{{/ueberfaellig}}{{^ueberfaellig}}text-primary-emphasis{{/ueberfaellig}}">{{titelzeile}}</p>

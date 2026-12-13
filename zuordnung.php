@@ -40,14 +40,14 @@ echo $OUTPUT->header();
 
 if (has_capability('local/berufsbildung:managezuordnung', $context)) {
     echo html_writer::div(
-        $OUTPUT->single_button(
+        \local_berufsbildung\output\knopf::haupt(
             new moodle_url('/local/berufsbildung/zuordnung_anlegen.php'),
             get_string('zuordnung:neue_zuordnung', 'local_berufsbildung')
-        ) . $OUTPUT->single_button(
+        ) . ' ' . \local_berufsbildung\output\knopf::neben(
             new moodle_url('/local/berufsbildung/zuordnung_import.php'),
             get_string('import:titel', 'local_berufsbildung')
         ),
-        'mb-3'
+        'mb-3 d-flex flex-wrap gap-2'
     );
 }
 

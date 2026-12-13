@@ -106,7 +106,7 @@ class lernenden_kachel {
             'aufloesungtext' => $aufloesungletztertag !== null ? get_string(
                 'aufloesung:kachel',
                 'local_berufsbildung',
-                userdate($aufloesungletztertag, get_string('strftimedatefullshort', 'langconfig'))
+                \local_berufsbildung\output\datum::zahl($aufloesungletztertag)
             ) : '',
             'ausbildungsstand' => $stand !== null ? get_string('form:ausbildungsstand', 'local_berufsbildung', (object) [
                 'beruf' => $stand->beruf,

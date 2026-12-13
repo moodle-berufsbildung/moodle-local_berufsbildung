@@ -282,24 +282,21 @@ if (empty($auswaehlbar)) {
     // statt die Seite nur zu oeffnen.
     if (!get_config('core_competency', 'enabled')) {
         echo $OUTPUT->notification(get_string('blocklk:kompetenzen_aus', 'local_berufsbildung'), 'info');
-        echo html_writer::div($OUTPUT->single_button(
+        echo html_writer::div(\local_berufsbildung\output\knopf::neben(
             new moodle_url('/admin/settings.php', ['section' => 'optionalsubsystems']),
-            get_string('blocklk:kompetenzen_einschalten', 'local_berufsbildung'),
-            'get'
+            get_string('blocklk:kompetenzen_einschalten', 'local_berufsbildung')
         ), 'mb-3');
     } else if ($beruf === '') {
         echo $OUTPUT->notification(get_string('blocklk:kein_beruf', 'local_berufsbildung'), 'info');
-        echo html_writer::div($OUTPUT->single_button(
+        echo html_writer::div(\local_berufsbildung\output\knopf::neben(
             $blockurl,
-            get_string('blocklk:beruf_setzen', 'local_berufsbildung'),
-            'get'
+            get_string('blocklk:beruf_setzen', 'local_berufsbildung')
         ), 'mb-3');
     } else if (!$framework) {
         echo $OUTPUT->notification(get_string('blocklk:kein_rahmen', 'local_berufsbildung', s($beruf)), 'info');
-        echo html_writer::div($OUTPUT->single_button(
+        echo html_writer::div(\local_berufsbildung\output\knopf::neben(
             new moodle_url('/local/berufsbildung/beruf_rahmen.php'),
-            get_string('berufrahmen:uebersicht', 'local_berufsbildung'),
-            'get'
+            get_string('berufrahmen:uebersicht', 'local_berufsbildung')
         ), 'mb-3');
     } else {
         echo $OUTPUT->notification(

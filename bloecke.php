@@ -61,10 +61,9 @@ if ($mitreitern) {
 
 echo html_writer::tag('p', get_string('bloecke:einleitung', 'local_berufsbildung'));
 
-echo html_writer::div($OUTPUT->single_button(
+echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
     new moodle_url('/local/berufsbildung/block_bearbeiten.php'),
-    get_string('bloecke:neu', 'local_berufsbildung'),
-    'get'
+    get_string('bloecke:neu', 'local_berufsbildung')
 ), 'mb-3');
 
 // Was dem Kompetenzraster der Lernenden fehlt, steht zuoberst: von der
@@ -145,7 +144,7 @@ if (empty($bloecke)) {
                 $kopf .= html_writer::link(
                     new moodle_url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => $beruf]),
                     get_string('lkabdeckung:link', 'local_berufsbildung'),
-                    ['class' => 'btn btn-sm btn-secondary ms-1']
+                    ['class' => 'btn btn-sm btn-outline-primary ms-1']
                 );
                 $kopf .= html_writer::span(
                     $abdeckung['offen'] > 0
@@ -186,15 +185,15 @@ if (empty($bloecke)) {
                 html_writer::link(
                     $kompetenzenurl,
                     get_string('blocklk:zuordnen', 'local_berufsbildung'),
-                    ['class' => 'btn btn-sm btn-secondary']
+                    ['class' => 'btn btn-sm btn-outline-primary']
                 ) . html_writer::link(
                     $bearbeitenurl,
                     get_string('block:bearbeiten', 'local_berufsbildung'),
-                    ['class' => 'btn btn-sm btn-secondary']
+                    ['class' => 'btn btn-sm btn-outline-primary']
                 ) . html_writer::link(
                     new moodle_url('/local/berufsbildung/block_bearbeiten.php', ['kopie' => $blockid]),
                     get_string('block:kopieren', 'local_berufsbildung'),
-                    ['class' => 'btn btn-sm btn-secondary']
+                    ['class' => 'btn btn-sm btn-outline-primary']
                 ) . (isset($begonnen[$blockid])
                     // Sichtbar, aber ohne Ziel: so ist klar, dass es das
                     // Loeschen gibt und warum es hier nicht geht. Ohne die

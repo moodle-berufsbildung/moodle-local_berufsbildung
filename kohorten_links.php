@@ -39,7 +39,7 @@ hilfe_link::fuer_seite('berufsbildung-globale-gruppen');
 
 echo $OUTPUT->header();
 
-echo html_writer::div($OUTPUT->single_button(
+echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
     new moodle_url('/local/berufsbildung/kohorten_link_anlegen.php'),
     get_string('kohortenlink:neu', 'local_berufsbildung')
 ), 'mb-3');

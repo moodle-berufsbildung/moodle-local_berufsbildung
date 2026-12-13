@@ -14,7 +14,7 @@ Feature: Zuordnung anlegen und beenden
   Scenario: Eine neue Zuordnung anlegen und in der Uebersicht sehen
     Given I log in as "admin"
     And I visit "/local/berufsbildung/zuordnung.php"
-    And I click on "New assignment" "button"
+    And I click on "New assignment" "link"
     And I click on "Trainer" "field"
     And I type "Beat"
     And I click on "Beat Berufsbildner" item in the autocomplete list
@@ -33,7 +33,7 @@ Feature: Zuordnung anlegen und beenden
   Scenario: Eine laufende Zuordnung beenden
     Given I log in as "admin"
     And I visit "/local/berufsbildung/zuordnung.php"
-    And I click on "New assignment" "button"
+    And I click on "New assignment" "link"
     And I click on "Trainer" "field"
     And I type "Beat"
     And I click on "Beat Berufsbildner" item in the autocomplete list

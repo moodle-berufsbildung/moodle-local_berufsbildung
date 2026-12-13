@@ -185,10 +185,9 @@ final class naechster_schritt {
      */
     public static function wann(int $datum, int $jetzt): string {
         $tage = (int) round((usergetmidnight($datum) - usergetmidnight($jetzt)) / DAYSECS);
-        // Ohne fixday: Moodle striche sonst die Null nur beim Tag ("3.01.").
         $a = (object) [
             'tage' => abs($tage),
-            'datum' => userdate($datum, get_string('schritt:strftime', 'local_berufsbildung'), 99, false),
+            'datum' => datum::kurz($datum),
         ];
         if ($tage < 0) {
             return get_string($tage === -1 ? 'schritt:wann_seit_gestern' : 'schritt:wann_seit_tagen', 'local_berufsbildung', $a);

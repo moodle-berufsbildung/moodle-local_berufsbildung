@@ -52,8 +52,8 @@ class einsatz_darstellung {
         return [
             'blockname' => format_string($blockname),
             'zeitraum' => get_string('einsatz:zeitraum', 'local_berufsbildung', (object) [
-                'von' => userdate((int) $einsatz->get('von'), $datumsformat),
-                'bis' => userdate((int) $einsatz->get('bis'), $datumsformat),
+                'von' => userdate((int) $einsatz->get('von'), $datumsformat, 99, false),
+                'bis' => userdate((int) $einsatz->get('bis'), $datumsformat, 99, false),
             ]),
             'haskw' => $kalenderwochen !== null,
             'kw' => $kalenderwochen ?? '',

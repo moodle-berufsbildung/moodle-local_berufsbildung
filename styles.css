@@ -1694,3 +1694,16 @@
     flex-wrap: wrap;
     gap: 0.5rem;
 }
+
+/* Gemeinsamer Baustein "Hinweis" (output\hinweis, ab 2.3.0): wie der naechste Schritt, ohne farbige Flaeche. */
+.local-berufsbildung-hinweis {
+    margin-bottom: 1rem;
+}
+
+.local-berufsbildung-hinweis-text {
+    min-width: 0;
+}
+
+.local-berufsbildung-hinweis-text > :last-child {
+    margin-bottom: 0;
+}

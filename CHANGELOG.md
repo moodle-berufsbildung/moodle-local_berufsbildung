@@ -9,8 +9,15 @@ Einheitlicher Auftritt aller Plugins der Berufsbildung.
 - **`output\status_ton`**: eine Sprache für den Stand eines Dokuments, für alle Plugins gleich. Vier Töne als ruhige Badges (helle Fläche, dunkle Schrift): grau (noch nicht fertig), blau (wartet auf jemand anderen oder läuft), grün (erledigt), rot (nur für überschrittene Fristen). Fachliche Markierungen wie Kompetenz-Codes oder die Marken im Kompetenzraster sind keine Status und bleiben, wie sie sind.
 - **`output\naechster_schritt`**: der gemeinsame Baustein «Nächster Schritt» (Template `naechster_schritt`). Weisser Kasten mit farbiger Zeile über dem Titel, Schaltflächen rechts, in schmalen Spalten darunter. Drei Zustände: etwas steht an, etwas ist überfällig (weitere kompakt darunter), nichts zu tun. `fuer_faelligkeiten()` baut ihn aus den eigenen Fälligkeiten.
 
+- **`output\hinweis`** (Template `hinweis`): Hinweis auf einer Arbeitsseite, wie der nächste Schritt ohne farbige Fläche, gelb (Handlungsbedarf) oder blau (Erklärung). **Template `erledigt`**: «Alles erledigt» als Zeile mit Haken.
+- **`output\knopf`**: Hauptaktion gefüllt blau, alle übrigen umrandet blau, Löschen umrandet rot; Wege ohne Änderung als Link, `post()` für Moodles `single_button`.
+- **`output\datum`**: vier Formate für alle Plugins (`zahl()` «01.08.26», `zeitraum()`, `kurz()` «Fr., 31.07.», `lang()` «31. Juli 2026»), immer mit führender Null.
+- **Gestaltungsrichtlinien** in `docs/gestaltung.md`, massgebend für alle Plugins der Berufsbildung.
+
 ### Geändert
 
+- Daten mit führender Null («01.08.26» statt «1.08.26»), etwa bei Einsätzen und aufgelösten Lehrverträgen.
+- Schaltflächen nach den Richtlinien: «Neu»-Knöpfe der Verwaltungsseiten als Hauptaktion, übrige umrandet statt grau.
 - **Meine Lehre**: Die Kopfkarte zeigt nur noch Beruf, Semester und Einsatz. Darunter steht der neue Baustein mit der nächsten Aufgabe oder allem Überfälligen; die Erfassen-Schaltflächen der Quellen stehen darin als Nebenschaltflächen, ausser die Quelle steht schon als Aufgabe da.
 - **Meine Lernenden** und Stationen: «überfällig», Lücken, aufgelöste Lehrverträge und die Unterpunkte der Stationen in den ruhigen Tönen statt in kräftigen Farbflächen; überfällige Fristen in gedämpftem Rot.
 
