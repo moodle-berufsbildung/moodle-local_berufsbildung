@@ -111,6 +111,7 @@ Nie `userdate()` mit einem Zahlenformat ohne `fixday = false`: Moodle striche so
 - **Boost lädt nach dem Plugin-CSS.** Eine Regel mit nur einer Klasse verliert gegen gleich spezifische Theme-Regeln (`.list-group-item`, `.card-body`). Deshalb mit zwei Klassen schreiben: `.local-…-schritt .local-…-weitere`.
 - **Bootstrap-Utilities** (`mb-3`, `d-flex`) haben `!important`, und Stylelint in der CI verbietet `!important`. Ein Baustein setzt deshalb keine Utility, die Aufrufer ändern müssten; Abstände kommen aus seinem eigenen CSS.
 - **Mustache-Kommentare** enden beim ersten `}}`. In Beschreibung und Beispiel-JSON keine Tags (`{{…}}`) und kein `}}`; zwei schliessende Klammern im JSON mit Leerzeichen trennen: `} }`.
+- **Lizenzkopf eines Templates** hat 16 Zeilen und endet mit einer eigenen Zeile `}}`; erst danach folgt der Kommentar mit `@template`. Beim Kopieren aus einem anderen Template nicht nach 15 Zeilen abschneiden.
 - **Templates beginnen mit einem Container** (`div`, `section`), nie mit `li`: Der HTML-Validator der CI prüft jedes Template allein. Das `li` gehört ins umgebende Template.
 - **Template-Blöcke** (`{{< local_berufsbildung/hinweis }}{{$inhalt}}…{{/inhalt}}{{/ local_berufsbildung/hinweis }}`) für Bausteine mit eigenem Inhalt; die Daten des Bausteins (`hinweis::kontext()`) dem Kontext beimischen.
 - **Nur Bootstrap-5-Klassen** (`ms-*`, `fw-bold`, `visually-hidden`, `bg-*-subtle`); BS4-Namen markiert Moodle 5.3 auf Behat-Seiten rot.
