@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use html_writer;
+use core\output\html_writer;
 
 /**
  * Eine Sprache fuer den Stand eines Dokuments, ueber alle Plugins gleich

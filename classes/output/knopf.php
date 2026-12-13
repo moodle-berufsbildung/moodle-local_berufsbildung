@@ -26,8 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use html_writer;
-use moodle_url;
+use core\output\html_writer;
+use core\url;
 
 /**
  * Schaltflaechen auf den Seiten der Berufsbildung (ab 2.3.0): je Bereich
@@ -42,24 +42,24 @@ final class knopf {
     /**
      * Die Hauptaktion eines Bereichs.
      *
-     * @param moodle_url|string $url
+     * @param url|string $url
      * @param string $text
      * @param array $attribute Weitere Attribute; eine Klasse wird angehaengt
      * @return string HTML
      */
-    public static function haupt(moodle_url|string $url, string $text, array $attribute = []): string {
+    public static function haupt(url|string $url, string $text, array $attribute = []): string {
         return self::link($url, $text, 'btn btn-primary', $attribute);
     }
 
     /**
      * Eine Nebenaktion, etwa PDF, Vorschau oder Verwalten.
      *
-     * @param moodle_url|string $url
+     * @param url|string $url
      * @param string $text
      * @param array $attribute Weitere Attribute; eine Klasse wird angehaengt, etwa "btn-sm"
      * @return string HTML
      */
-    public static function neben(moodle_url|string $url, string $text, array $attribute = []): string {
+    public static function neben(url|string $url, string $text, array $attribute = []): string {
         return self::link($url, $text, 'btn btn-outline-primary', $attribute);
     }
 
@@ -87,13 +87,13 @@ final class knopf {
     /**
      * Ein Link in Gestalt einer Schaltflaeche.
      *
-     * @param moodle_url|string $url
+     * @param url|string $url
      * @param string $text
      * @param string $klassen
      * @param array $attribute
      * @return string HTML
      */
-    private static function link(moodle_url|string $url, string $text, string $klassen, array $attribute): string {
+    private static function link(url|string $url, string $text, string $klassen, array $attribute): string {
         if (!empty($attribute['class'])) {
             $klassen .= ' ' . $attribute['class'];
         }

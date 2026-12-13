@@ -26,9 +26,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use html_writer;
+use core\output\html_writer;
 use local_berufsbildung\nachweis\faelligkeit;
-use moodle_url;
+use core\url;
 
 /**
  * Was als Naechstes ansteht, in allen Plugins gleich gezeigt (ab 2.3.0):
@@ -169,7 +169,7 @@ final class naechster_schritt {
      */
     private static function knopf(faelligkeit $faelligkeit, string $klassen): string {
         return html_writer::link(
-            new moodle_url($faelligkeit->url),
+            new url($faelligkeit->url),
             $faelligkeit->aktion ?? get_string('schritt:oeffnen', 'local_berufsbildung'),
             ['class' => 'btn ' . $klassen]
         );

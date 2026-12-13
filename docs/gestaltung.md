@@ -87,6 +87,7 @@ Weitere Farben, sparsam:
 - **Kopfzeile über Karten**: kleine graue Angaben links («Fassung: Berufsneutral · ändern»), Nebenknöpfe rechts.
 - **Text links, Aktionen rechts**, mit `flex-wrap`, damit die Aktionen in schmalen Spalten unter den Text rutschen.
 - **Kursseiten** (üK) behalten Moodles Kursrahmen; innen gelten dieselben Regeln.
+- **Markup in Templates**: Neue Seiten bauen ihr HTML in Mustache-Templates, nicht mit `html_writer`; eine bestehende Seite zieht um, wenn sie ohnehin geändert wird. Neuer Code nutzt die neuen Moodle-Namen (`\core\url`, `\core\output\html_writer`). Siehe `docs/modernisierung.md`, M5 und M6.
 
 ## Datum
 
