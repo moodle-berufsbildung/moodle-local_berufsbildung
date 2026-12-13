@@ -47,7 +47,7 @@ echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
 $links = kohorten_link::get_records([], 'timecreated', 'DESC');
 
 if (empty($links)) {
-    echo $OUTPUT->notification(get_string('kohortenlink:keine_links', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('kohortenlink:keine_links', 'local_berufsbildung'));
 } else {
     $cohortids = array_map(static fn (kohorten_link $link): int => (int) $link->get('cohortid'), $links);
     $kohortennamen = (new kohorten_resolver())->namen(array_unique($cohortids));

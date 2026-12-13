@@ -97,7 +97,7 @@ if (!empty($befunde)) {
 $bloecke = block::get_records([], 'nummer', 'ASC');
 
 if (empty($bloecke)) {
-    echo $OUTPUT->notification(get_string('bloecke:keine_bloecke', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('bloecke:keine_bloecke', 'local_berufsbildung'));
 } else {
     // Eine Abfrage fuer alle Zuordnungen und alle Kurse statt je Block.
     $anzahlkompetenzen = (new lk_abdeckung_service())->anzahl_je_block();

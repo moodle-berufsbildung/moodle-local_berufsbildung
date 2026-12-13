@@ -47,7 +47,7 @@ echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
 
 $eintraege = aufloesung::get_records([], 'letzter_tag', 'DESC');
 if (empty($eintraege)) {
-    echo $OUTPUT->notification(get_string('aufloesung:keine', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('aufloesung:keine', 'local_berufsbildung'));
     echo $OUTPUT->footer();
     exit;
 }

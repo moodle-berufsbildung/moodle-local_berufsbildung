@@ -90,9 +90,11 @@ echo $OUTPUT->header();
 echo seitennavigation::render(menuepunkt::MEINE_LERNENDEN, seitennavigation::stationen_schluessel($quellekey));
 
 if (empty($namen)) {
-    echo $OUTPUT->notification(get_string('meine_lernenden:keine_lernenden', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('meine_lernenden:keine_lernenden', 'local_berufsbildung'));
 } else if (empty($eintraege)) {
-    echo $OUTPUT->notification(get_string('stationen:tabelle_leer', 'local_berufsbildung', $quellen[$quellekey]), 'info');
+    echo \local_berufsbildung\output\leer::render(
+        get_string('stationen:tabelle_leer', 'local_berufsbildung', $quellen[$quellekey])
+    );
 } else {
     $zeilen = [];
     foreach ($eintraege as $eintrag) {

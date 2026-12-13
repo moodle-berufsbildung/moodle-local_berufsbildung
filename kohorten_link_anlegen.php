@@ -81,7 +81,7 @@ if (!empty($cohorts) && $data = $form->get_data()) {
 echo $OUTPUT->header();
 
 if (empty($cohorts)) {
-    echo $OUTPUT->notification(get_string('kohortenlink:keine_kohorten', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('kohortenlink:keine_kohorten', 'local_berufsbildung'));
 } else {
     $form->display();
 }

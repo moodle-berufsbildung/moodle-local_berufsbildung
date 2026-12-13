@@ -90,7 +90,11 @@ if ($ergebnis !== null) {
     echo $OUTPUT->heading(get_string('planimport:ergebnis', 'local_berufsbildung'), 3);
 
     if ($ergebnis['unveraendert']) {
-        echo $OUTPUT->notification(get_string('planimport:unveraendert', 'local_berufsbildung'), 'info');
+        echo \local_berufsbildung\output\hinweis::render(
+            '',
+            get_string('planimport:unveraendert', 'local_berufsbildung'),
+            \local_berufsbildung\output\hinweis::INFO
+        );
     } else {
         $notiftyp = match ($ergebnis['status']) {
             'ok' => 'success',

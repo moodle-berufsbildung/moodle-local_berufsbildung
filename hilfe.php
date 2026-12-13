@@ -57,7 +57,7 @@ foreach (sammlung::je_zielgruppe() as $zielgruppe => $abschnitte) {
 echo $OUTPUT->header();
 
 if (empty($gruppen)) {
-    echo $OUTPUT->notification(get_string('hilfe:keine', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('hilfe:keine', 'local_berufsbildung'));
 } else {
     echo $OUTPUT->render_from_template('local_berufsbildung/hilfe_seite', [
         'gruppen' => $gruppen,

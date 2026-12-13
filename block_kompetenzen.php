@@ -248,7 +248,7 @@ foreach ($zugeordnet as $kompetenzid => $abdeckung) {
 }
 
 if (empty($zeilen)) {
-    echo $OUTPUT->notification(get_string('blocklk:keine', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('blocklk:keine', 'local_berufsbildung'));
 } else {
     echo html_writer::tag('h3', get_string('blocklk:zugeordnete', 'local_berufsbildung', count($zeilen)));
 
@@ -281,19 +281,31 @@ if (empty($auswaehlbar)) {
     // 'post' laesst admin/settings.php in die sesskey-Pruefung laufen,
     // statt die Seite nur zu oeffnen.
     if (!get_config('core_competency', 'enabled')) {
-        echo $OUTPUT->notification(get_string('blocklk:kompetenzen_aus', 'local_berufsbildung'), 'info');
+        echo \local_berufsbildung\output\hinweis::render(
+            '',
+            get_string('blocklk:kompetenzen_aus', 'local_berufsbildung'),
+            \local_berufsbildung\output\hinweis::INFO
+        );
         echo html_writer::div(\local_berufsbildung\output\knopf::neben(
             new moodle_url('/admin/settings.php', ['section' => 'optionalsubsystems']),
             get_string('blocklk:kompetenzen_einschalten', 'local_berufsbildung')
         ), 'mb-3');
     } else if ($beruf === '') {
-        echo $OUTPUT->notification(get_string('blocklk:kein_beruf', 'local_berufsbildung'), 'info');
+        echo \local_berufsbildung\output\hinweis::render(
+            '',
+            get_string('blocklk:kein_beruf', 'local_berufsbildung'),
+            \local_berufsbildung\output\hinweis::INFO
+        );
         echo html_writer::div(\local_berufsbildung\output\knopf::neben(
             $blockurl,
             get_string('blocklk:beruf_setzen', 'local_berufsbildung')
         ), 'mb-3');
     } else if (!$framework) {
-        echo $OUTPUT->notification(get_string('blocklk:kein_rahmen', 'local_berufsbildung', s($beruf)), 'info');
+        echo \local_berufsbildung\output\hinweis::render(
+            '',
+            get_string('blocklk:kein_rahmen', 'local_berufsbildung', s($beruf)),
+            \local_berufsbildung\output\hinweis::INFO
+        );
         echo html_writer::div(\local_berufsbildung\output\knopf::neben(
             new moodle_url('/local/berufsbildung/beruf_rahmen.php'),
             get_string('berufrahmen:uebersicht', 'local_berufsbildung')
@@ -308,7 +320,11 @@ if (empty($auswaehlbar)) {
     // Auch wenn alles zugeordnet ist, bleibt die Auswahl stehen - sonst
     // liesse sich dort nichts mehr abwaehlen.
     if (empty($offen)) {
-        echo $OUTPUT->notification(get_string('blocklk:alle_zugeordnet', 'local_berufsbildung'), 'info');
+        echo \local_berufsbildung\output\hinweis::render(
+            '',
+            get_string('blocklk:alle_zugeordnet', 'local_berufsbildung'),
+            \local_berufsbildung\output\hinweis::INFO
+        );
     }
     echo html_writer::tag('h3', get_string('blocklk:hinzufuegen', 'local_berufsbildung'));
     echo html_writer::tag('p', get_string('blocklk:auswahl_hinweis', 'local_berufsbildung'), ['class' => 'text-muted']);

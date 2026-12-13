@@ -1,0 +1,68 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_berufsbildung/kopfangaben
+
+    Der gemeinsame Baustein "Kopfangaben", siehe output\kopfangaben: links
+    die Ueberschrift des Dokuments mit Status-Badge und darunter eine Zeile
+    mit grauen Symbolen, rechts die Nebenknoepfe. Auf dem Handy stehen die
+    Knoepfe darunter in voller Breite.
+
+    Context variables required for this template:
+    * eingebettet - bool, im Seitenkopf (ohne eigenen Abstand)
+    * hastitel - bool
+    * titel - string, Klartext
+    * badge - string, fertiges HTML
+    * hasangaben - bool
+    * angaben - array von symbol (Font-Awesome-Klasse) und text (HTML)
+    * hasaktionen - bool
+    * aktionen - array von html
+
+    Example context (json):
+    {
+        "eingebettet": false,
+        "hastitel": true,
+        "titel": "Bildungsbericht 1. Semester",
+        "badge": "<span class=\"badge bg-secondary-subtle text-secondary-emphasis\">Entwurf</span>",
+        "hasangaben": true,
+        "angaben": [
+            {"symbol": "fa-calendar", "text": "1. August 2026 – 31. Januar 2027"},
+            {"symbol": "fa-clock", "text": "fällig bis 31. Januar 2027"}
+        ],
+        "hasaktionen": true,
+        "aktionen": [{"html": "<a class=\"btn btn-outline-primary\" href=\"#\">PDF-Vorschau</a>"}]
+    }
+}}
+<div class="local-berufsbildung-kopfangaben d-flex flex-wrap align-items-start justify-content-between gap-3 {{^eingebettet}}mb-4{{/eingebettet}}">
+    <div class="local-berufsbildung-kopfangaben-text">
+        {{#hastitel}}
+        <h2 class="h4 mb-1 d-flex flex-wrap align-items-center gap-2">{{titel}}{{{badge}}}</h2>
+        {{/hastitel}}
+        {{#hasangaben}}
+        <ul class="list-unstyled d-flex flex-wrap column-gap-3 row-gap-1 text-muted mb-0">
+            {{#angaben}}
+            <li><i class="icon fa {{symbol}} fa-fw" aria-hidden="true"></i>{{{text}}}</li>
+            {{/angaben}}
+        </ul>
+        {{/hasangaben}}
+    </div>
+    {{#hasaktionen}}
+    <div class="local-berufsbildung-kopfangaben-aktionen d-grid d-sm-flex flex-wrap gap-2">
+        {{#aktionen}}{{{html}}}{{/aktionen}}
+    </div>
+    {{/hasaktionen}}
+</div>

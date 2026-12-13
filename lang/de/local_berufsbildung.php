@@ -528,6 +528,7 @@ $string['schritt:wann_in_tagen'] = 'in {$a->tage} Tagen, {$a->datum}';
 $string['schritt:wann_morgen'] = 'morgen, {$a->datum}';
 $string['schritt:wann_seit_gestern'] = 'seit gestern überfällig, {$a->datum}';
 $string['schritt:wann_seit_tagen'] = 'seit {$a->tage} Tagen überfällig, {$a->datum}';
+$string['seitenkopf:lehre'] = '{$a->beruf} · {$a->lehrjahr}. Lehrjahr, Semester {$a->semester}';
 $string['seitennavigation:uebersicht'] = 'Übersicht';
 $string['settings:akzentfarbe'] = 'Akzentfarbe der PDF-Dokumente';
 $string['settings:akzentfarbe_desc'] = 'Trägt die Abschnittstitel, die Kopfzeilen der Tabellen und die Gruppenbänder. Alle getönten Flächen sind dieselbe Farbe in unterschiedlicher Stärke. Dunkel wählen: die Kopfzeilen tragen weisse Schrift, und die Dokumente werden oft schwarzweiss kopiert. Leer lassen für den Standardwert.';

@@ -1,5 +1,20 @@
 # Changelog
 
+## [2.4.0] — 2026-12-13
+
+### Neu
+
+- **`output\seitenkopf`**: ein Kopf für alle Seiten über eine Person. Moodles Kopf mit Profilbild trägt Bereich und Person («Bildungsberichte von Anna Muster», eigene Sicht «Meine …»), darunter grau die Lehre («AU_EFZ · 1. Lehrjahr, Semester 1»), in einem Dokument ein Link zurück zur Übersicht und das Dokument als zweite Überschrift mit Status-Badge.
+- **`output\kopfangaben`**: die Angaben eines Dokuments als eine Zeile mit grauen Symbolen (Zeitraum, Frist, Fassung …), Daten ausgeschrieben, leere Angaben fallen weg; Nebenknöpfe rechts, auf dem Handy darunter in voller Breite.
+- `output\datum::zeitraum_lang()` («1. August 2026 – 31. Januar 2027»).
+- **`output\leer`**: «es gibt noch nichts» als grauer Satz statt als blauer Kasten.
+- `docs/gestaltung.md`: Abschnitte Seitenkopf und Kopfangaben.
+
+### Geändert
+
+- Leere Listen und Seiten (keine Lernenden, keine Treffer, keine Einträge …) als grauer Satz, übrige Hinweise der Seiten im Hinweis-Baustein statt als Moodle-Meldung. Moodle-Meldungen stehen nur noch nach einer Handlung.
+- Lizenzkopf der neuen Templates mit schliessender Zeile.
+
 ## [2.3.0] — 2026-12-11
 
 Einheitlicher Auftritt aller Plugins der Berufsbildung.

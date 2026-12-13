@@ -95,7 +95,7 @@ if ($id > 0) {
 
     $aenderungen = (new import_service())->aenderungen_fuer_import($id);
     if (empty($aenderungen)) {
-        echo $OUTPUT->notification(get_string('planverlauf:keine_aenderungen', 'local_berufsbildung'), 'info');
+        echo \local_berufsbildung\output\leer::render(get_string('planverlauf:keine_aenderungen', 'local_berufsbildung'));
     } else {
         echo $OUTPUT->heading(get_string(
             'planfreigabe:aenderungen',
@@ -114,7 +114,7 @@ if ($id > 0) {
 // eine Freigabe und der Lauf, den sie ausloest.
 $importe = plan_import::get_records_select('', [], 'zeitpunkt DESC, id DESC', '*', 0, $anzahl);
 if (empty($importe)) {
-    echo $OUTPUT->notification(get_string('planverlauf:keine', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('planverlauf:keine', 'local_berufsbildung'));
     echo $OUTPUT->footer();
     die();
 }

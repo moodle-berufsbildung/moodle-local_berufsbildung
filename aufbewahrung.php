@@ -52,7 +52,7 @@ $anstehend = (new zuordnung_retention_service())->anstehende_loeschungen();
 $vorschautage = zuordnung_retention_service::VORSCHAU_TAGE;
 
 if (empty($anstehend)) {
-    echo $OUTPUT->notification(get_string('aufbewahrung:anstehend_keine', 'local_berufsbildung', $vorschautage), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('aufbewahrung:anstehend_keine', 'local_berufsbildung', $vorschautage));
 } else {
     echo html_writer::tag('p', get_string('aufbewahrung:anstehend_beschreibung', 'local_berufsbildung', $vorschautage));
 
@@ -92,7 +92,7 @@ echo $OUTPUT->heading(get_string('aufbewahrung:dokumentiert', 'local_berufsbildu
 $eintraege = aufbewahrung::get_records([], 'gueltig_von', 'DESC');
 
 if (empty($eintraege)) {
-    echo $OUTPUT->notification(get_string('aufbewahrung:keine_eintraege', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('aufbewahrung:keine_eintraege', 'local_berufsbildung'));
 } else {
     $table = new html_table();
     $table->head = [

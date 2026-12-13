@@ -79,4 +79,15 @@ final class datum {
     public static function lang(int $zeitpunkt): string {
         return userdate($zeitpunkt, get_string('strftimedate', 'langconfig'));
     }
+
+    /**
+     * Zeitraum lang: "1. August 2026 – 31. Januar 2027", fuer Kopfangaben.
+     *
+     * @param int $von
+     * @param int $bis
+     * @return string
+     */
+    public static function zeitraum_lang(int $von, int $bis): string {
+        return self::lang($von) . ' – ' . self::lang($bis);
+    }
 }

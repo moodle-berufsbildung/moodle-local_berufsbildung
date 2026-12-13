@@ -1,0 +1,63 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_berufsbildung/seitenkopf
+
+    Der gemeinsame Baustein "Seitenkopf", siehe output\seitenkopf: was auf
+    einer Seite ueber eine Person unter Moodles Kopf steht - die Lehre, der
+    Link zurueck zur Uebersicht und das Dokument mit seinen Kopfangaben.
+
+    Context variables required for this template:
+    * haslehre - bool
+    * lehre - string, Klartext
+    * haszurueck - bool
+    * zurueckurl - string
+    * zuruecktext - string
+    * haskopfangaben - bool
+    * kopfangaben - Kontext von local_berufsbildung/kopfangaben, mit eingebettet
+
+    Example context (json):
+    {
+        "haslehre": true,
+        "lehre": "AU_EFZ · 1. Lehrjahr, Semester 1",
+        "haszurueck": true,
+        "zurueckurl": "#",
+        "zuruecktext": "Alle Bildungsberichte",
+        "haskopfangaben": true,
+        "kopfangaben": {
+            "eingebettet": true,
+            "hastitel": true,
+            "titel": "Bildungsbericht 1. Semester",
+            "badge": "",
+            "hasangaben": false,
+            "angaben": [],
+            "hasaktionen": false,
+            "aktionen": []
+        }
+    }
+}}
+<div class="local-berufsbildung-seitenkopf mb-4">
+    {{#haslehre}}
+    <p class="local-berufsbildung-seitenkopf-lehre text-muted mb-2">{{lehre}}</p>
+    {{/haslehre}}
+    {{#haszurueck}}
+    <p class="mb-2"><a href="{{zurueckurl}}"><i class="icon fa fa-chevron-left fa-fw" aria-hidden="true"></i>{{zuruecktext}}</a></p>
+    {{/haszurueck}}
+    {{#haskopfangaben}}
+    {{#kopfangaben}}{{> local_berufsbildung/kopfangaben}}{{/kopfangaben}}
+    {{/haskopfangaben}}
+</div>

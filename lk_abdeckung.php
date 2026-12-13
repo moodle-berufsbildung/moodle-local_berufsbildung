@@ -53,9 +53,13 @@ echo html_writer::tag('p', get_string('lkabdeckung:einleitung', 'local_berufsbil
 $abdeckung = get_config('core_competency', 'enabled') ? (new lk_abdeckung_service())->fuer_beruf($beruf) : null;
 
 if (!get_config('core_competency', 'enabled')) {
-    echo $OUTPUT->notification(get_string('blocklk:kompetenzen_aus', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\hinweis::render(
+        '',
+        get_string('blocklk:kompetenzen_aus', 'local_berufsbildung'),
+        \local_berufsbildung\output\hinweis::INFO
+    );
 } else if ($abdeckung === null) {
-    echo $OUTPUT->notification(get_string('blocklk:kein_rahmen', 'local_berufsbildung', s($beruf)), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('blocklk:kein_rahmen', 'local_berufsbildung', s($beruf)));
 } else {
     echo lk_abdeckung::render($abdeckung, (bool) $nuroffen, $seitenurl);
 }

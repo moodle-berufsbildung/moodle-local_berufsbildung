@@ -79,6 +79,10 @@ if ($data = $form->get_data()) {
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->notification(get_string('aufloesung:hinweis_folgen', 'local_berufsbildung'), 'info');
+echo \local_berufsbildung\output\hinweis::render(
+    '',
+    get_string('aufloesung:hinweis_folgen', 'local_berufsbildung'),
+    \local_berufsbildung\output\hinweis::INFO
+);
 $form->display();
 echo $OUTPUT->footer();

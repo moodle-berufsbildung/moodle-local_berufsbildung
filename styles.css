@@ -1707,3 +1707,23 @@
 .local-berufsbildung-hinweis-text > :last-child {
     margin-bottom: 0;
 }
+
+/*
+ * Kopfangaben (output\kopfangaben): der Text nimmt den Platz, die
+ * Nebenknoepfe stehen rechts daneben; erst wenn weniger als 20rem Text
+ * bleibt, rutschen sie darunter und nehmen auf dem Handy die ganze Breite.
+ */
+.local-berufsbildung-kopfangaben-text {
+    flex: 1 1 20rem;
+    min-width: 0;
+}
+
+.local-berufsbildung-kopfangaben-aktionen {
+    flex: 1 1 100%;
+}
+
+@media (min-width: 576px) {
+    .local-berufsbildung-kopfangaben-aktionen {
+        flex: 0 0 auto;
+    }
+}

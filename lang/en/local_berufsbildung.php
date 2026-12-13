@@ -528,6 +528,7 @@ $string['schritt:wann_in_tagen'] = 'in {$a->tage} days, {$a->datum}';
 $string['schritt:wann_morgen'] = 'tomorrow, {$a->datum}';
 $string['schritt:wann_seit_gestern'] = 'overdue since yesterday, {$a->datum}';
 $string['schritt:wann_seit_tagen'] = 'overdue for {$a->tage} days, {$a->datum}';
+$string['seitenkopf:lehre'] = '{$a->beruf} · year {$a->lehrjahr}, semester {$a->semester}';
 $string['seitennavigation:uebersicht'] = 'Overview';
 $string['settings:akzentfarbe'] = 'Accent colour of the PDF documents';
 $string['settings:akzentfarbe_desc'] = 'Used for section headings, table header rows and group bands. Every tinted surface is this one colour at different strengths. Choose a dark colour: header rows carry white text, and the documents are often photocopied in black and white. Leave empty for the default.';

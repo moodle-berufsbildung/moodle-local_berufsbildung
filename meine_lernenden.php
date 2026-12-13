@@ -115,7 +115,7 @@ echo $OUTPUT->header();
 echo seitennavigation::render(menuepunkt::MEINE_LERNENDEN);
 
 if (empty($eintraege)) {
-    echo $OUTPUT->notification(get_string('meine_lernenden:keine_lernenden', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('meine_lernenden:keine_lernenden', 'local_berufsbildung'));
 } else {
     $collector = new collector();
     $quellennamen = $collector->get_quelle_namen();
@@ -313,7 +313,7 @@ if (empty($eintraege)) {
     $gefiltert = lernenden_roster::filtere($eintraege, $suchbegriff, $berufsfilter, $nurhandlungsbedarf);
 
     if (empty($gefiltert)) {
-        echo $OUTPUT->notification(get_string('meine_lernenden:keine_treffer', 'local_berufsbildung'), 'info');
+        echo \local_berufsbildung\output\leer::render(get_string('meine_lernenden:keine_treffer', 'local_berufsbildung'));
     }
 
     echo html_writer::start_tag('div', ['class' => 'local-berufsbildung-roster-grid']);

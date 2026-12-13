@@ -85,7 +85,7 @@ echo $OUTPUT->header();
 echo html_writer::tag('p', get_string('berufrahmen:einleitung', 'local_berufsbildung'));
 
 if (empty($paare)) {
-    echo $OUTPUT->notification(get_string('berufrahmen:keine', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('berufrahmen:keine', 'local_berufsbildung'));
 } else {
     $table = new html_table();
     $table->head = [
@@ -116,9 +116,9 @@ if (empty($paare)) {
 }
 
 if (empty($rahmenoptionen)) {
-    echo $OUTPUT->notification(get_string('berufrahmen:keine_rahmen', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('berufrahmen:keine_rahmen', 'local_berufsbildung'));
 } else if (empty($offeneberufe)) {
-    echo $OUTPUT->notification(get_string('berufrahmen:keine_berufe', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('berufrahmen:keine_berufe', 'local_berufsbildung'));
 } else {
     $form->display();
 }

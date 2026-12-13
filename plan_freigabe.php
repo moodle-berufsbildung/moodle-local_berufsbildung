@@ -78,7 +78,7 @@ echo $OUTPUT->header();
 
 $wartende = plan_import::get_records(['status' => 'zur_freigabe'], 'zeitpunkt', 'DESC');
 if (empty($wartende)) {
-    echo $OUTPUT->notification(get_string('planfreigabe:keine', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('planfreigabe:keine', 'local_berufsbildung'));
     echo $OUTPUT->footer();
     die();
 }

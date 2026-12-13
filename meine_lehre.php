@@ -57,7 +57,11 @@ $PAGE->set_heading($titel);
 // Navigationseintrag erhalten: Für sie verwaltet dieses Plugin keine Lehre.
 if (api::ist_uek_extern($lernendeid)) {
     echo $OUTPUT->header();
-    echo $OUTPUT->notification(get_string('meine_lehre:uek_extern', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\hinweis::render(
+        '',
+        get_string('meine_lehre:uek_extern', 'local_berufsbildung'),
+        \local_berufsbildung\output\hinweis::INFO
+    );
     echo $OUTPUT->footer();
     exit;
 }
@@ -306,7 +310,7 @@ if ($stand !== null) {
     // aufloesbar, auch kein Versetzungsplan. Dieselbe Meldung deckt den
     // Fall ab, dass sich die Ausbildungskonfiguration waehrend des
     // Seitenaufbaus aendert und der Stand deshalb entfaellt.
-    echo $OUTPUT->notification(get_string('meine_lehre:kein_ausbildungsstand', 'local_berufsbildung'), 'info');
+    echo \local_berufsbildung\output\leer::render(get_string('meine_lehre:kein_ausbildungsstand', 'local_berufsbildung'));
 }
 
 echo $OUTPUT->footer();

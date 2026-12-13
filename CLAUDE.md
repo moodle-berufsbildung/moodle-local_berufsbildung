@@ -48,7 +48,7 @@ Aufsetzende Plugins: `local_lerndokumentation`, `local_bildungsbericht` und `loc
 
 ## Gestaltung
 
-Massgebend ist `docs/gestaltung.md`, für alle fünf Plugins der Berufsbildung. Vor jeder sichtbaren Änderung lesen. Dieses Plugin besitzt die gemeinsamen Bausteine: `output\status_ton`, `output\naechster_schritt`, `output\hinweis`, `output\knopf`, `output\datum` und das Template `erledigt`. Die Kurzfassung:
+Massgebend ist `docs/gestaltung.md`, für alle fünf Plugins der Berufsbildung. Vor jeder sichtbaren Änderung lesen. Dieses Plugin besitzt die gemeinsamen Bausteine: `output\status_ton`, `output\naechster_schritt`, `output\hinweis`, `output\knopf`, `output\datum`, `output\seitenkopf`, `output\kopfangaben` und das Template `erledigt`. Die Kurzfassung:
 
 - Moodle Boost, ruhig: keine grossen Farbflächen, keine eigenen Hex-Farben, Akzent nur Moodle-Blau.
 - Status nur in den vier Tönen von `status_ton` (grau offen, blau wartet, grün erledigt, rot nur überfällig).
