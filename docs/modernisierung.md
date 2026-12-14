@@ -153,6 +153,19 @@ nicht nötig.
 erstem Nutzer, dann die übrigen vier. Vor der Umstellung die neuen Warnungen
 (codechecker, phpdoc) im jeweiligen Plugin beheben.
 
+**Stand 14.12.2026.** Der gemeinsame Workflow liegt im Branch
+`feature/gemeinsame-ci` von `moodle-berufsbildung/.github`. Er liest
+Komponente, Verzeichnis und ZIP-Namen aus `version.php`. Ausser
+`requires-berufsbildung` braucht er nur die Eingabe `release`, die
+standardmässig eingeschaltet ist. moodle-plugin-ci steht fest auf 4.5.13,
+in `moodle-plugin-ci/composer.json` des Repos (Dependabot, `composer`).
+In 4.5.13 ist der Grunt-Fehler behoben, wegen dem local_berufsbildung auf
+4.5.11 stand. Neu für alle: JIT aus, alle Prüfungen laufen auch nach einem
+Fehler weiter, Behat mit `--dump`, und das Artefakt `amd-build` ersetzt
+`build-amd.yml`. local_berufsbildung ruft den Workflow im gleichnamigen
+Branch auf. Ungeprüft: Der Workflow ist noch nicht gelaufen, die
+phpdoc-Warnungen sind noch nicht behoben.
+
 ### M4 – Zeit über `\core\clock` (Priorität 2)
 
 **Befund.** Fristen, Semestergrenzen, Erinnerungen und Aufbewahrung rechnen
