@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\hilfe;
 
 use core_user\hook\extend_user_menu;
+use local_berufsbildung\hook\hilfe_sammeln;
 use local_berufsbildung\hook_callbacks;
 use local_berufsbildung\output\hilfe_link;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -269,6 +270,10 @@ final class sammlung_test extends \advanced_testcase {
 
     public function test_benutzermenue_nur_mit_abschnitten(): void {
         $this->resetAfterTest();
+        // Ohne Lehre und Lernende koennten nur aufsetzende Plugins etwas
+        // melden; hier meldet keines etwas.
+        $this->redirectHook(hilfe_sammeln::class, static function (): void {
+        });
 
         $this->setUser($this->getDataGenerator()->create_user());
         $ohne = $this->benutzermenue();
@@ -276,11 +281,7 @@ final class sammlung_test extends \advanced_testcase {
         $this->setUser($this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_lernende());
         $mit = $this->benutzermenue();
 
-        // Ohne Lehre und Lernende koennen nur aufsetzende Plugins etwas
-        // melden - in der CI dieses Plugins keines.
-        if (empty(get_plugins_with_function('berufsbildung_hilfe'))) {
-            $this->assertSame([], $ohne);
-        }
+        $this->assertSame([], $ohne);
         $this->assertCount(1, $mit);
         $this->assertStringContainsString('/local/berufsbildung/hilfe.php', $mit[0]);
     }

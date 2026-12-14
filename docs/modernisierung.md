@@ -69,7 +69,7 @@ eigenen `lib.php`-Callbacks laufend auf Hooks um.
 
 Jede Hook-Klasse ist `final`, trägt `#[\core\attribute\label]`,
 `#[\core\attribute\tags('local_berufsbildung')]` und
-`#[\core\attribute\hook\replaces_callbacks([...])]` mit dem alten Callback.
+`#[\core\attribute\hook\replaces_callbacks(...)]` mit dem alten Callback.
 Damit erscheinen sie unter *Website-Administration ▸ Entwicklung ▸ Hooks*,
 und Moodle meldet Plugins, die noch den alten Callback haben.
 
@@ -98,6 +98,12 @@ Tests für Collector, Hilfe, Navigation, Dashboard und Rollenabgleich bleiben
 und müssen unverändert grün sein.
 
 **Version.** local_berufsbildung 3.0.0 (öffentliche Schnittstelle geändert).
+
+**Stand 14.12.2026.** Umgesetzt wie beschrieben: local_berufsbildung 3.0.0
+mit den sechs Hooks und `local\hooks` (Auslösen, alte Callbacks,
+Fehlerisolation je Beitrag). Die vier anderen Plugins melden sich nur noch
+über `db/hooks.php` an und verlangen 3.0.0: lerndokumentation 2.7.0 (mit L1),
+bildungsbericht 1.7.0, üK 2.3.0, Block 0.6.0, dessen `lib.php` ganz wegfällt.
 Die anderen Plugins verlangen danach 3.0.0.
 
 ### M2 – PHPUnit-Metadaten als Attribute (Priorität 1)
@@ -236,7 +242,8 @@ auch in eigenen Berichten nutzbar sind. Pro Liste entscheiden; kein Muss.
    Erledigt am 14.12.2026.
 3. ~~**M2** PHPUnit-Attribute in allen fünf Plugins. Mechanisch, kein Risiko,
    und Voraussetzung für saubere Testläufe.~~ Erledigt am 14.12.2026.
-4. **M1** Hooks: zuerst local_berufsbildung 3.0.0, dann die vier anderen.
+4. ~~**M1** Hooks: zuerst local_berufsbildung 3.0.0, dann die vier anderen.~~
+   Umgesetzt am 14.12.2026.
 5. **Plugin-eigene Punkte** (siehe deren Pläne), vor allem der Umbau von
    local_uekkn.
 6. **M4** Uhr, je Plugin.

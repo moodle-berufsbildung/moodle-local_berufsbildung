@@ -29,6 +29,8 @@ namespace local_berufsbildung;
 use core\hook\navigation\primary_extend;
 use core_user\hook\extend_user_menu;
 use local_berufsbildung\hilfe\sammlung;
+use local_berufsbildung\hook\menuepunkte_sammeln;
+use local_berufsbildung\local\hooks;
 use local_berufsbildung\navigation\menuepunkt;
 use local_berufsbildung\navigation\sichtbarkeit;
 use moodle_url;
@@ -42,8 +44,8 @@ use navigation_node;
  *
  * Drei Eintraege, je nach Rolle: "Meine Lehre" fuer Lernende, "Meine
  * Lernenden" fuer ausbildende Personen, "Berufsbildung" fuer die Leitung.
- * Aufsetzende Plugins melden Unterpunkte ueber den Callback
- * <plugin>_berufsbildung_navigation() (navigation\menuepunkt). Unter
+ * Aufsetzende Plugins melden Unterpunkte ueber den Hook
+ * hook\menuepunkte_sammeln (navigation\menuepunkt). Unter
  * "Meine Lehre" und "Meine Lernenden" erscheinen sie als Reiter auf der
  * Seite (output\seitennavigation), die Eintraege hier bleiben direkte
  * Links. "Berufsbildung" hat keine eigene Seite, besteht nur aus
@@ -63,7 +65,7 @@ class hook_callbacks {
     /** Key des Core-Knotens "Website-Administration" in der primaeren Navigation. */
     private const SITEADMIN_KEY = 'siteadminnode';
 
-    /** Callback in der lib.php der aufsetzenden Plugins. */
+    /** Der alte Callback in lib.php, den hook\menuepunkte_sammeln ersetzt (bis 4.0). */
     private const CALLBACK = 'berufsbildung_navigation';
 
     /**
@@ -200,20 +202,11 @@ class hook_callbacks {
      * @return array<string, menuepunkt[]>
      */
     public static function gemeldete_menuepunkte(): array {
+        $hook = hooks::ausloesen(new menuepunkte_sammeln());
         $je = [];
-        foreach (get_plugins_with_function(self::CALLBACK) as $funktionenjetyp) {
-            foreach ($funktionenjetyp as $plugin => $funktion) {
-                try {
-                    $punkte = $funktion();
-                } catch (\Throwable $e) {
-                    debugging("{$plugin}_" . self::CALLBACK . '(): ' . $e->getMessage(), DEBUG_DEVELOPER);
-                    continue;
-                }
-                foreach ($punkte as $punkt) {
-                    if ($punkt instanceof menuepunkt) {
-                        $je[$punkt->menue][] = $punkt;
-                    }
-                }
+        foreach (hooks::beitraege($hook->angemeldet(), self::CALLBACK) as $punkt) {
+            if ($punkt instanceof menuepunkt) {
+                $je[$punkt->menue][] = $punkt;
             }
         }
 

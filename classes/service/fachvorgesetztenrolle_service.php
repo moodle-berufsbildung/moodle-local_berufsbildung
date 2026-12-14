@@ -27,6 +27,8 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use context_system;
+use local_berufsbildung\hook\fachvorgesetztenrechte_sammeln;
+use local_berufsbildung\hook\leitungsrechte_sammeln;
 use local_berufsbildung\persistent\block_fv;
 
 /**
@@ -34,8 +36,8 @@ use local_berufsbildung\persistent\block_fv;
  * Person, die bei mindestens einem Ausbildungsblock als fachvorgesetzt
  * eingetragen ist - und wird ihr wieder entzogen, sobald sie es bei keinem
  * mehr ist. Welche Capabilities die Rolle traegt, melden die aufsetzenden
- * Plugins ueber den Callback <plugin>_berufsbildung_fachvorgesetzt_capabilities()
- * (wie bei der Leitungsrolle); Kontextlevel und Capabilities stellt
+ * Plugins ueber den Hook hook\fachvorgesetztenrechte_sammeln (wie bei der
+ * Leitungsrolle); Kontextlevel und Capabilities stellt
  * stelle_sicher() wieder her.
  *
  * Die Rolle oeffnet fuer sich allein nichts: die aufsetzenden Plugins
@@ -50,8 +52,17 @@ class fachvorgesetztenrolle_service extends leitungsrolle_service {
     /** Kurzname der Rolle. */
     public const SHORTNAME = 'berufsbildung_fachvorgesetzt';
 
-    /** Callback in der lib.php der aufsetzenden Plugins. */
+    /** Der alte Callback in lib.php, den der Hook ersetzt (bis 4.0). */
     protected const CALLBACK = 'berufsbildung_fachvorgesetzt_capabilities';
+
+    /**
+     * Der Hook, ueber den die aufsetzenden Plugins die Capabilities melden.
+     *
+     * @return leitungsrechte_sammeln|fachvorgesetztenrechte_sammeln
+     */
+    protected function neuer_hook(): leitungsrechte_sammeln|fachvorgesetztenrechte_sammeln {
+        return new fachvorgesetztenrechte_sammeln();
+    }
 
     /**
      * Vollstaendiger Abgleich: alle eingetragenen Fachvorgesetzten mit einem

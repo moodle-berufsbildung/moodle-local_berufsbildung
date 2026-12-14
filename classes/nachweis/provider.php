@@ -27,10 +27,9 @@ declare(strict_types=1);
 namespace local_berufsbildung\nachweis;
 
 /**
- * Registrierung ueber den Standard-Plugin-Callback
- * "<component>_berufsbildung_nachweis_provider()" in lib.php - siehe
- * docs/konzept.md Abschnitt 6. Wird ueber get_plugins_with_function()
- * eingesammelt, das Basis-Plugin kennt keine einzelne Quelle namentlich.
+ * Registrierung ueber den Hook hook\nachweisquellen_sammeln - siehe
+ * docs/konzept.md Abschnitt 6. Das Basis-Plugin kennt keine einzelne Quelle
+ * namentlich.
  */
 interface provider {
     /**

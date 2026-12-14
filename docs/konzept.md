@@ -70,7 +70,7 @@ Endgültig gelöscht wird eine Zuordnung nur in drei Fällen (`CLAUDE.md` Archit
 
 Früher, auf eine Löschanfrage hin, wird nur gelöscht, wenn die Ausbildung abgeschlossen und keine Aufbewahrungspflicht dokumentiert ist (`api::darf_personendaten_geloescht_werden()`).
 
-**Feld `rolle`**: `hauptverantwortlich` ist der Normalfall, `stellvertretung` eine zusätzliche Zuständigkeit, etwa während einer Ferienabwesenheit. Je Lernende/r und Rolle läuft höchstens eine Zuordnung, verschiedene Rollen dürfen gleichzeitig laufen. Aufrufende Plugins müssen den Wert abfragen, nicht annehmen. Fachvorgesetzte (Arbeitsplatzberichte) sind bewusst **kein** weiterer Wert: sie sind nicht für die ganze lernende Person zuständig, sondern nur für deren Einsatz in ihrer Abteilung. Sie stehen je Ausbildungsblock in `local_berufsbildung_block_fv` und kommen über `api::get_fachvorgesetzte()` und `api::ist_fachvorgesetzt_fuer_block()`; die Systemrolle `berufsbildung_fachvorgesetzt` wird automatisch gepflegt und trägt nur die Capabilities, die aufsetzende Plugins über `<plugin>_berufsbildung_fachvorgesetzt_capabilities()` melden.
+**Feld `rolle`**: `hauptverantwortlich` ist der Normalfall, `stellvertretung` eine zusätzliche Zuständigkeit, etwa während einer Ferienabwesenheit. Je Lernende/r und Rolle läuft höchstens eine Zuordnung, verschiedene Rollen dürfen gleichzeitig laufen. Aufrufende Plugins müssen den Wert abfragen, nicht annehmen. Fachvorgesetzte (Arbeitsplatzberichte) sind bewusst **kein** weiterer Wert: sie sind nicht für die ganze lernende Person zuständig, sondern nur für deren Einsatz in ihrer Abteilung. Sie stehen je Ausbildungsblock in `local_berufsbildung_block_fv` und kommen über `api::get_fachvorgesetzte()` und `api::ist_fachvorgesetzt_fuer_block()`; die Systemrolle `berufsbildung_fachvorgesetzt` wird automatisch gepflegt und trägt nur die Capabilities, die aufsetzende Plugins über den Hook `hook\fachvorgesetztenrechte_sammeln` melden.
 
 ---
 
@@ -513,16 +513,42 @@ Bewusst arm gehalten: keine Notenlogik, keine üK-Spezifika, keine Skalen. Eine 
 
 ### Registrierung
 
-Provider registrieren sich über den Standard-Plugin-Callback:
+Provider melden sich seit 3.0.0 über den Hook `local_berufsbildung\hook\nachweisquellen_sammeln` an:
 
 ```php
-// In lib.php des liefernden Plugins:
-function local_uek_kompetenznachweis_berufsbildung_nachweis_provider(): \local_berufsbildung\nachweis\provider {
-    return new \local_uek_kompetenznachweis\nachweis_provider();
+// db/hooks.php des liefernden Plugins:
+$callbacks = [
+    [
+        'hook' => \local_berufsbildung\hook\nachweisquellen_sammeln::class,
+        'callback' => [\local_uekkn\hook_callbacks::class, 'nachweisquellen_sammeln'],
+    ],
+];
+
+// classes/hook_callbacks.php:
+public static function nachweisquellen_sammeln(nachweisquellen_sammeln $hook): void {
+    $hook->hinzufuegen('local_uekkn', new nachweis_provider());
 }
 ```
 
-Das Basis-Plugin sammelt sie über `get_plugins_with_function()` ein. Es kennt keine einzelne Quelle namentlich; ein neues lieferndes Plugin braucht keine Änderung hier.
+Das Basis-Plugin kennt keine einzelne Quelle namentlich; ein neues lieferndes Plugin braucht keine Änderung hier.
+
+### Erweiterungspunkte
+
+Alle Anschlussstellen für aufsetzende Plugins sind seit 3.0.0 Hooks unter `local_berufsbildung\hook` (unter *Website-Administration ▸ Entwicklung ▸ Hooks* mit dem Tag `local_berufsbildung`):
+
+| Hook | Inhalt | Ersetzt den Callback in `lib.php` |
+|---|---|---|
+| `nachweisquellen_sammeln` | `hinzufuegen(string $komponente, nachweis\provider $provider)` | `berufsbildung_nachweis_provider` |
+| `hilfe_sammeln` | `hinzufuegen(string $komponente, Closure $abschnitte)` | `berufsbildung_hilfe` |
+| `menuepunkte_sammeln` | `hinzufuegen(string $komponente, Closure $menuepunkte)` | `berufsbildung_navigation` |
+| `dashboard_sammeln` | `$userid`; `hinzufuegen(string $komponente, Closure $teile)`, die Closure bekommt `$userid` | `berufsbildung_dashboard` |
+| `leitungsrechte_sammeln` | `hinzufuegen(string $komponente, array $capabilities)` | `berufsbildung_leitung_capabilities` |
+| `fachvorgesetztenrechte_sammeln` | `hinzufuegen(string $komponente, array $capabilities)` | `berufsbildung_fachvorgesetzt_capabilities` |
+| `faelligkeiten_geaendert` | `$lernendeid`; ausgelöst nach einer Handlung, die Fälligkeiten ändert | – |
+
+**Fehlerisolation.** Moodles Hook-Manager fängt Fehler einzelner Callbacks nicht ab. Die Hook-Callbacks melden deshalb nur an: eine Quelle, eine Closure oder Daten. Die Closures ruft das Basis-Plugin danach je Plugin in `try/catch` auf (`local\hooks::beitraege()`); scheitert eine, fehlen nur die Abschnitte, Menüpunkte oder Teile dieses Plugins. Während Installation und Upgrade werden die Hooks nicht ausgelöst, wie früher `get_plugins_with_function()`.
+
+**Übergang.** Bis 4.0 liest das Basis-Plugin neben dem Hook auch die alten Callbacks, über `get_plugins_with_function(..., migratedtohook: true)`. Weil die Hooks `replaces_callbacks` tragen, überspringt Moodle den alten Callback eines Plugins, das den Hook schon bedient, und meldet die übrigen als veraltet. So fehlen bei einem halben Update (Basis neu, ein aufsetzendes Plugin noch alt) keine Menüpunkte oder Nachweise.
 
 ### Berechtigung
 
