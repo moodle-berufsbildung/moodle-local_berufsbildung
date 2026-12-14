@@ -27,13 +27,13 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\semester_calculator::class)]
 /**
  * Tests fuer semester_calculator.
- *
- * @covers \local_berufsbildung\service\semester_calculator
  */
+#[CoversClass(\local_berufsbildung\service\semester_calculator::class)]
 final class semester_calculator_test extends advanced_testcase {
     /**
      * Pruefbeispiele fuer Jahrgang 2026 aus docs/schnitt1.md.
@@ -57,14 +57,12 @@ final class semester_calculator_test extends advanced_testcase {
     /**
      * Prueft die Semesterberechnung an allen Pruefbeispielen.
      *
-     * @dataProvider berechne_semester_provider
-     *
      * @param int $stichtagjahr
      * @param int $stichtagmonat
      * @param int $stichtagtag
      * @param int|null $erwartet
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('berechne_semester_provider')]
+    #[DataProvider('berechne_semester_provider')]
     public function test_berechne_semester(int $stichtagjahr, int $stichtagmonat, int $stichtagtag, ?int $erwartet): void {
         $calculator = new semester_calculator();
         $jahrgang = 2026;

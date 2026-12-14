@@ -30,13 +30,12 @@ use advanced_testcase;
 use local_berufsbildung\ausbildungsstand;
 use local_berufsbildung\nachweis\station;
 use local_berufsbildung\nachweis\stationen;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\lernenden_roster::class)]
 /**
  * Tests fuer lernenden_roster.
- *
- * @covers \local_berufsbildung\output\lernenden_roster
  */
+#[CoversClass(\local_berufsbildung\output\lernenden_roster::class)]
 final class lernenden_roster_test extends advanced_testcase {
     /**
      * Baut einen Ausbildungsstand fuer den Roster.

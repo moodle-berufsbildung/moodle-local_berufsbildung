@@ -29,6 +29,8 @@ namespace local_berufsbildung\nachweis;
 use advanced_testcase;
 use local_berufsbildung\persistent\zuordnung;
 use moodle_exception;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -44,12 +46,10 @@ require_once(__DIR__ . '/../fixtures/collector_test_schnellaktion_provider.php')
 require_once(__DIR__ . '/../fixtures/collector_test_stationen_provider.php');
 require_once(__DIR__ . '/../fixtures/collector_test_dokumentation_provider.php');
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\nachweis\collector::class)]
 /**
  * Tests fuer collector.
- *
- * @covers \local_berufsbildung\nachweis\collector
  */
+#[CoversClass(\local_berufsbildung\nachweis\collector::class)]
 final class collector_test extends advanced_testcase {
     /**
      * Legt eine Zuordnung zwischen Berufsbildner/in und Lernender an.
@@ -751,11 +751,10 @@ final class collector_test extends advanced_testcase {
      * Zuordnung gibt keine Stationen mehr, eine erst morgen beginnende
      * noch keine.
      *
-     * @dataProvider zuordnungen_ohne_zustaendigkeit_heute
      * @param int $von Beginn der Zuordnung relativ zu jetzt
      * @param int|null $bis Ende der Zuordnung relativ zu jetzt, null offen
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('zuordnungen_ohne_zustaendigkeit_heute')]
+    #[DataProvider('zuordnungen_ohne_zustaendigkeit_heute')]
     public function test_get_stationen_ohne_zustaendigkeit_heute_verweigert(int $von, ?int $bis): void {
         $this->resetAfterTest();
 

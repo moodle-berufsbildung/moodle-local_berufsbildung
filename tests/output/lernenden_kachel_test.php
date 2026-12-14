@@ -28,13 +28,12 @@ namespace local_berufsbildung\output;
 
 use advanced_testcase;
 use local_berufsbildung\nachweis\schnellaktion;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\lernenden_kachel::class)]
 /**
  * Tests fuer lernenden_kachel.
- *
- * @covers \local_berufsbildung\output\lernenden_kachel
  */
+#[CoversClass(\local_berufsbildung\output\lernenden_kachel::class)]
 final class lernenden_kachel_test extends advanced_testcase {
     /**
      * Die Schaltflaeche steht ausserhalb von <details> - im <summary> waere

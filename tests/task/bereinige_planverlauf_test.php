@@ -28,16 +28,15 @@ namespace local_berufsbildung\task;
 
 use advanced_testcase;
 use local_berufsbildung\persistent\einsatz_aenderung;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\task\bereinige_planverlauf::class)]
 /**
  * Tests fuer bereinige_planverlauf.
  *
  * Die Grenze prueft versetzungsplan\import_service_test. Hier nur, dass die
  * Aufgabe sie zum heutigen Zeitpunkt anwendet.
- *
- * @covers \local_berufsbildung\task\bereinige_planverlauf
  */
+#[CoversClass(\local_berufsbildung\task\bereinige_planverlauf::class)]
 final class bereinige_planverlauf_test extends advanced_testcase {
     public function test_loescht_was_aelter_als_ein_jahr_ist(): void {
         global $DB;

@@ -35,17 +35,16 @@ use core_privacy\local\request\writer;
 use local_berufsbildung\persistent\block_fv;
 use local_berufsbildung\service\fachvorgesetzte_service;
 use local_berufsbildung\service\fachvorgesetztenrolle_service;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\privacy\provider::class)]
 /**
  * Tests fuer provider, Teil local_berufsbildung_block_fv.
  *
  * Die Eintraege entstehen ohne angemeldete Person (usermodified = 0): so
  * findet der Provider die fachvorgesetzte Person ueber fv.userid und nicht
  * ueber die Bearbeitungsspur.
- *
- * @covers \local_berufsbildung\privacy\provider
  */
+#[CoversClass(\local_berufsbildung\privacy\provider::class)]
 final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_testcase {
     /** @var int Block A1. */
     private int $blocka;

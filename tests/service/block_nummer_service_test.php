@@ -29,13 +29,12 @@ namespace local_berufsbildung\service;
 use advanced_testcase;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\block_nummer_service::class)]
 /**
  * Tests fuer block_nummer_service.
- *
- * @covers \local_berufsbildung\service\block_nummer_service
  */
+#[CoversClass(\local_berufsbildung\service\block_nummer_service::class)]
 final class block_nummer_service_test extends advanced_testcase {
     /**
      * Legt einen Block an.

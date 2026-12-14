@@ -29,13 +29,12 @@ namespace local_berufsbildung\output;
 use advanced_testcase;
 use local_berufsbildung\service\lk_abdeckung_service;
 use moodle_url;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\lk_abdeckung::class)]
 /**
  * Tests fuer lk_abdeckung.
- *
- * @covers \local_berufsbildung\output\lk_abdeckung
  */
+#[CoversClass(\local_berufsbildung\output\lk_abdeckung::class)]
 final class lk_abdeckung_test extends advanced_testcase {
     /**
      * Ein Rahmen mit einem zugeordneten und einem offenen LK; B1 vermittelt

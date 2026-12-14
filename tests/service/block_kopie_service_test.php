@@ -30,13 +30,12 @@ use advanced_testcase;
 use core_competency\competency;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\block_lk;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\block_kopie_service::class)]
 /**
  * Tests fuer block_kopie_service.
- *
- * @covers \local_berufsbildung\service\block_kopie_service
  */
+#[CoversClass(\local_berufsbildung\service\block_kopie_service::class)]
 final class block_kopie_service_test extends advanced_testcase {
     /** @var competency[] Nach ID-Nummer. */
     private array $kompetenzen = [];

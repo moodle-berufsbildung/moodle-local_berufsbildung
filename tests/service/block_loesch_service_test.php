@@ -30,13 +30,13 @@ use advanced_testcase;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\block_lk;
 use local_berufsbildung\persistent\einsatz;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\block_loesch_service::class)]
 /**
  * Tests fuer block_loesch_service.
- *
- * @covers \local_berufsbildung\service\block_loesch_service
  */
+#[CoversClass(\local_berufsbildung\service\block_loesch_service::class)]
 final class block_loesch_service_test extends advanced_testcase {
     /** Fester Stichtag, damit die Grenzfaelle nicht von der Laufzeit abhaengen: Montag, 2. Maerz 2026. */
     private const STICHTAG = 1772406000;
@@ -127,10 +127,9 @@ final class block_loesch_service_test extends advanced_testcase {
      * noch laeuft. Randfall: ein Einsatz, der genau am Stichtag beginnt,
      * gilt wie im Kompetenzraster als begonnen.
      *
-     * @dataProvider begonnene_einsaetze
      * @param int $versatz Beginn des Einsatzes relativ zum Stichtag, in Sekunden
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('begonnene_einsaetze')]
+    #[DataProvider('begonnene_einsaetze')]
     public function test_block_mit_begonnenem_einsatz_bleibt(int $versatz): void {
         $this->resetAfterTest();
         $block = $this->block('B1', 1);

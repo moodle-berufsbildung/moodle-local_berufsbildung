@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\semester_stepper::class)]
 /**
  * Tests fuer semester_stepper.
- *
- * @covers \local_berufsbildung\output\semester_stepper
  */
+#[CoversClass(\local_berufsbildung\output\semester_stepper::class)]
 final class semester_stepper_test extends advanced_testcase {
     /**
      * Zaehlt die Segmente je Zustand. Das laufende traegt dieselbe

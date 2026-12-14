@@ -33,14 +33,14 @@ use local_berufsbildung\persistent\block_lk;
 use local_berufsbildung\persistent\einsatz;
 use local_berufsbildung\raster_bereich;
 use local_berufsbildung\raster_kompetenz;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 use stdClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\versetzungsplan\raster_analyse::class)]
 /**
  * Tests fuer raster_analyse.
- *
- * @covers \local_berufsbildung\versetzungsplan\raster_analyse
  */
+#[CoversClass(\local_berufsbildung\versetzungsplan\raster_analyse::class)]
 final class raster_analyse_test extends advanced_testcase {
     /**
      * Legt die Profilfelder Beruf und Jahrgang an.
@@ -400,10 +400,9 @@ final class raster_analyse_test extends advanced_testcase {
      * sonst laeuft die Kennzeichnung stillschweigend ins Leere und alles
      * erscheint als Pflicht.
      *
-     * @dataProvider wahlpflicht_schreibweisen
      * @param string $konfiguriert Schreibweise in der Einstellung
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('wahlpflicht_schreibweisen')]
+    #[DataProvider('wahlpflicht_schreibweisen')]
     public function test_wahlpflicht_trifft_unabhaengig_vom_rahmenpraefix(string $konfiguriert): void {
         $this->resetAfterTest();
         set_config('beruf_wahlpflicht_hk', 'AU_EFZ=' . $konfiguriert, 'local_berufsbildung');

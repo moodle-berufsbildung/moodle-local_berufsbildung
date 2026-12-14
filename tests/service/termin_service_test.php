@@ -31,18 +31,17 @@ use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\nachweis\collector_test_faelligkeiten_provider;
 use local_berufsbildung\nachweis\faelligkeit;
 use local_berufsbildung\persistent\zuordnung;
+use PHPUnit\Framework\Attributes\CoversClass;
 use stdClass;
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../fixtures/collector_test_faelligkeiten_provider.php');
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\termin_service::class)]
 /**
  * Tests fuer termin_service.
- *
- * @covers \local_berufsbildung\service\termin_service
  */
+#[CoversClass(\local_berufsbildung\service\termin_service::class)]
 final class termin_service_test extends advanced_testcase {
     /** @var collector_test_faelligkeiten_provider */
     private collector_test_faelligkeiten_provider $quelle;

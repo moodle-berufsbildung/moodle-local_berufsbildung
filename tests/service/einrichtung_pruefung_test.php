@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\einrichtung_pruefung::class)]
 /**
  * Tests fuer einrichtung_pruefung.
- *
- * @covers \local_berufsbildung\service\einrichtung_pruefung
  */
+#[CoversClass(\local_berufsbildung\service\einrichtung_pruefung::class)]
 final class einrichtung_pruefung_test extends advanced_testcase {
     /**
      * Nur die Codes je Beruf, ohne Stufe und Parameter.

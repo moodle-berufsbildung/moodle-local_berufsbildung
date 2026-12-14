@@ -25,15 +25,13 @@
 namespace local_berufsbildung\dashboard;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\dashboard\teil::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\dashboard\aufgabe::class)]
 /**
  * Teile und Aufgaben, die aufsetzende Plugins dem Dashboard-Block liefern.
- *
- * @covers \local_berufsbildung\dashboard\teil
- * @covers \local_berufsbildung\dashboard\aufgabe
  */
+#[CoversClass(\local_berufsbildung\dashboard\teil::class)]
+#[CoversClass(\local_berufsbildung\dashboard\aufgabe::class)]
 final class teil_test extends advanced_testcase {
     public function test_aufgabe_ohne_buendelname_nimmt_die_bezeichnung(): void {
         $aufgabe = new aufgabe(5, 'Arbeitsplatzbericht Montage', 'https://example.org', 'Ausfüllen');

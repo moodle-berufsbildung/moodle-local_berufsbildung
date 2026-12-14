@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\raster_bereich::class)]
 /**
  * Tests fuer raster_bereich.
- *
- * @covers \local_berufsbildung\raster_bereich
  */
+#[CoversClass(\local_berufsbildung\raster_bereich::class)]
 final class raster_bereich_test extends advanced_testcase {
     /**
      * Nicht im Plan ist nur, was weder vorkam noch eingeplant ist - anders

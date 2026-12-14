@@ -30,13 +30,12 @@ use advanced_testcase;
 use local_berufsbildung\nachweis\erfassen_aktion;
 use local_berufsbildung\nachweis\station;
 use local_berufsbildung\nachweis\stationen;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\stationen_tabelle::class)]
 /**
  * Tests fuer stationen_tabelle.
- *
- * @covers \local_berufsbildung\output\stationen_tabelle
  */
+#[CoversClass(\local_berufsbildung\output\stationen_tabelle::class)]
 final class stationen_tabelle_test extends advanced_testcase {
     /**
      * Stationen mit den angegebenen Kurzbezeichnungen, alle geplant.

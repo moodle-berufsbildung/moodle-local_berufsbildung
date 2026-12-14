@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\beruf_katalog::class)]
 /**
  * Tests fuer beruf_katalog.
- *
- * @covers \local_berufsbildung\service\beruf_katalog
  */
+#[CoversClass(\local_berufsbildung\service\beruf_katalog::class)]
 final class beruf_katalog_test extends advanced_testcase {
     /**
      * Legt das Beruf-Profilfeld an.

@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\raster_kompetenz::class)]
 /**
  * Tests fuer raster_kompetenz.
- *
- * @covers \local_berufsbildung\raster_kompetenz
  */
+#[CoversClass(\local_berufsbildung\raster_kompetenz::class)]
 final class raster_kompetenz_test extends advanced_testcase {
     /**
      * Vollstaendig erst mit allen LK; ein Teil ergibt teilweise. Eine HK

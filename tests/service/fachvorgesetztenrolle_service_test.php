@@ -28,9 +28,8 @@ namespace local_berufsbildung\service;
 
 use advanced_testcase;
 use context_system;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\fachvorgesetztenrolle_service::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\observer::class)]
 /**
  * Tests fuer fachvorgesetztenrolle_service::stelle_sicher() und den Observer
  * auf capability_unassigned.
@@ -40,10 +39,9 @@ use context_system;
  * keines. Wie in leitungsrolle_service_test dient deshalb eine Capability
  * dieses Plugins als Beispiel fuer den expliziten Aufruf, und fuer den
  * Observer zeigt das Kontextlevel, dass er gelaufen ist.
- *
- * @covers \local_berufsbildung\service\fachvorgesetztenrolle_service
- * @covers \local_berufsbildung\observer
  */
+#[CoversClass(\local_berufsbildung\service\fachvorgesetztenrolle_service::class)]
+#[CoversClass(\local_berufsbildung\observer::class)]
 final class fachvorgesetztenrolle_service_test extends advanced_testcase {
     /** @var string Beispiel-Capability, die kein Plugin fuer die Rolle meldet. */
     private const CAPABILITY = 'local/berufsbildung:viewzuordnung';

@@ -29,17 +29,16 @@ namespace local_berufsbildung\task;
 use advanced_testcase;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\zuordnung;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\task\zuordnung_retention::class)]
 /**
  * Tests fuer zuordnung_retention.
  *
  * Die Regeln der Loeschung prueft service\zuordnung_retention_service_test.
  * Hier geht es darum, dass die Aufgabe sie tatsaechlich anwendet - sie
  * loescht endgueltig und laeuft ohne Aufsicht.
- *
- * @covers \local_berufsbildung\task\zuordnung_retention
  */
+#[CoversClass(\local_berufsbildung\task\zuordnung_retention::class)]
 final class zuordnung_retention_test extends advanced_testcase {
     /**
      * Legt eine lernende Person mit laufender Zuordnung an.

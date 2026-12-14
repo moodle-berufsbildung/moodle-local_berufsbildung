@@ -27,13 +27,13 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\wahlpflicht_resolver::class)]
 /**
  * Tests fuer wahlpflicht_resolver.
- *
- * @covers \local_berufsbildung\service\wahlpflicht_resolver
  */
+#[CoversClass(\local_berufsbildung\service\wahlpflicht_resolver::class)]
 final class wahlpflicht_resolver_test extends advanced_testcase {
     /**
      * Die Wahlpflicht-HK des Berufs, nicht die eines anderen.
@@ -99,11 +99,10 @@ final class wahlpflicht_resolver_test extends advanced_testcase {
      * ungueltige Gruppe faellt weg, die gueltigen daneben bleiben; ein Weg
      * ohne gueltige Gruppe faellt ganz weg.
      *
-     * @dataProvider ungueltige_gruppen
      * @param string $konfiguration
      * @param int[] $erwartet Anzahl gueltiger Gruppen je Weg, leer fuer keine Vorgabe
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('ungueltige_gruppen')]
+    #[DataProvider('ungueltige_gruppen')]
     public function test_ungueltige_gruppen_fallen_weg(string $konfiguration, array $erwartet): void {
         $vorgabe = (new wahlpflicht_resolver())->vorgabe('AU_EFZ', $konfiguration);
 

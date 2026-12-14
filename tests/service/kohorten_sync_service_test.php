@@ -30,18 +30,17 @@ use advanced_testcase;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\persistent\zuordnung;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->dirroot . '/cohort/lib.php');
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\kohorten_sync_service::class)]
 /**
  * Tests fuer kohorten_sync_service.
- *
- * @covers \local_berufsbildung\service\kohorten_sync_service
  */
+#[CoversClass(\local_berufsbildung\service\kohorten_sync_service::class)]
 final class kohorten_sync_service_test extends advanced_testcase {
     /**
      * Verknuepft eine Kohorte mit einer Berufsbildnerin oder einem Berufsbildner.

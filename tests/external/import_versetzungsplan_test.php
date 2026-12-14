@@ -32,18 +32,17 @@ use core_external\external_api;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz;
 use local_berufsbildung\persistent\plan_import;
+use PHPUnit\Framework\Attributes\CoversClass;
 use stdClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\external\import_versetzungsplan::class)]
 /**
  * Tests fuer import_versetzungsplan.
  *
  * Die Verarbeitung selbst prueft versetzungsplan\import_service_test. Hier
  * geht es um das, was nur der Webservice tut: Capability, Base64 und die
  * Weitergabe der Parameter und des Ergebnisses.
- *
- * @covers \local_berufsbildung\external\import_versetzungsplan
  */
+#[CoversClass(\local_berufsbildung\external\import_versetzungsplan::class)]
 final class import_versetzungsplan_test extends advanced_testcase {
     /**
      * Meldet ein Dienstkonto an, das wie das Konto des Versetzungsplan-

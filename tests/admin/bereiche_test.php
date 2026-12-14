@@ -26,6 +26,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\admin;
 
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
@@ -34,9 +37,8 @@ require_once($CFG->libdir . '/adminlib.php');
 /**
  * Die Bereiche stehen immer in derselben Reihenfolge, egal in welcher
  * Reihenfolge die Plugins sie anlegen.
- *
- * @covers \local_berufsbildung\admin\bereiche
  */
+#[CoversClass(\local_berufsbildung\admin\bereiche::class)]
 final class bereiche_test extends \advanced_testcase {
     /**
      * Ein leerer Admin-Baum mit der Kategorie, vor der "Berufsbildung" steht.
@@ -94,9 +96,9 @@ final class bereiche_test extends \advanced_testcase {
     /**
      * Unabhaengig von der Ladereihenfolge stehen die Bereiche gleich.
      *
-     * @dataProvider ladereihenfolgen
      * @param string[] $reihenfolge Reihenfolge, in der die Bereiche angelegt werden
      */
+    #[DataProvider('ladereihenfolgen')]
     public function test_reihenfolge_unabhaengig_vom_laden(array $reihenfolge): void {
         $admin = $this->leerer_baum();
         foreach ($reihenfolge as $name) {

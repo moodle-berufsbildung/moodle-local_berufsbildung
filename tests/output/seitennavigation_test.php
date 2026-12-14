@@ -31,15 +31,14 @@ use local_berufsbildung\hook_callbacks;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\navigation\menuepunkt;
 use moodle_url;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\seitennavigation::class)]
 /**
  * Welche Plugins Menuepunkte melden, haengt von der Installation ab (in der
  * CI dieses Plugins keines, in der Entwicklungsumgebung alle). Die Tests
  * pruefen deshalb gegen das, was gemeldet wird.
- *
- * @covers \local_berufsbildung\output\seitennavigation
  */
+#[CoversClass(\local_berufsbildung\output\seitennavigation::class)]
 final class seitennavigation_test extends advanced_testcase {
     public function test_meine_lehre_zeigt_uebersicht_und_gemeldete_punkte(): void {
         $this->resetAfterTest();

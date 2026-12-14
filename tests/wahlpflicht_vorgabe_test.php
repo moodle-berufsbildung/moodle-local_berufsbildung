@@ -28,13 +28,13 @@ namespace local_berufsbildung;
 
 use advanced_testcase;
 use local_berufsbildung\service\wahlpflicht_resolver;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\wahlpflicht_vorgabe::class)]
 /**
  * Tests fuer wahlpflicht_vorgabe.
- *
- * @covers \local_berufsbildung\wahlpflicht_vorgabe
  */
+#[CoversClass(\local_berufsbildung\wahlpflicht_vorgabe::class)]
 final class wahlpflicht_vorgabe_test extends advanced_testcase {
     /** Die Vorgabe des Polymechanikers: d6, oder zwei aus b5-b9, c5, c6, d4, d5, d7-d9, davon eine aus d. */
     private const POLYMECHANIK = 'PM_EFZ=d.06:1 | b,c,d:2; d:1';
@@ -87,12 +87,11 @@ final class wahlpflicht_vorgabe_test extends advanced_testcase {
     /**
      * Polymechaniker: was je Lernstand noch offen ist, und auf welchem Weg.
      *
-     * @dataProvider polymechanik_faelle
      * @param string[] $vollstaendig
      * @param int[] $jeweg Erwartet offen je Weg
      * @param int $offen Erwartet offen insgesamt
      */
-    #[\PHPUnit\Framework\Attributes\DataProvider('polymechanik_faelle')]
+    #[DataProvider('polymechanik_faelle')]
     public function test_polymechanik(array $vollstaendig, array $jeweg, int $offen): void {
         $vorgabe = $this->vorgabe(self::POLYMECHANIK);
         $raster = $this->raster($vollstaendig);
