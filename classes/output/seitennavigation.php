@@ -43,8 +43,8 @@ use tabobject;
  * Unter "Meine Lernenden" folgt je Quelle mit Stationen (etwa dem
  * Bildungsbericht) ein Reiter mit der Tabelle ueber alle Lernenden
  * (stationen.php) - sie gehoert zur Uebersicht, nicht zu einer Auswertung.
- * Danach folgen die Punkte, die aufsetzende Plugins ueber
- * <plugin>_berufsbildung_navigation() melden. Unter "Meine Lernenden" steht
+ * Danach folgen die Punkte, die aufsetzende Plugins ueber den Hook
+ * hook\menuepunkte_sammeln melden. Unter "Meine Lernenden" steht
  * zuletzt die Blockverwaltung - Stammdatenpflege, die im selben Arbeitsgang
  * wie die Betreuung anfaellt, aber eine Nebenaktion ist.
  *

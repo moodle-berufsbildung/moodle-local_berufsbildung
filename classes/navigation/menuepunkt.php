@@ -30,8 +30,8 @@ use moodle_url;
 
 /**
  * Ein Eintrag unter einem der drei Einstiege der primaeren Navigation. Ein
- * aufsetzendes Plugin liefert seine Eintraege ueber den Callback
- * <plugin>_berufsbildung_navigation() in seiner lib.php, und zwar nur die,
+ * aufsetzendes Plugin liefert seine Eintraege ueber den Hook
+ * hook\menuepunkte_sammeln, und zwar nur die,
  * deren Seite die angemeldete Person oeffnen darf - dieses Plugin prueft
  * keine fremden Rechte (siehe hook_callbacks::primary_extend()).
  *

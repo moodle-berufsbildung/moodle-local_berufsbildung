@@ -105,7 +105,7 @@ Der Unterschied im Entzug ist beabsichtigt: die personenbezogene Rolle ist stich
 
 Die Leitungsrolle ist bewusst von der Planungsrolle getrennt: Diese bekommt jede Person mit laufender Zuordnung automatisch, ein Leserecht ohne Zuständigkeitsprüfung darf deshalb nie an ihr hängen.
 
-**Die Leitungsrolle hält sich selbst intakt.** Sie hat keinen Archetyp, „Rolle zurücksetzen“ würde ihr deshalb alle Rechte und das Kontextlevel nehmen; danach liesse sie sich nicht einmal mehr global zuweisen. `leitungsrolle_service` stellt beides wieder her: sofort, sobald der Rolle eine Capability entzogen wird (Observer auf `capability_unassigned`), und zusätzlich stündlich im Task `sync_role_assignments`. Welche Capabilities die Rolle braucht, meldet jedes aufsetzende Plugin über den Callback `<plugin>_berufsbildung_leitung_capabilities()` in seiner `lib.php`. Wiederhergestellt wird nur, was gar nicht gesetzt ist: Wer der Leitung ein Recht **bewusst entziehen** will, setzt es unter *Rollen verwalten ▸ Leitung Berufsbildung ▸ Bearbeiten ▸ Erweitert* auf **Verhindern** oder **Verbieten**. „Nicht gesetzt“ kommt zurück.
+**Die Leitungsrolle hält sich selbst intakt.** Sie hat keinen Archetyp, „Rolle zurücksetzen“ würde ihr deshalb alle Rechte und das Kontextlevel nehmen; danach liesse sie sich nicht einmal mehr global zuweisen. `leitungsrolle_service` stellt beides wieder her: sofort, sobald der Rolle eine Capability entzogen wird (Observer auf `capability_unassigned`), und zusätzlich stündlich im Task `sync_role_assignments`. Welche Capabilities die Rolle braucht, meldet jedes aufsetzende Plugin über den Hook `hook\leitungsrechte_sammeln`. Wiederhergestellt wird nur, was gar nicht gesetzt ist: Wer der Leitung ein Recht **bewusst entziehen** will, setzt es unter *Rollen verwalten ▸ Leitung Berufsbildung ▸ Bearbeiten ▸ Erweitert* auf **Verhindern** oder **Verbieten**. „Nicht gesetzt“ kommt zurück.
 
 `berufsbildner` und `berufsbildung_planung` werden vom stündlichen Task `sync_role_assignments` gepflegt, zusätzlich sofort beim Anlegen, Beenden und Löschen einer Zuordnung. Die selbst vergebenen Zuweisungen sind mit `component = 'local_berufsbildung'` markiert; von Hand vergebene bleiben unangetastet und werden nie entzogen. Eine Ausbildungsleitung, die selbst keine Lernenden betreut, wird deshalb einfach von Hand global der Rolle *Ausbildungsplanung* zugewiesen.
 
@@ -150,9 +150,9 @@ Die primäre Navigationsleiste trägt bis zu drei Einstiege, vor der Website-Adm
 - *Meine Lernenden* für alle, die heute mindestens eine laufende Zuordnung haben.
 - *Berufsbildung* mit den Übersichten über alle Lernenden, etwa *üK-Noten* aus `local_uekkn` oder *Rückmeldungen der Lernenden* aus `local_bildungsbericht`. Erscheint nur, wenn ein Plugin der Person mindestens einen Punkt meldet; dieses Plugin selbst meldet keinen. So erreicht die Leitung ihre Seiten ohne Zugang zur Website-Administration.
 
-**Teile im Dashboard-Block aus anderen Plugins:** Der Block `block_berufsbildung` zeigt Lernenden und Berufsbildner/innen ihre Fälligkeiten. Weitere Rollen kommen über die Funktion `<plugin>_berufsbildung_dashboard(int $userid)` in der `lib.php` eines aufsetzenden Plugins dazu: Sie liefert für die angemeldete Person eine Liste von `local_berufsbildung\dashboard\teil` (Titel, Aufgaben als `dashboard\aufgabe` mit lernender Person, Bezeichnung, Ziel, Schaltfläche, Frist oder Hinweis, Bündel-Schlüssel, dazu Listen von Personen und ein Link). So zeigt `local_bildungsbericht` Fachvorgesetzten «Meine Abteilung». Das Plugin prüft selbst, wer was sehen darf. Scheitert der Callback, fehlt nur dieser Teil (`dashboard\teil::alle()`).
+**Teile im Dashboard-Block aus anderen Plugins:** Der Block `block_berufsbildung` zeigt Lernenden und Berufsbildner/innen ihre Fälligkeiten. Weitere Rollen kommen über den Hook `hook\dashboard_sammeln` dazu: Ein aufsetzendes Plugin meldet eine Closure an, die für die Person in `$userid` eine Liste liefert von `local_berufsbildung\dashboard\teil` (Titel, Aufgaben als `dashboard\aufgabe` mit lernender Person, Bezeichnung, Ziel, Schaltfläche, Frist oder Hinweis, Bündel-Schlüssel, dazu Listen von Personen und ein Link). So zeigt `local_bildungsbericht` Fachvorgesetzten «Meine Abteilung». Das Plugin prüft selbst, wer was sehen darf. Scheitert die Closure, fehlt nur dieser Teil (`dashboard\teil::alle()`).
 
-**Menüpunkte aus anderen Plugins:** Ein aufsetzendes Plugin definiert in seiner `lib.php` die Funktion `<plugin>_berufsbildung_navigation()` und liefert eine Liste von `local_berufsbildung\navigation\menuepunkt` (Menü, Text, URL, Schlüssel). Es liefert nur, was die angemeldete Person öffnen darf; dieses Plugin prüft keine fremden Rechte. Punkte unter *Meine Lehre* und *Meine Lernenden* erscheinen als Reiter oben auf der jeweiligen Seite, der Eintrag in der Leiste bleibt ein direkter Link; nur *Berufsbildung* ist aufklappbar. Damit der Rückweg auf der Seite bleibt, zeigt das aufsetzende Plugin dieselben Reiter auf seiner Zielseite: `output\seitennavigation::markiere_hauptleiste()` vor `$OUTPUT->header()`, danach `echo output\seitennavigation::render($menue, $schluessel)`. Scheitert der Callback eines Plugins, fehlen nur dessen Punkte (`hook_callbacks::gemeldete_menuepunkte()`).
+**Menüpunkte aus anderen Plugins:** Ein aufsetzendes Plugin meldet über den Hook `hook\menuepunkte_sammeln` eine Closure an, die eine Liste liefert von `local_berufsbildung\navigation\menuepunkt` (Menü, Text, URL, Schlüssel). Es liefert nur, was die angemeldete Person öffnen darf; dieses Plugin prüft keine fremden Rechte. Punkte unter *Meine Lehre* und *Meine Lernenden* erscheinen als Reiter oben auf der jeweiligen Seite, der Eintrag in der Leiste bleibt ein direkter Link; nur *Berufsbildung* ist aufklappbar. Damit der Rückweg auf der Seite bleibt, zeigt das aufsetzende Plugin dieselben Reiter auf seiner Zielseite: `output\seitennavigation::markiere_hauptleiste()` vor `$OUTPUT->header()`, danach `echo output\seitennavigation::render($menue, $schluessel)`. Scheitert die Closure eines Plugins, fehlen nur dessen Punkte (`hook_callbacks::gemeldete_menuepunkte()`).
 
 Berufsbildner/innen erreichen die Blockverwaltung über den Reiter **Ausbildungsblöcke** auf *Meine Lernenden*. Die Blockpflege ist Stammdatenarbeit, gehört aber zum selben Arbeitsgang wie die Betreuung und steht deshalb als letzter Reiter dort. Wer `manageblocks` ohne eigene Lernende hat — eine von Hand zugewiesene *Ausbildungsplanung* —, nimmt den Weg über *Website-Administration ▸ Berufsbildung ▸ Ausbildungsplanung ▸ Ausbildungsblöcke*. Änderungen wirken systemweit für alle Berufe, und `local_berufsbildung_block_lk` führt keine Änderungshistorie — nachvollziehbar ist über `usermodified`/`timemodified` nur die jeweils letzte Änderung eines noch bestehenden Eintrags, Entfernungen sind spurlos. Wer die Pflege einem kleineren Kreis vorbehalten will, entzieht der Rolle *Ausbildungsplanung* die Capability `local/berufsbildung:manageblocks` und weist sie gezielt einer eigenen Rolle zu; der Zugang über die Navigation und den Admin-Baum richtet sich allein nach dieser Capability.
 
@@ -164,27 +164,30 @@ Erreichbar ist die Seite über *Hilfe zur Berufsbildung* im Benutzermenü, sobal
 
 Diese README bleibt die Dokumentation für Administration und Entwicklung; die Hilfeseite richtet sich an die Personen, die mit den Plugins arbeiten.
 
-**Abschnitte aus anderen Plugins:** Ein aufsetzendes Plugin definiert in seiner `lib.php` die Funktion `<plugin>_berufsbildung_hilfe()` und liefert eine Liste von `local_berufsbildung\hilfe\abschnitt`:
+**Abschnitte aus anderen Plugins:** Ein aufsetzendes Plugin meldet über den Hook `hook\hilfe_sammeln` eine Closure an, die eine Liste von `local_berufsbildung\hilfe\abschnitt` liefert:
 
 ```php
-function local_bildungsbericht_berufsbildung_hilfe(): array {
-    $abschnitt = \local_berufsbildung\hilfe\abschnitt::class;
-    $abschnitte = [];
-    if (/* die Person darf Bildungsberichte erfassen */) {
-        $abschnitte[] = new $abschnitt(
-            $abschnitt::BERUFSBILDNER,                 // Zielgruppe
-            'bildungsbericht-erfassen',                // Anker, mit dem Plugin als Präfix
-            get_string('hilfe:erfassen', 'local_bildungsbericht'),
-            'local_bildungsbericht/hilfe/erfassen',    // Template mit dem Text
-            [],                                        // Daten für das Template
-            200                                        // Platz in der Zielgruppe
-        );
-    }
-    return $abschnitte;
+// classes/hook_callbacks.php, angemeldet in db/hooks.php:
+public static function hilfe_sammeln(\local_berufsbildung\hook\hilfe_sammeln $hook): void {
+    $hook->hinzufuegen('local_bildungsbericht', static function (): array {
+        $abschnitt = \local_berufsbildung\hilfe\abschnitt::class;
+        $abschnitte = [];
+        if (/* die Person darf Bildungsberichte erfassen */) {
+            $abschnitte[] = new $abschnitt(
+                $abschnitt::BERUFSBILDNER,                 // Zielgruppe
+                'bildungsbericht-erfassen',                // Anker, mit dem Plugin als Präfix
+                get_string('hilfe:erfassen', 'local_bildungsbericht'),
+                'local_bildungsbericht/hilfe/erfassen',    // Template mit dem Text
+                [],                                        // Daten für das Template
+                200                                        // Platz in der Zielgruppe
+            );
+        }
+        return $abschnitte;
+    });
 }
 ```
 
-Wie bei den Menüpunkten liefert das Plugin nur, was die angemeldete Person öffnen darf; dieses Plugin prüft keine fremden Rechte. Der Text steht in einem Mustache-Template des liefernden Plugins, nicht in Sprach-Strings. Innerhalb einer Zielgruppe stehen die Abschnitte nach `reihenfolge` (dieses Plugin 0, Lerndokumentation 100, Bildungsbericht 200, üK-Kompetenznachweise 300). Ein doppelter Anker wird verworfen, ein scheiternder Callback lässt nur die Abschnitte dieses Plugins wegfallen. Den Link im Seitenkopf setzt die Zielseite vor `$OUTPUT->header()` mit `output\hilfe_link::fuer_seite('bildungsbericht-erfassen')`.
+Wie bei den Menüpunkten liefert das Plugin nur, was die angemeldete Person öffnen darf; dieses Plugin prüft keine fremden Rechte. Der Text steht in einem Mustache-Template des liefernden Plugins, nicht in Sprach-Strings. Innerhalb einer Zielgruppe stehen die Abschnitte nach `reihenfolge` (dieses Plugin 0, Lerndokumentation 100, Bildungsbericht 200, üK-Kompetenznachweise 300). Ein doppelter Anker wird verworfen, eine scheiternde Closure lässt nur die Abschnitte dieses Plugins wegfallen. Den Link im Seitenkopf setzt die Zielseite vor `$OUTPUT->header()` mit `output\hilfe_link::fuer_seite('bildungsbericht-erfassen')`.
 
 ## Geplante Aufgaben
 
@@ -237,7 +240,7 @@ api::termine_nachfuehren(int $lernendeid): void
 
 Alle Stichtag-Parameter akzeptieren `null` für "jetzt" — nie stillschweigend annehmen. Nach einer Auflösung des Lehrvertrags rechnen `get_ausbildungsende()`, `get_ausbildungsstand()`, `get_ausbildungsphase()` und `get_semester_grenzen()` mit dem letzten Tag des Lehrverhältnisses; `get_regulaeres_ausbildungsende()` liefert das Ende ohne Auflösung. Die vollständige Liste mit Beschreibungen steht in [classes/api.php](classes/api.php).
 
-**Nachweisquellen.** Ein aufsetzendes Plugin meldet sich mit der Funktion `<komponente>_berufsbildung_nachweis_provider()` in seiner `lib.php` an. Sie gibt ein Objekt zurück, das `\local_berufsbildung\nachweis\provider` umsetzt. Optionale Interfaces im selben Namespace erweitern eine Quelle: `erfassbare_quelle`, `quelle_mit_hinweis`, `quelle_mit_faelligkeiten`, `quelle_mit_zusammenfassung`, `quelle_mit_ausstehenden`, `quelle_mit_zustaendigen_aktion`, `quelle_mit_schnellaktion` und `quelle_mit_dokumentation` (vollständige Einträge mit Texten und Bildern, `collector::get_dokumentation()`). `nachweis\collector` prüft die Zuständigkeit, bevor er eine Quelle fragt (Architekturregel 7). Angemeldet sind heute `local_lerndokumentation`, `local_uekkn` und `local_bildungsbericht`.
+**Nachweisquellen.** Ein aufsetzendes Plugin meldet sich über den Hook `hook\nachweisquellen_sammeln` an, mit einem Objekt, das `\local_berufsbildung\nachweis\provider` umsetzt. Optionale Interfaces im selben Namespace erweitern eine Quelle: `erfassbare_quelle`, `quelle_mit_hinweis`, `quelle_mit_faelligkeiten`, `quelle_mit_zusammenfassung`, `quelle_mit_ausstehenden`, `quelle_mit_zustaendigen_aktion`, `quelle_mit_schnellaktion` und `quelle_mit_dokumentation` (vollständige Einträge mit Texten und Bildern, `collector::get_dokumentation()`). `nachweis\collector` prüft die Zuständigkeit, bevor er eine Quelle fragt (Architekturregel 7). Angemeldet sind heute `local_lerndokumentation`, `local_uekkn` und `local_bildungsbericht`. Alle Erweiterungspunkte und der Übergang von den alten `lib.php`-Callbacks (bis 4.0) stehen in [docs/konzept.md](https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/konzept.md), Abschnitt 6.
 
 ## Datenschutz und Aufbewahrung
 

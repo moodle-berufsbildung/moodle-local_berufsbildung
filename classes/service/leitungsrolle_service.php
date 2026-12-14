@@ -27,6 +27,9 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use context_system;
+use local_berufsbildung\hook\fachvorgesetztenrechte_sammeln;
+use local_berufsbildung\hook\leitungsrechte_sammeln;
+use local_berufsbildung\local\hooks;
 
 /**
  * Die Leitungsrolle hat keinen Archetyp. "Rolle zuruecksetzen" in der
@@ -35,9 +38,9 @@ use context_system;
  * Rolle laesst sich global nicht mehr zuweisen - ohne jede Meldung.
  *
  * Dieser Service stellt beides wieder her. Welche Capabilities die Rolle
- * braucht, melden die aufsetzenden Plugins ueber den Callback
- * <plugin>_berufsbildung_leitung_capabilities() in ihrer lib.php; so
- * kennt das Basis-Plugin keine fremde Capability beim Namen.
+ * braucht, melden die aufsetzenden Plugins ueber den Hook
+ * hook\leitungsrechte_sammeln; so kennt das Basis-Plugin keine fremde
+ * Capability beim Namen.
  *
  * Wiederhergestellt wird nur, was in der Rolle gar nicht gesetzt ist. Wer
  * der Leitung ein Recht bewusst entziehen will, setzt es in der
@@ -47,7 +50,7 @@ class leitungsrolle_service {
     /** Kurzname der Rolle. */
     public const SHORTNAME = 'berufsbildung_leitung';
 
-    /** Callback in der lib.php der aufsetzenden Plugins. */
+    /** Der alte Callback in lib.php, den der Hook ersetzt (bis 4.0). */
     protected const CALLBACK = 'berufsbildung_leitung_capabilities';
 
     /**
@@ -59,8 +62,8 @@ class leitungsrolle_service {
      *
      * @param string[]|null $capabilities die sicherzustellenden Capabilities;
      *  null fuer alle, die die aufsetzenden Plugins melden. Installation und
-     *  Upgrade geben ihre eigenen an, weil der Callback-Cache sie dann noch
-     *  nicht kennt.
+     *  Upgrade geben ihre eigenen an, weil Hooks dann nicht ausgeloest
+     *  werden.
      * @return int Anzahl wiederhergestellter Eintraege
      */
     public function stelle_sicher(?array $capabilities = null): int {
@@ -100,16 +103,23 @@ class leitungsrolle_service {
      * @return string[]
      */
     public function gemeldete_capabilities(): array {
-        $capabilities = [];
-        foreach (get_plugins_with_function(static::CALLBACK) as $funktionenjetyp) {
-            foreach ($funktionenjetyp as $funktion) {
-                foreach ($funktion() as $capability) {
-                    $capabilities[] = (string) $capability;
-                }
+        $capabilities = hooks::ausloesen($this->neuer_hook())->capabilities();
+        foreach (hooks::alte_callbacks(static::CALLBACK) as $funktion) {
+            foreach ($funktion() as $capability) {
+                $capabilities[] = (string) $capability;
             }
         }
 
         return array_values(array_unique($capabilities));
+    }
+
+    /**
+     * Der Hook, ueber den die aufsetzenden Plugins die Capabilities melden.
+     *
+     * @return leitungsrechte_sammeln|fachvorgesetztenrechte_sammeln
+     */
+    protected function neuer_hook(): leitungsrechte_sammeln|fachvorgesetztenrechte_sammeln {
+        return new leitungsrechte_sammeln();
     }
 
     /**

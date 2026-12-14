@@ -28,8 +28,8 @@ namespace local_berufsbildung\hilfe;
 
 /**
  * Eine Anleitung auf hilfe.php, z.B. "Einen Bildungsbericht erfassen".
- * Ein aufsetzendes Plugin liefert seine Abschnitte ueber den Callback
- * <plugin>_berufsbildung_hilfe() in seiner lib.php, und zwar nur die, deren
+ * Ein aufsetzendes Plugin liefert seine Abschnitte ueber den Hook
+ * hook\hilfe_sammeln, und zwar nur die, deren
  * Seiten die angemeldete Person oeffnen kann - wie bei den Menuepunkten
  * prueft dieses Plugin keine fremden Rechte (siehe sammlung).
  *

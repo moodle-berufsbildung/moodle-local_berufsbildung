@@ -1,5 +1,23 @@
 # Changelog
 
+## [3.0.0] — 2026-12-14
+
+Die Anschlussstellen für aufsetzende Plugins sind jetzt Hooks (Modernisierung M1). Die öffentliche Schnittstelle ändert sich; die alten Callbacks in `lib.php` gelten bis 4.0 weiter.
+
+### Neu
+
+- **Sechs Sammel-Hooks unter `local_berufsbildung\hook`** statt der Callbacks `<plugin>_berufsbildung_*()` in `lib.php`: `nachweisquellen_sammeln` (Nachweisquellen), `hilfe_sammeln` (Abschnitte der Hilfeseite), `menuepunkte_sammeln` (Hauptnavigation), `dashboard_sammeln` (Teile des Dashboard-Blocks), `leitungsrechte_sammeln` und `fachvorgesetztenrechte_sammeln` (Capabilities der beiden Rollen). Sie stehen unter *Website-Administration ▸ Entwicklung ▸ Hooks* und tragen `replaces_callbacks` mit dem alten Callback. Beschreibung in `docs/konzept.md`, Abschnitt 6.
+- `local\hooks`: löst die Hooks aus (nicht während Installation und Upgrade) und ruft die angemeldeten Closures je Plugin in `try/catch` auf. Scheitert der Beitrag eines Plugins, fehlen wie bisher nur dessen Abschnitte, Menüpunkte oder Teile.
+
+### Veraltet
+
+- Die Callbacks `<plugin>_berufsbildung_nachweis_provider()`, `_hilfe()`, `_navigation()`, `_dashboard()`, `_leitung_capabilities()` und `_fachvorgesetzt_capabilities()`. Ein Plugin, das noch einen davon hat und den Hook nicht bedient, wird weiter berücksichtigt; Moodle meldet den Callback als veraltet. Bedient es den Hook, ignoriert Moodle den alten Callback. Entfällt mit 4.0.
+
+### Geändert
+
+- PHPUnit-Metadaten als Attribute (`#[CoversClass]`, `#[DataProvider]`) statt Docblock-Annotationen (M2).
+- CI über den gemeinsamen Workflow der Sammlung in `moodle-berufsbildung/.github` (M3).
+
 ## [2.5.0] — 2026-12-14
 
 ### Neu

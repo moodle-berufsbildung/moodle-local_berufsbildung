@@ -124,7 +124,7 @@ function xmldb_local_berufsbildung_lege_leitungsrolle_an(): void {
  * schreiben. Der fachvorgesetztenrolle_service weist sie jeder Person zu,
  * die bei mindestens einem Ausbildungsblock als fachvorgesetzt eingetragen
  * ist, und entzieht sie wieder. Die aufsetzenden Plugins vergeben ihr ihre
- * Capabilities selbst (Callback <plugin>_berufsbildung_fachvorgesetzt_capabilities()).
+ * Capabilities selbst (Hook hook\fachvorgesetztenrechte_sammeln).
  *
  * Bewusst getrennt von 'berufsbildner': Fachvorgesetzte sind nicht fuer die
  * lernende Person zustaendig, sondern nur fuer ihren Einsatz in der Abteilung.

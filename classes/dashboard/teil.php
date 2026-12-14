@@ -26,12 +26,14 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\dashboard;
 
+use local_berufsbildung\hook\dashboard_sammeln;
+use local_berufsbildung\local\hooks;
+
 /**
  * Ein aufsetzendes Plugin steuert dem Dashboard-Block (block_berufsbildung)
- * einen eigenen Teil bei, mit der Funktion
- * <komponente>_berufsbildung_dashboard(int $userid): array in seiner
- * lib.php, die fuer die angemeldete Person ihre Teile liefert (meist keinen
- * oder einen). So zeigt etwa der Bildungsbericht Fachvorgesetzten ihre
+ * einen eigenen Teil bei, ueber den Hook hook\dashboard_sammeln: Es meldet
+ * eine Closure an, die fuer die angemeldete Person ihre Teile liefert (meist
+ * keinen oder einen). So zeigt etwa der Bildungsbericht Fachvorgesetzten ihre
  * Arbeitsplatzberichte, ohne dass der Block dessen Klassen kennt.
  *
  * Der Block teilt die Aufgaben ein wie bei Berufsbildner/innen (ueberfaellig,
@@ -96,22 +98,11 @@ final class teil {
      * @return teil[]
      */
     public static function alle(int $userid): array {
-        $teile = [];
-        foreach (get_plugins_with_function('berufsbildung_dashboard') as $funktionenjetyp) {
-            ksort($funktionenjetyp);
-            foreach ($funktionenjetyp as $plugin => $funktion) {
-                try {
-                    foreach ($funktion($userid) as $teil) {
-                        if ($teil instanceof self) {
-                            $teile[] = $teil;
-                        }
-                    }
-                } catch (\Throwable $e) {
-                    debugging('local_berufsbildung: Dashboard-Teil von ' . $plugin . ' gescheitert: ' . $e->getMessage());
-                }
-            }
-        }
+        $hook = hooks::ausloesen(new dashboard_sammeln($userid));
 
-        return $teile;
+        return array_values(array_filter(
+            hooks::beitraege($hook->angemeldet(), 'berufsbildung_dashboard', [$userid]),
+            fn($teil): bool => $teil instanceof self
+        ));
     }
 }

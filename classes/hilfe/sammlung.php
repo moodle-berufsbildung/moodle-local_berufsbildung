@@ -27,18 +27,20 @@ declare(strict_types=1);
 namespace local_berufsbildung\hilfe;
 
 use context_system;
+use local_berufsbildung\hook\hilfe_sammeln;
 use local_berufsbildung\hook_callbacks;
+use local_berufsbildung\local\hooks;
 
 /**
  * Eine Hilfeseite fuer alle Plugins der Berufsbildung: zuerst die Abschnitte
- * dieses Plugins, danach die, die aufsetzende Plugins ueber den Callback
- * <plugin>_berufsbildung_hilfe() melden - die Zielgruppen in fester
+ * dieses Plugins, danach die, die aufsetzende Plugins ueber den Hook
+ * hook\hilfe_sammeln melden - die Zielgruppen in fester
  * Reihenfolge (abschnitt::ZIELGRUPPEN), darin nach abschnitt::$reihenfolge. Wer etwas nicht oeffnen kann,
  * bekommt dessen Anleitung nicht zu sehen; so bleibt die Seite fuer
  * Lernende kurz, und ein deinstalliertes Plugin faellt von selbst weg.
  */
 final class sammlung {
-    /** Callback in der lib.php der aufsetzenden Plugins. */
+    /** Der alte Callback in lib.php, den hook\hilfe_sammeln ersetzt (bis 4.0). */
     private const CALLBACK = 'berufsbildung_hilfe';
 
     /**
@@ -78,7 +80,7 @@ final class sammlung {
      * Ob die Hilfeseite fuer die angemeldete Person etwas enthaelt - nur
      * dann erscheint sie im Benutzermenue. Laeuft auf jeder Seite, deshalb
      * zuerst die eigenen Abschnitte: Wer welche hat (Lernende,
-     * Berufsbildner/innen, Verwaltung), loest die Callbacks der anderen
+     * Berufsbildner/innen, Verwaltung), loest den Hook fuer die anderen
      * Plugins gar nicht erst aus.
      *
      * @return bool
@@ -169,29 +171,18 @@ final class sammlung {
     }
 
     /**
-     * Die Abschnitte der aufsetzenden Plugins. Ein Plugin, dessen Callback
-     * scheitert, faellt weg, statt die ganze Seite zu brechen.
+     * Die Abschnitte der aufsetzenden Plugins, ueber den Hook
+     * hook\hilfe_sammeln. Ein Plugin, dessen Beitrag scheitert, faellt weg,
+     * statt die ganze Seite zu brechen.
      *
      * @return abschnitt[]
      */
     private static function gemeldete(): array {
-        $abschnitte = [];
-        foreach (get_plugins_with_function(self::CALLBACK) as $funktionenjetyp) {
-            foreach ($funktionenjetyp as $plugin => $funktion) {
-                try {
-                    $gemeldet = $funktion();
-                } catch (\Throwable $e) {
-                    debugging("{$plugin}_" . self::CALLBACK . '(): ' . $e->getMessage(), DEBUG_DEVELOPER);
-                    continue;
-                }
-                foreach ($gemeldet as $einzel) {
-                    if ($einzel instanceof abschnitt) {
-                        $abschnitte[] = $einzel;
-                    }
-                }
-            }
-        }
+        $hook = hooks::ausloesen(new hilfe_sammeln());
 
-        return $abschnitte;
+        return array_values(array_filter(
+            hooks::beitraege($hook->angemeldet(), self::CALLBACK),
+            fn($einzel): bool => $einzel instanceof abschnitt
+        ));
     }
 }

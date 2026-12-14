@@ -27,6 +27,8 @@ declare(strict_types=1);
 namespace local_berufsbildung\nachweis;
 
 use local_berufsbildung\api;
+use local_berufsbildung\hook\nachweisquellen_sammeln;
+use local_berufsbildung\local\hooks;
 use moodle_exception;
 
 /**
@@ -47,43 +49,45 @@ class collector {
      *
      * @param provider[]|null $providers Zum Testen von aussen vorgebbar;
      *                                    im Produktivbetrieb werden die
-     *                                    registrierten Provider ueber
-     *                                    get_plugins_with_function() geladen.
+     *                                    registrierten Provider ueber den
+     *                                    Hook hook\nachweisquellen_sammeln
+     *                                    geladen.
      */
     public function __construct(?array $providers = null) {
         $this->providers = $providers ?? self::lade_registrierte_provider();
     }
 
     /**
-     * Laedt die registrierten Nachweis-Provider.
+     * Laedt die registrierten Nachweis-Provider: die ueber den Hook
+     * hook\nachweisquellen_sammeln gemeldeten und, fuer Plugins ohne den
+     * Hook, die aus dem alten Callback <komponente>_berufsbildung_nachweis_provider().
      *
-     * Der Callback eines Plugins liefert einen Provider oder eine Liste
-     * davon - ein Plugin mit mehreren Quellen (z.B. Bildungsberichte und
+     * Der alte Callback liefert einen Provider oder eine Liste davon - ein
+     * Plugin mit mehreren Quellen (z.B. Bildungsberichte und
      * Arbeitsplatzberichte) meldet jede als eigene Quelle.
      *
      * @return provider[]
      */
     private static function lade_registrierte_provider(): array {
-        $providers = [];
+        $je = hooks::ausloesen(new nachweisquellen_sammeln())->quellen();
 
-        foreach (get_plugins_with_function('berufsbildung_nachweis_provider') as $funktionenjetyp) {
-            foreach ($funktionenjetyp as $plugin => $funktion) {
-                $ergebnis = $funktion();
-                foreach (is_array($ergebnis) ? $ergebnis : [$ergebnis] as $provider) {
-                    if ($provider instanceof provider) {
-                        $providers[] = $provider;
-                        continue;
-                    }
-                    // Sonst fehlte die Quelle lautlos.
-                    debugging(
-                        "{$plugin}_berufsbildung_nachweis_provider() liefert etwas anderes als einen nachweis\\provider.",
-                        DEBUG_DEVELOPER
-                    );
+        foreach (hooks::alte_callbacks('berufsbildung_nachweis_provider') as $komponente => $funktion) {
+            $ergebnis = $funktion();
+            foreach (is_array($ergebnis) ? $ergebnis : [$ergebnis] as $provider) {
+                if ($provider instanceof provider) {
+                    $je[$komponente][] = $provider;
+                    continue;
                 }
+                // Sonst fehlte die Quelle lautlos.
+                debugging(
+                    "{$funktion}() liefert etwas anderes als einen nachweis\\provider.",
+                    DEBUG_DEVELOPER
+                );
             }
         }
+        ksort($je);
 
-        return $providers;
+        return array_merge([], ...array_values($je));
     }
 
     /**
