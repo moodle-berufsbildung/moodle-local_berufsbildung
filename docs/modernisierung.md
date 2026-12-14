@@ -162,9 +162,12 @@ in `moodle-plugin-ci/composer.json` des Repos (Dependabot, `composer`).
 In 4.5.13 ist der Grunt-Fehler behoben, wegen dem local_berufsbildung auf
 4.5.11 stand. Neu für alle: JIT aus, alle Prüfungen laufen auch nach einem
 Fehler weiter, Behat mit `--dump`, und das Artefakt `amd-build` ersetzt
-`build-amd.yml`. local_berufsbildung nutzt ihn als erstes Plugin; der
-PHPDoc-Checker meldet dort auch mit `--max-warnings 0` nichts. Offen: die
-übrigen vier Plugins.
+`build-amd.yml`. Alle fünf Plugins rufen ihn auf, die CI ist überall grün.
+Vorher behoben: 58 Warnungen des Code-Checkers in local_lerndokumentation und
+16 in local_bildungsbericht; der PHPDoc-Checker meldete nirgends etwas.
+local_bildungsbericht behält den Job `vorpruefung` und `amd.yml`. In
+local_uekkn entfallen das Abbrechen laufender Läufe (`concurrency`) und die
+Sortierung `utf8mb4_bin` von MariaDB; die Tests laufen auch ohne.
 
 ### M4 – Zeit über `\core\clock` (Priorität 2)
 
@@ -221,7 +224,8 @@ auch in eigenen Berichten nutzbar sind. Pro Liste entscheiden; kein Muss.
    Sie ändern Collector und Nachweise und würden sonst mit M1 kollidieren.~~
    Erledigt am 14.12.2026: local_berufsbildung 2.5.0,
    local_lerndokumentation 2.5.0, local_bildungsbericht 1.5.0.
-2. **M3** gemeinsame CI. Sie prüft alle folgenden Schritte gleich streng.
+2. ~~**M3** gemeinsame CI. Sie prüft alle folgenden Schritte gleich streng.~~
+   Erledigt am 14.12.2026.
 3. **M2** PHPUnit-Attribute in allen fünf Plugins. Mechanisch, kein Risiko,
    und Voraussetzung für saubere Testläufe.
 4. **M1** Hooks: zuerst local_berufsbildung 3.0.0, dann die vier anderen.
