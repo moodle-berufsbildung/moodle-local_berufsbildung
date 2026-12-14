@@ -202,10 +202,12 @@ auch in eigenen Berichten nutzbar sind. Pro Liste entscheiden; kein Muss.
 
 ## Reihenfolge
 
-1. **Vorher:** Die offenen Feature-Branches mergen
+1. ~~**Vorher:** Die offenen Feature-Branches mergen
    (`feature/dokumentation` in local_berufsbildung und
    local_lerndokumentation, `feature/hk-matrix` in local_bildungsbericht).
-   Sie ändern Collector und Nachweise und würden sonst mit M1 kollidieren.
+   Sie ändern Collector und Nachweise und würden sonst mit M1 kollidieren.~~
+   Erledigt am 14.12.2026: local_berufsbildung 2.5.0,
+   local_lerndokumentation 2.5.0, local_bildungsbericht 1.5.0.
 2. **M3** gemeinsame CI. Sie prüft alle folgenden Schritte gleich streng.
 3. **M2** PHPUnit-Attribute in allen fünf Plugins. Mechanisch, kein Risiko,
    und Voraussetzung für saubere Testläufe.

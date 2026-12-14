@@ -1,5 +1,11 @@
 # Changelog
 
+## [2.5.0] — 2026-12-14
+
+### Neu
+
+- **`nachweis\quelle_mit_dokumentation`**: optionale Schnittstelle für Quellen, deren Nachweise ausführlich dokumentiert sind, etwa visierte Lerndoku-Einträge. Sie liefern Wertobjekte `nachweis\dokumentation` mit Titel, Datum, Abteilung, Kompetenzen, beschrifteten Texten (`dokumentation_teil`), verkleinerten Bildern (`dokumentation_bild`) und der Bestätigung. `collector::get_dokumentation()` sammelt sie nach derselben Zuständigkeitsprüfung wie `get_nachweise()`, älteste zuerst; `collector::hat_dokumentation()` sagt, ob überhaupt eine solche Quelle angemeldet ist. Der Bildungsbericht hängt damit die Lerndokumentation des Semesters an.
+
 ## [2.4.0] — 2026-12-13
 
 ### Neu

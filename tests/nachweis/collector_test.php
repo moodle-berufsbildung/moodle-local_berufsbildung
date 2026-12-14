@@ -42,6 +42,7 @@ require_once(__DIR__ . '/../fixtures/collector_test_ausstehend_provider.php');
 require_once(__DIR__ . '/../fixtures/collector_test_zustaendigen_provider.php');
 require_once(__DIR__ . '/../fixtures/collector_test_schnellaktion_provider.php');
 require_once(__DIR__ . '/../fixtures/collector_test_stationen_provider.php');
+require_once(__DIR__ . '/../fixtures/collector_test_dokumentation_provider.php');
 
 #[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\nachweis\collector::class)]
 /**
@@ -124,6 +125,91 @@ final class collector_test extends advanced_testcase {
         } finally {
             $this->assertFalse($provider->wurdeaufgerufen);
         }
+    }
+
+    /**
+     * Eine Dokumentation mit Datum und Titel.
+     *
+     * @param string $titel
+     * @param int $datum
+     * @return dokumentation
+     */
+    private function dokumentation(string $titel, int $datum): dokumentation {
+        return new dokumentation(
+            'dokumentation',
+            $titel,
+            $datum,
+            'Montage',
+            [7],
+            [new dokumentation_teil('Taetigkeit', 'Text')],
+            [new dokumentation_bild('foto.jpg', null)],
+            $datum + DAYSECS,
+            'Berufsbildner'
+        );
+    }
+
+    public function test_dokumentation_aus_quellen_mit_dokumentation_aelteste_zuerst(): void {
+        $this->resetAfterTest();
+
+        $berufsbildner = $this->getDataGenerator()->create_user();
+        $lernende = $this->getDataGenerator()->create_user();
+        $this->lege_zuordnung_an((int) $berufsbildner->id, (int) $lernende->id);
+        $provider = new collector_test_dokumentation_provider([
+            $this->dokumentation('Neuer', time() - DAYSECS),
+            $this->dokumentation('Aelter', time() - WEEKSECS),
+        ]);
+        $ohne = new collector_test_provider([new nachweis('a', 'X', time(), null, null, null)]);
+        $collector = new collector([$ohne, $provider]);
+
+        $dokumentation = $collector->get_dokumentation((int) $berufsbildner->id, (int) $lernende->id, 0, time());
+
+        $this->assertSame(['Aelter', 'Neuer'], array_map(static fn (dokumentation $d): string => $d->titel, $dokumentation));
+        $this->assertSame('Taetigkeit', $dokumentation[0]->teile[0]->titel);
+        $this->assertTrue($collector->hat_dokumentation());
+        $this->assertFalse((new collector([$ohne]))->hat_dokumentation());
+        $this->assertSame([], (new collector([$ohne]))->get_dokumentation((int) $lernende->id, (int) $lernende->id, 0, time()));
+    }
+
+    public function test_dokumentation_fuer_fremde_person_fragt_keine_quelle(): void {
+        $this->resetAfterTest();
+
+        $lernende = $this->getDataGenerator()->create_user();
+        $fremder = $this->getDataGenerator()->create_user();
+        $provider = new collector_test_dokumentation_provider([$this->dokumentation('X', time())]);
+
+        $this->expectException(moodle_exception::class);
+
+        try {
+            (new collector([$provider]))->get_dokumentation((int) $fremder->id, (int) $lernende->id, 0, time());
+        } finally {
+            $this->assertFalse($provider->wurdeaufgerufen);
+        }
+    }
+
+    public function test_dokumentation_am_stichtag_einer_beendeten_zuordnung(): void {
+        $this->resetAfterTest();
+
+        $berufsbildner = $this->getDataGenerator()->create_user();
+        $lernende = $this->getDataGenerator()->create_user();
+        $semesterende = time() - WEEKSECS;
+        $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_zuordnung([
+            'berufsbildnerid' => (int) $berufsbildner->id,
+            'lernendeid' => (int) $lernende->id,
+            'gueltig_von' => $semesterende - YEARSECS,
+            'gueltig_bis' => $semesterende,
+        ]);
+        $collector = new collector([new collector_test_dokumentation_provider([$this->dokumentation('X', $semesterende)])]);
+
+        // Genau am Ende der Zuordnung gilt sie noch, heute nicht mehr.
+        $this->assertCount(1, $collector->get_dokumentation(
+            (int) $berufsbildner->id,
+            (int) $lernende->id,
+            0,
+            $semesterende,
+            $semesterende
+        ));
+        $this->expectException(moodle_exception::class);
+        $collector->get_dokumentation((int) $berufsbildner->id, (int) $lernende->id, 0, $semesterende);
     }
 
     public function test_eigene_person_braucht_keine_zuordnung(): void {
