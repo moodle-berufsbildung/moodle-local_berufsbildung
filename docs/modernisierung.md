@@ -126,6 +126,14 @@ sind bereits `static`.
 **Vorgehen.** Ein Skript je Plugin, danach Lauf der Testsuite mit
 `--display-phpunit-deprecations` ohne Meldung. Kein Verhalten ändert sich.
 
+**Stand 14.12.2026.** Umgestellt in allen fünf Plugins mit einem Skript:
+258 `@covers` und 12 `@dataProvider`; die 106 vorhandenen, vollqualifizierten
+Attribute stehen jetzt in derselben Form mit `use`. Alle `@covers` standen
+an der Testklasse; `Klasse::methode` wurde zu `#[CoversMethod]`, ausser die
+ganze Klasse ist abgedeckt, `::funktion` zu `#[CoversFunction]`. Die
+Testsuiten laufen ohne PHPUnit-Deprecation (berufsbildung 661, lerndoku 344,
+bildungsbericht 302, üK 323, Block 16 Tests).
+
 ### M3 – Eine gemeinsame CI (Priorität 1)
 
 **Befund.** Die fünf Workflows sind auseinandergelaufen:
@@ -226,8 +234,8 @@ auch in eigenen Berichten nutzbar sind. Pro Liste entscheiden; kein Muss.
    local_lerndokumentation 2.5.0, local_bildungsbericht 1.5.0.
 2. ~~**M3** gemeinsame CI. Sie prüft alle folgenden Schritte gleich streng.~~
    Erledigt am 14.12.2026.
-3. **M2** PHPUnit-Attribute in allen fünf Plugins. Mechanisch, kein Risiko,
-   und Voraussetzung für saubere Testläufe.
+3. ~~**M2** PHPUnit-Attribute in allen fünf Plugins. Mechanisch, kein Risiko,
+   und Voraussetzung für saubere Testläufe.~~ Erledigt am 14.12.2026.
 4. **M1** Hooks: zuerst local_berufsbildung 3.0.0, dann die vier anderen.
 5. **Plugin-eigene Punkte** (siehe deren Pläne), vor allem der Umbau von
    local_uekkn.
