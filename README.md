@@ -262,7 +262,7 @@ Aus der Entwicklungsumgebung `~/moodle-dev/`:
 ./scripts/lint.sh local/berufsbildung    # phpcs (moodle-cs)
 ```
 
-PHPUnit deckt Dienste, API und Datenschutz ab. Behat prüft Zuordnungen, die Kompetenzauswahl und das Kopieren von Blöcken, die LK-Übersicht, das Kompetenzraster auf „Meine Lehre“ und „Meine Lernenden“ ab, nicht jede Seite. Die CI ([.github/workflows/ci.yml](.github/workflows/ci.yml), `moodle-plugin-ci`) läuft bei jedem Push und Pull Request auf GitHub Actions, mit Moodle 5.3 / PHP 8.4 / MariaDB.
+PHPUnit deckt Dienste, API und Datenschutz ab. Behat prüft Zuordnungen, die Kompetenzauswahl und das Kopieren von Blöcken, die LK-Übersicht, das Kompetenzraster auf „Meine Lehre“ und „Meine Lernenden“ ab, nicht jede Seite. Die CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) läuft bei jedem Push und Pull Request auf GitHub Actions, mit Moodle 5.3 / PHP 8.4 / MariaDB. Sie ruft den gemeinsamen Workflow aller Plugins der Sammlung auf ([moodle-berufsbildung/.github](https://github.com/moodle-berufsbildung/.github/blob/main/.github/workflows/moodle-plugin.yml), `moodle-plugin-ci` in fester Version); Code-Checker und PHPDoc-Checker laufen dort mit `--max-warnings 0`. Ein frisch gebautes `amd/build` liegt nach jedem Lauf als Artefakt `amd-build` bereit.
 
 **JavaScript** liegt als AMD-Modul in `amd/src`, das gebaute `amd/build` gehört mit ins Repository. Nach einer Änderung im Webserver-Container neu bauen, dort ist das Plugin unter `public/local/berufsbildung` eingehängt (Node unter `/tmp/node22` und `node_modules` im Moodle-Verzeichnis vorausgesetzt):
 
