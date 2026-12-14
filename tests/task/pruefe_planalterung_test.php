@@ -28,16 +28,15 @@ namespace local_berufsbildung\task;
 
 use advanced_testcase;
 use local_berufsbildung\versetzungsplan\import_service;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\task\pruefe_planalterung::class)]
 /**
  * Tests fuer pruefe_planalterung.
  *
  * Die Regeln prueft versetzungsplan\alterung_service_test. Hier nur, dass
  * die Aufgabe sie zum heutigen Zeitpunkt anwendet.
- *
- * @covers \local_berufsbildung\task\pruefe_planalterung
  */
+#[CoversClass(\local_berufsbildung\task\pruefe_planalterung::class)]
 final class pruefe_planalterung_test extends advanced_testcase {
     public function test_meldet_einen_veralteten_plan_den_site_admins(): void {
         $this->resetAfterTest();

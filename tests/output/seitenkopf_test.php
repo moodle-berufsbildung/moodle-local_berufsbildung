@@ -25,15 +25,13 @@
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\seitenkopf::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\kopfangaben::class)]
 /**
  * Titel je Sicht, Lehre-Zeile, Zurueck-Link und Kopfangaben.
- *
- * @covers \local_berufsbildung\output\seitenkopf
- * @covers \local_berufsbildung\output\kopfangaben
  */
+#[CoversClass(\local_berufsbildung\output\seitenkopf::class)]
+#[CoversClass(\local_berufsbildung\output\kopfangaben::class)]
 final class seitenkopf_test extends advanced_testcase {
     public function test_titel_je_nach_sicht(): void {
         global $PAGE;

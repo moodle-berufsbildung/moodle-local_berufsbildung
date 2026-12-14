@@ -30,17 +30,16 @@ use advanced_testcase;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\aufloesung;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\aufloesung_service::class)]
 /**
  * Tests fuer aufloesung_service und die Wirkung auf die API.
  *
  * Jahrgang 2024, Startmonat August, 8 Semester: Semester 3 laeuft vom
  * 1. August 2025 bis 31. Januar 2026. Letzter Tag ist der 20. Oktober 2025.
- *
- * @covers \local_berufsbildung\service\aufloesung_service
- * @covers \local_berufsbildung\api
  */
+#[CoversClass(\local_berufsbildung\service\aufloesung_service::class)]
+#[CoversClass(\local_berufsbildung\api::class)]
 final class aufloesung_service_test extends advanced_testcase {
     /**
      * Eine lernende Person des Jahrgangs 2024.

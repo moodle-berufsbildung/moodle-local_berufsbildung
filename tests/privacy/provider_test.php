@@ -42,17 +42,16 @@ use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\persistent\plan_import;
 use local_berufsbildung\persistent\zuordnung;
 use local_berufsbildung\service\termin_service;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 defined('MOODLE_INTERNAL') || die();
 
 require_once(__DIR__ . '/../fixtures/collector_test_faelligkeiten_provider.php');
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\privacy\provider::class)]
 /**
  * Tests fuer provider.
- *
- * @covers \local_berufsbildung\privacy\provider
  */
+#[CoversClass(\local_berufsbildung\privacy\provider::class)]
 final class provider_test extends \core_privacy\tests\provider_testcase {
     public function test_get_metadata(): void {
         $collection = provider::get_metadata(new \core_privacy\local\metadata\collection('local_berufsbildung'));

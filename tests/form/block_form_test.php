@@ -27,21 +27,20 @@ declare(strict_types=1);
 namespace local_berufsbildung\form;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 defined('MOODLE_INTERNAL') || die();
 
 global $CFG;
 require_once($CFG->libdir . '/formslib.php');
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\form\block_form::class)]
 /**
  * Tests fuer block_form::validation(), Feld "Fachvorgesetzte".
  *
  * Erlaubt ist nur, was block_bearbeiten.php als Option mitgibt; die IDs
  * muessen dafuer keine Konten sein.
- *
- * @covers \local_berufsbildung\form\block_form
  */
+#[CoversClass(\local_berufsbildung\form\block_form::class)]
 final class block_form_test extends advanced_testcase {
     /**
      * Prueft die Eingaben mit den Personen 11 und 12 als Optionen.

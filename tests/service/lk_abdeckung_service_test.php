@@ -29,13 +29,12 @@ namespace local_berufsbildung\service;
 use advanced_testcase;
 use core_competency\competency;
 use local_berufsbildung\persistent\block;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\lk_abdeckung_service::class)]
 /**
  * Tests fuer lk_abdeckung_service.
- *
- * @covers \local_berufsbildung\service\lk_abdeckung_service
  */
+#[CoversClass(\local_berufsbildung\service\lk_abdeckung_service::class)]
 final class lk_abdeckung_service_test extends advanced_testcase {
     /** @var competency[] Die angelegten Kompetenzen, nach ID-Nummer. */
     private array $kompetenzen = [];

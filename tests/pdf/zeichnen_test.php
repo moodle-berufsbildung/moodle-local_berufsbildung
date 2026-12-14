@@ -16,15 +16,16 @@
 
 namespace local_berufsbildung\pdf;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\pdf\zeichnen::class)]
+use PHPUnit\Framework\Attributes\CoversClass;
+
 /**
  * Tests for the drawing primitives shared by the PDF documents.
  *
  * @package    local_berufsbildung
  * @copyright  2026 jsAce7
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \local_berufsbildung\pdf\zeichnen
  */
+#[CoversClass(\local_berufsbildung\pdf\zeichnen::class)]
 final class zeichnen_test extends \advanced_testcase {
     /**
      * An empty A4 page with the margins of the documents.

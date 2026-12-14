@@ -27,15 +27,15 @@ declare(strict_types=1);
 namespace local_berufsbildung;
 
 use local_berufsbildung\navigation\menuepunkt;
+use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
  * Welche Plugins Menuepunkte melden, haengt von der Installation ab (in der
  * CI dieses Plugins keines, in der Entwicklungsumgebung alle). Die Tests
  * pruefen deshalb, dass der Aufbau zu dem passt, was gemeldet wird.
- *
- * @covers \local_berufsbildung\hook_callbacks
- * @covers \local_berufsbildung\navigation\menuepunkt
  */
+#[CoversClass(\local_berufsbildung\hook_callbacks::class)]
+#[CoversClass(\local_berufsbildung\navigation\menuepunkt::class)]
 final class hook_callbacks_test extends \advanced_testcase {
     /**
      * Die primaere Navigation der angemeldeten Person.

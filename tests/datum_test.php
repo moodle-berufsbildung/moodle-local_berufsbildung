@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\datum::class)]
 /**
  * Tests fuer datum.
- *
- * @covers \local_berufsbildung\datum
  */
+#[CoversClass(\local_berufsbildung\datum::class)]
 final class datum_test extends advanced_testcase {
     /**
      * «Gueltig bis 31.07.» gilt den ganzen 31. Juli: die Zuordnung zaehlt

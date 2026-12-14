@@ -31,13 +31,12 @@ use local_berufsbildung\raster_bereich;
 use local_berufsbildung\raster_kompetenz;
 use local_berufsbildung\wahlpflicht_gruppe;
 use local_berufsbildung\wahlpflicht_vorgabe;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\kompetenzraster::class)]
 /**
  * Tests fuer kompetenzraster.
- *
- * @covers \local_berufsbildung\output\kompetenzraster
  */
+#[CoversClass(\local_berufsbildung\output\kompetenzraster::class)]
 final class kompetenzraster_test extends advanced_testcase {
     /**
      * Ein Bereich mit den uebergebenen Staenden. Die Kompetenzen entstehen

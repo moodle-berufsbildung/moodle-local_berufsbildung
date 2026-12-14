@@ -29,17 +29,18 @@ namespace local_berufsbildung\hilfe;
 use core_user\hook\extend_user_menu;
 use local_berufsbildung\hook_callbacks;
 use local_berufsbildung\output\hilfe_link;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
  * Welche Plugins Abschnitte melden, haengt von der Installation ab. Die
  * Tests zur Sichtbarkeit geben die gemeldeten Abschnitte deshalb leer vor
  * und pruefen nur die Abschnitte dieses Plugins.
- *
- * @covers \local_berufsbildung\hilfe\sammlung
- * @covers \local_berufsbildung\hilfe\abschnitt
- * @covers \local_berufsbildung\output\hilfe_link
- * @covers \local_berufsbildung\hook_callbacks
  */
+#[CoversClass(\local_berufsbildung\hilfe\sammlung::class)]
+#[CoversClass(\local_berufsbildung\hilfe\abschnitt::class)]
+#[CoversClass(\local_berufsbildung\output\hilfe_link::class)]
+#[CoversClass(\local_berufsbildung\hook_callbacks::class)]
 final class sammlung_test extends \advanced_testcase {
     /**
      * Die Anker je Zielgruppe.
@@ -207,9 +208,9 @@ final class sammlung_test extends \advanced_testcase {
     /**
      * Ein Anker, der als Sprungmarke nicht taugt, wird abgelehnt.
      *
-     * @dataProvider ungueltige_anker
      * @param string $anker
      */
+    #[DataProvider('ungueltige_anker')]
     public function test_ungueltiger_anker_wird_abgelehnt(string $anker): void {
         $this->expectException(\coding_exception::class);
         new abschnitt(abschnitt::LERNENDE, $anker, 'Titel', 'local_fremd/hilfe/x');

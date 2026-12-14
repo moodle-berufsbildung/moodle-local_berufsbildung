@@ -29,16 +29,15 @@ namespace local_berufsbildung\service;
 use advanced_testcase;
 use context_system;
 use local_berufsbildung\persistent\block_fv;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\konto_bereinigung_service::class)]
 /**
  * Tests fuer konto_bereinigung_service.
  *
  * Die Bereinigung der Zuordnungen pruefen die Privacy-Tests; hier geht es
  * um die Fachvorgesetzten.
- *
- * @covers \local_berufsbildung\service\konto_bereinigung_service
  */
+#[CoversClass(\local_berufsbildung\service\konto_bereinigung_service::class)]
 final class konto_bereinigung_service_test extends advanced_testcase {
     /**
      * Hat die Person die vom Plugin vergebene Fachvorgesetztenrolle?

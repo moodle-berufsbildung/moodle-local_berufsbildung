@@ -30,15 +30,13 @@ use advanced_testcase;
 use context_system;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\block;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\fachvorgesetzte_service::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\fachvorgesetztenrolle_service::class)]
 /**
  * Tests fuer fachvorgesetzte_service und fachvorgesetztenrolle_service.
- *
- * @covers \local_berufsbildung\service\fachvorgesetzte_service
- * @covers \local_berufsbildung\service\fachvorgesetztenrolle_service
  */
+#[CoversClass(\local_berufsbildung\service\fachvorgesetzte_service::class)]
+#[CoversClass(\local_berufsbildung\service\fachvorgesetztenrolle_service::class)]
 final class fachvorgesetzte_service_test extends advanced_testcase {
     /**
      * Ein betrieblicher Block.

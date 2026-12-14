@@ -27,13 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung\nachweis;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\nachweis\faelligkeit::class)]
 /**
  * Ueberfaellig erst ab dem Tag nach der Frist.
- *
- * @covers \local_berufsbildung\nachweis\faelligkeit
  */
+#[CoversClass(\local_berufsbildung\nachweis\faelligkeit::class)]
 final class faelligkeit_test extends advanced_testcase {
     /**
      * Ein Zeitpunkt am 22. Oktober 2026 in der Zeitzone des Servers.

@@ -29,17 +29,16 @@ namespace local_berufsbildung\task;
 use advanced_testcase;
 use context_system;
 use local_berufsbildung\service\fachvorgesetztenrolle_service;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\task\sync_role_assignments::class)]
 /**
  * Tests fuer sync_role_assignments.
  *
  * Die Aufgabe ist das Sicherheitsnetz fuer Aenderungen ohne Event: was
  * fehlt, wird hier ohne Observer entfernt (Event-Umleitung bzw. ein
  * Kontextlevel, dessen Aenderung kein Event ausloest).
- *
- * @covers \local_berufsbildung\task\sync_role_assignments
  */
+#[CoversClass(\local_berufsbildung\task\sync_role_assignments::class)]
 final class sync_role_assignments_test extends advanced_testcase {
     public function test_stellt_fachvorgesetztenrolle_wieder_her(): void {
         global $DB;

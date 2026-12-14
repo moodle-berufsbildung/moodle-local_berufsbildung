@@ -28,13 +28,12 @@ namespace local_berufsbildung\versetzungsplan;
 
 use advanced_testcase;
 use local_berufsbildung\persistent\plan_import;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\versetzungsplan\alterung_service::class)]
 /**
  * Tests fuer alterung_service.
- *
- * @covers \local_berufsbildung\versetzungsplan\alterung_service
  */
+#[CoversClass(\local_berufsbildung\versetzungsplan\alterung_service::class)]
 final class alterung_service_test extends advanced_testcase {
     /**
      * Spielt eine Lieferung fuer anna@firma.ch ein, die beim ersten Aufruf

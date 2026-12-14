@@ -27,16 +27,15 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\fachvorgesetzte_service::class)]
 /**
  * Tests fuer fachvorgesetzte_service::suche_personen().
  *
  * Jedes ausgeschlossene Konto hat genau einen Grund, ausgeschlossen zu
  * sein; daneben steht jeweils ein aktives Konto, das die Suche findet.
- *
- * @covers \local_berufsbildung\service\fachvorgesetzte_service
  */
+#[CoversClass(\local_berufsbildung\service\fachvorgesetzte_service::class)]
 final class fachvorgesetzte_suche_test extends advanced_testcase {
     /**
      * Die IDs der Treffer.

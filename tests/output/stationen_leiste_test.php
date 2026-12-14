@@ -31,14 +31,13 @@ use local_berufsbildung\nachweis\erfassen_aktion;
 use local_berufsbildung\nachweis\station;
 use local_berufsbildung\nachweis\stationen;
 use local_berufsbildung\nachweis\unterpunkt;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\stationen_leiste::class)]
 /**
  * Tests fuer stationen_leiste und die Spalte in lernenden_kachel.
- *
- * @covers \local_berufsbildung\output\stationen_leiste
- * @covers \local_berufsbildung\output\lernenden_kachel
  */
+#[CoversClass(\local_berufsbildung\output\stationen_leiste::class)]
+#[CoversClass(\local_berufsbildung\output\lernenden_kachel::class)]
 final class stationen_leiste_test extends advanced_testcase {
     /**
      * Drei Stationen: freigegeben, in Arbeit (aktuell), geplant.

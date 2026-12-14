@@ -26,15 +26,13 @@ namespace local_berufsbildung\output;
 
 use advanced_testcase;
 use local_berufsbildung\nachweis\faelligkeit;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\naechster_schritt::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\status_ton::class)]
 /**
  * Ueberfaelliges, naechster Schritt oder nichts - und die Status-Toene.
- *
- * @covers \local_berufsbildung\output\naechster_schritt
- * @covers \local_berufsbildung\output\status_ton
  */
+#[CoversClass(\local_berufsbildung\output\naechster_schritt::class)]
+#[CoversClass(\local_berufsbildung\output\status_ton::class)]
 final class naechster_schritt_test extends advanced_testcase {
     /**
      * Eine eigene Aufgabe der lernenden Person.

@@ -28,13 +28,12 @@ namespace local_berufsbildung\output;
 
 use advanced_testcase;
 use local_berufsbildung\persistent\block;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\plan_aenderungen::class)]
 /**
  * Tests fuer plan_aenderungen.
- *
- * @covers \local_berufsbildung\output\plan_aenderungen
  */
+#[CoversClass(\local_berufsbildung\output\plan_aenderungen::class)]
 final class plan_aenderungen_test extends advanced_testcase {
     /**
      * Nach Person gruppiert und alphabetisch, je Person in der gelieferten

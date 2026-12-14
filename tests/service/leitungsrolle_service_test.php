@@ -28,18 +28,16 @@ namespace local_berufsbildung\service;
 
 use advanced_testcase;
 use context_system;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\service\leitungsrolle_service::class)]
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\observer::class)]
 /**
  * Tests fuer leitungsrolle_service und den Observer, der ihn ausloest.
  *
  * Als Beispiel dient eine Capability dieses Plugins: ein aufsetzendes Plugin
  * ist in seiner CI nicht installiert.
- *
- * @covers \local_berufsbildung\service\leitungsrolle_service
- * @covers \local_berufsbildung\observer
  */
+#[CoversClass(\local_berufsbildung\service\leitungsrolle_service::class)]
+#[CoversClass(\local_berufsbildung\observer::class)]
 final class leitungsrolle_service_test extends advanced_testcase {
     /** @var string Beispiel-Capability. */
     private const CAPABILITY = 'local/berufsbildung:viewzuordnung';

@@ -30,13 +30,12 @@ use advanced_testcase;
 use local_berufsbildung\persistent\plan_import;
 use local_berufsbildung\versetzungsplan\import_service;
 use moodle_url;
+use PHPUnit\Framework\Attributes\CoversClass;
 
-#[\PHPUnit\Framework\Attributes\CoversClass(\local_berufsbildung\output\plan_freigabe::class)]
 /**
  * Tests fuer plan_freigabe.
- *
- * @covers \local_berufsbildung\output\plan_freigabe
  */
+#[CoversClass(\local_berufsbildung\output\plan_freigabe::class)]
 final class plan_freigabe_test extends advanced_testcase {
     /**
      * Legt Anna, Ben und Carla mit laufender Zuordnung an, liefert alle drei
