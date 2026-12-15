@@ -555,6 +555,203 @@ final class import_service_test extends advanced_testcase {
     }
 
     /**
+     * Eine Lieferung mit person0 bis person($anzahl - 1) und zusaetzlich
+     * neu@firma.ch, die noch keine Zuordnung hat.
+     *
+     * @param int $anzahl
+     * @return string
+     */
+    private function lieferung_mit_neuer_person(int $anzahl): string {
+        if (!\core_user::get_user_by_email('neu@firma.ch')) {
+            $this->getDataGenerator()->create_user(['email' => 'neu@firma.ch']);
+        }
+
+        return $this->lieferung($anzahl) . "neu@firma.ch;4;2027-W15;2027-W16\n";
+    }
+
+    /**
+     * Aufbewahrt wird nur die Lieferung des letzten erfolgreichen Laufs.
+     */
+    public function test_nur_der_letzte_erfolgreiche_lauf_behaelt_seine_lieferung(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(2);
+        $service = new import_service();
+
+        $service->verarbeiten($this->lieferung(2), 'webservice', (int) $admin->id);
+        $erster = $service->letzter_erfolgreicher_import();
+        $this->assertSame($this->lieferung(2), $erster->get('csvdaten'));
+
+        $service->verarbeiten($this->lieferung(2, '2027-W20', '2027-W21'), 'webservice', (int) $admin->id);
+
+        $erster->read();
+        $this->assertNull($erster->get('csvdaten'));
+        $this->assertSame(
+            $this->lieferung(2, '2027-W20', '2027-W21'),
+            $service->letzter_erfolgreicher_import()->get('csvdaten')
+        );
+    }
+
+    /**
+     * Abnahmekriterium: bekommt eine Person aus der letzten Lieferung eine
+     * Zuordnung, erhaelt sie ihre Einsaetze sofort, als Nachtrag. Die
+     * naechste identische Lieferung ist unveraendert und bestaetigt die
+     * Lieferung, nicht den Nachtrag.
+     */
+    public function test_nachziehen_uebernimmt_die_einsaetze_einer_neu_zugeordneten_person(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(2);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung_mit_neuer_person(2), 'webservice', (int) $admin->id);
+        $lieferung = $service->letzte_lieferung();
+        $neu = \core_user::get_user_by_email('neu@firma.ch');
+        $this->assertCount(0, einsatz::get_records(['userid' => (int) $neu->id]));
+
+        $this->lege_aktive_zuordnung_an($neu);
+        $ergebnis = $service->nachziehen((int) $admin->id);
+
+        $this->assertNotNull($ergebnis);
+        $this->assertSame(3, $ergebnis['personen_verarbeitet']);
+        $this->assertSame([(int) $neu->id], array_values(array_unique(array_column($ergebnis['aenderungen'], 'userid'))));
+        $this->assertCount(1, einsatz::get_records(['userid' => (int) $neu->id]));
+        $nachtrag = $service->letzter_erfolgreicher_import();
+        $this->assertTrue((bool) $nachtrag->get('nachtrag'));
+        $this->assertSame('webservice', $nachtrag->get('quelle'));
+        $this->assertSame((int) $admin->id, (int) $nachtrag->get('ausgefuehrt_von'));
+        $this->assertSame((int) $lieferung->get('id'), (int) $service->letzte_lieferung()->get('id'));
+        $this->assertCount(1, einsatz_aenderung::get_records(['importid' => (int) $nachtrag->get('id')]));
+        // Die Lieferung wandert mit zum Nachtrag.
+        $lieferung->read();
+        $this->assertNull($lieferung->get('csvdaten'));
+        $this->assertSame($this->lieferung_mit_neuer_person(2), $nachtrag->get('csvdaten'));
+
+        $wieder = $service->verarbeiten($this->lieferung_mit_neuer_person(2), 'webservice', (int) $admin->id);
+
+        $this->assertTrue($wieder['unveraendert']);
+        $this->assertCount(2, plan_import::get_records([]));
+        $lieferung->read();
+        $nachtrag->read();
+        $this->assertGreaterThan(0, (int) $lieferung->get('zuletzt_bestaetigt'));
+        $this->assertSame(0, (int) $nachtrag->get('zuletzt_bestaetigt'));
+    }
+
+    /**
+     * Aendert sich nichts, schreibt der Nachtrag nichts und bestaetigt auch
+     * nichts: er sagt nichts darueber, ob das Skript noch liefert.
+     */
+    public function test_nachziehen_ohne_aenderung_schreibt_und_bestaetigt_nichts(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(2);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung_mit_neuer_person(2), 'webservice', (int) $admin->id);
+
+        $this->assertNull($service->nachziehen((int) $admin->id));
+
+        $this->assertCount(1, plan_import::get_records([]));
+        $this->assertSame(0, (int) $service->letzte_lieferung()->get('zuletzt_bestaetigt'));
+    }
+
+    /**
+     * Ohne aufbewahrte Lieferung - noch nie geliefert oder ein Lauf von vor
+     * 3.2.0 - gibt es nichts nachzuziehen.
+     */
+    public function test_nachziehen_ohne_aufbewahrte_lieferung_tut_nichts(): void {
+        global $DB;
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $service = new import_service();
+        $this->assertNull($service->nachziehen((int) $admin->id));
+
+        $this->lege_lernende_an(1);
+        $service->verarbeiten($this->lieferung_mit_neuer_person(1), 'webservice', (int) $admin->id);
+        $DB->set_field(plan_import::TABLE, 'csvdaten', null, []);
+        $this->lege_aktive_zuordnung_an(\core_user::get_user_by_email('neu@firma.ch'));
+
+        $this->assertNull($service->nachziehen((int) $admin->id));
+        $this->assertCount(1, plan_import::get_records([]));
+    }
+
+    /**
+     * Randfall Stichtag: eine vorgezogene Zuordnung zieht erst nach, wenn
+     * sie begonnen hat - genau ab ihrem gueltig_von, vorher nicht.
+     */
+    public function test_nachziehen_erst_ab_beginn_der_zuordnung(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(1);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung_mit_neuer_person(1), 'webservice', (int) $admin->id);
+        $neu = \core_user::get_user_by_email('neu@firma.ch');
+        $berufsbildner = $this->getDataGenerator()->create_user();
+        $zuordnung = $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_zuordnung([
+            'berufsbildnerid' => (int) $berufsbildner->id,
+            'lernendeid' => (int) $neu->id,
+            'gueltig_von' => time() + MINSECS,
+        ]);
+
+        $this->assertNull($service->nachziehen(0));
+        $this->assertCount(0, einsatz::get_records(['userid' => (int) $neu->id]));
+
+        $zuordnung->set('gueltig_von', time());
+        $zuordnung->update();
+
+        $this->assertNotNull($service->nachziehen(0));
+        $this->assertCount(1, einsatz::get_records(['userid' => (int) $neu->id]));
+    }
+
+    /**
+     * Ein Nachtrag wendet eine aeltere Lieferung an als die wartende: er
+     * ueberholt sie nicht, und der Vollstaendigkeitsschutz greift nicht.
+     */
+    public function test_nachziehen_laesst_die_wartende_lieferung_stehen(): void {
+        $this->resetAfterTest();
+
+        $dienstkonto = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(5);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung_mit_neuer_person(5), 'webservice', (int) $dienstkonto->id);
+        $service->verarbeiten($this->lieferung(1, '2027-W20', '2027-W21'), 'webservice', (int) $dienstkonto->id);
+        $wartend = $this->wartende();
+
+        $this->lege_aktive_zuordnung_an(\core_user::get_user_by_email('neu@firma.ch'));
+        $ergebnis = $service->nachziehen(0);
+
+        $this->assertSame('ok', $ergebnis['status']);
+        $wartend->read();
+        $this->assertSame('zur_freigabe', $wartend->get('status'));
+        $this->assertNotNull($wartend->get('csvdaten'));
+    }
+
+    /**
+     * Bei der Loeschung eines Kontos wird die aufbewahrte Lieferung mit
+     * seiner Mailadresse geloescht, der Lauf selbst bleibt erfolgreich.
+     */
+    public function test_aufbewahrte_lieferung_mit_mailadresse_wird_verworfen(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(2);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung(2), 'webservice', (int) $admin->id);
+
+        $service->verwerfe_lieferungen_mit_mailadresse('Person9@firma.ch');
+        $this->assertNotNull($service->letzter_erfolgreicher_import()->get('csvdaten'));
+
+        $status = $service->letzter_erfolgreicher_import()->get('status');
+        $service->verwerfe_lieferungen_mit_mailadresse('Person1@firma.ch');
+        $import = $service->letzter_erfolgreicher_import();
+        $this->assertNull($import->get('csvdaten'));
+        $this->assertSame($status, $import->get('status'));
+    }
+
+    /**
      * Legt Lernende person0@firma.ch, person1@firma.ch, ... mit laufender
      * Zuordnung an.
      *

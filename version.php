@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_berufsbildung';
-$plugin->version   = 2026121500;
+$plugin->version   = 2026121501;
 $plugin->requires  = 2026100500; // Moodle 5.3 LTS.
 $plugin->supported = [503, 503]; // Wie die CI-Matrix.
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = '3.1.0';
+$plugin->release   = '3.2.0';

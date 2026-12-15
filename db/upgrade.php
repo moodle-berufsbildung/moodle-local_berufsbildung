@@ -688,5 +688,18 @@ function xmldb_local_berufsbildung_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026121100, 'local', 'berufsbildung');
     }
 
+    if ($oldversion < 2026121501) {
+        // Ein Lauf aus der aufbewahrten Lieferung (import_service::nachziehen())
+        // ist keine Lieferung: er bestaetigt nichts und zaehlt nicht fuer den
+        // Alterungshinweis. Bestehende Laeufe sind alle Lieferungen.
+        $table = new xmldb_table('local_berufsbildung_plan_import');
+        $field = new xmldb_field('nachtrag', XMLDB_TYPE_INTEGER, '1', null, XMLDB_NOTNULL, null, '0', 'zuletzt_bestaetigt');
+        if (!$dbman->field_exists($table, $field)) {
+            $dbman->add_field($table, $field);
+        }
+
+        upgrade_plugin_savepoint(true, 2026121501, 'local', 'berufsbildung');
+    }
+
     return true;
 }

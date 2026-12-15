@@ -41,7 +41,8 @@ use local_berufsbildung\persistent\plan_import;
  *
  * Gemessen wird ab der letzten erfolgreichen Lieferung, auch einer
  * unveraenderten: der Plan aendert sich nur einige Male im Jahr, das Skript
- * liefert aber woechentlich.
+ * liefert aber woechentlich. Ein Nachtrag (import_service::nachziehen())
+ * zaehlt nicht, er kommt nicht vom Skript.
  */
 class alterung_service {
     /** Nachrichtentyp, siehe db/messages.php. */
@@ -70,7 +71,7 @@ class alterung_service {
     }
 
     /**
-     * Der letzte erfolgreiche Import, wenn er zum Stichtag laenger als die
+     * Die letzte erfolgreiche Lieferung, wenn sie zum Stichtag laenger als die
      * Frist nicht mehr bestaetigt wurde - weder durch sich selbst noch durch
      * eine unveraenderte Lieferung (plan_import::zuletzt_aktuell()). Genau an
      * der Frist gilt er noch als aktuell. Null auch, wenn es noch nie einen
@@ -82,7 +83,7 @@ class alterung_service {
      */
     public function veralteter_import(?int $stichtag = null): ?plan_import {
         $stichtag ??= time();
-        $letzter = $this->importservice->letzter_erfolgreicher_import();
+        $letzter = $this->importservice->letzte_lieferung();
         if ($letzter === null || $letzter->zuletzt_aktuell() >= $stichtag - $this->frist_tage() * DAYSECS) {
             return null;
         }

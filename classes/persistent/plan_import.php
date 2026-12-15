@@ -38,6 +38,12 @@ use core\persistent;
  * wird eine solche Lieferung zurueckgehalten ('zur_freigabe') und endet als
  * 'freigegeben', 'verworfen' oder 'ueberholt'. Nur solange sie wartet, ist
  * die Lieferung selbst in csvdaten gespeichert.
+ *
+ * Seit 3.2.0 behaelt auch der letzte erfolgreiche Lauf seine Lieferung in
+ * csvdaten, bis der naechste sie abloest: daraus zieht
+ * import_service::nachziehen() die Einsaetze neu zugeordneter Personen nach.
+ * Ein solcher Nachtrag ist ein eigener Lauf mit nachtrag = 1, aber keine
+ * Lieferung.
  */
 class plan_import extends persistent {
     /** Tabellenname. */
@@ -115,6 +121,10 @@ class plan_import extends persistent {
             'zuletzt_bestaetigt' => [
                 'type' => PARAM_INT,
                 'default' => 0,
+            ],
+            'nachtrag' => [
+                'type' => PARAM_BOOL,
+                'default' => false,
             ],
         ];
     }

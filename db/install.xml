@@ -147,10 +147,11 @@
         <FIELD NAME="einsaetze_erzeugt" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
         <FIELD NAME="status" TYPE="char" LENGTH="20" NOTNULL="true" DEFAULT="ok" SEQUENCE="false" COMMENT="'ok' | 'mit_warnungen' | 'fehlgeschlagen' | 'zur_freigabe' | 'freigegeben' | 'verworfen' | 'ueberholt'; 'abgewiesen' nur in Altdaten"/>
         <FIELD NAME="protokoll" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Zeile fuer Zeile, was nicht zugeordnet werden konnte"/>
-        <FIELD NAME="csvdaten" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Die Lieferung selbst, nur solange sie auf Freigabe wartet"/>
+        <FIELD NAME="csvdaten" TYPE="text" NOTNULL="false" SEQUENCE="false" COMMENT="Die Lieferung selbst: solange sie auf Freigabe wartet, und beim letzten erfolgreichen Lauf fuer den Nachtrag"/>
         <FIELD NAME="entschieden_von" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="FK auf user.id, wer eine zurueckgehaltene Lieferung freigegeben oder verworfen hat"/>
         <FIELD NAME="entschieden_am" TYPE="int" LENGTH="10" NOTNULL="false" SEQUENCE="false" COMMENT="Zeitpunkt der Freigabe, des Verwerfens oder des Ueberholens"/>
         <FIELD NAME="zuletzt_bestaetigt" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="Letzte unveraenderte Lieferung, die diesen erfolgreichen Import bestaetigt hat; 0 = keine"/>
+        <FIELD NAME="nachtrag" TYPE="int" LENGTH="1" NOTNULL="true" DEFAULT="0" SEQUENCE="false" COMMENT="1 = aus der aufbewahrten Lieferung nachgezogen, keine neue Lieferung"/>
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>

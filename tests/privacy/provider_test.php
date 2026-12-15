@@ -590,6 +590,33 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
     }
 
     /**
+     * Auch die aufbewahrte Lieferung des letzten erfolgreichen Laufs wird
+     * bei der Loeschanfrage einer Person darin geloescht; der Lauf bleibt.
+     */
+    public function test_loeschanfrage_loescht_aufbewahrte_lieferung_mit_ihrer_mailadresse(): void {
+        $this->resetAfterTest();
+
+        $berufsbildner = $this->getDataGenerator()->create_user();
+        $lernende = $this->getDataGenerator()->create_user(['email' => 'anna@firma.ch']);
+        $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_zuordnung([
+            'berufsbildnerid' => (int) $berufsbildner->id,
+            'lernendeid' => (int) $lernende->id,
+            'gueltig_von' => strtotime('-1 year'),
+        ]);
+        $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_plan_lieferung([
+            'emails' => ['anna@firma.ch', 'beat@firma.ch'], 'block' => '4', 'kw_von' => '2027-W15', 'kw_bis' => '2027-W16',
+        ]);
+        $import = (new \local_berufsbildung\versetzungsplan\import_service())->letzter_erfolgreicher_import();
+        $this->assertNotNull($import->get('csvdaten'));
+
+        provider::delete_data_for_user($this->loeschanfrage_fuer($lernende));
+
+        $import->read();
+        $this->assertNull($import->get('csvdaten'));
+        $this->assertSame('mit_warnungen', $import->get('status'));
+    }
+
+    /**
      * Eine wartende Lieferung wird nur bei exakt gleicher Mailadresse
      * verworfen, nicht bei einem Teilstring-Treffer.
      */

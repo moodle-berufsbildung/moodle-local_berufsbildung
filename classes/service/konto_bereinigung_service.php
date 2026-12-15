@@ -78,8 +78,8 @@ class konto_bereinigung_service {
      * Wer etwas zuletzt bearbeitet, einen Import ausgefuehrt oder eine
      * Lieferung entschieden hat, wird auf 0 gesetzt: die Daten selbst
      * bleiben, nur die Spur der bearbeitenden Person verschwindet. Eine noch
-     * wartende Lieferung mit der Mailadresse der Person wird verworfen, sie
-     * liesse sich nicht teilweise bereinigen.
+     * wartende Lieferung mit der Mailadresse der Person wird verworfen, eine
+     * aufbewahrte geloescht; sie liessen sich nicht teilweise bereinigen.
      *
      * @param int $userid
      * @param string|null $email
@@ -90,7 +90,7 @@ class konto_bereinigung_service {
         $DB->set_field('local_berufsbildung_plan_import', 'ausgefuehrt_von', 0, ['ausgefuehrt_von' => $userid]);
         $DB->set_field('local_berufsbildung_plan_import', 'entschieden_von', 0, ['entschieden_von' => $userid]);
         if ($email !== null && $email !== '') {
-            (new import_service())->verwerfe_wartende_mit_mailadresse($email);
+            (new import_service())->verwerfe_lieferungen_mit_mailadresse($email);
         }
         foreach (self::TABELLEN_MIT_BEARBEITUNG as $tabelle) {
             $DB->set_field($tabelle, 'usermodified', 0, ['usermodified' => $userid]);

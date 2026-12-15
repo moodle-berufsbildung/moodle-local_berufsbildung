@@ -172,6 +172,39 @@ final class alterung_service_test extends advanced_testcase {
     }
 
     /**
+     * Ein Nachtrag kommt nicht vom Skript: nach einer alten Lieferung bleibt
+     * der Plan veraltet, auch wenn Moodle seither Einsaetze nachgezogen hat.
+     * Gemeldet wird die Lieferung, nicht der Nachtrag.
+     */
+    public function test_nachtrag_haelt_den_hinweis_nicht_zurueck(): void {
+        $this->resetAfterTest();
+        set_config('versetzungsplan_alterung_tage', 10, 'local_berufsbildung');
+
+        $import = $this->importiere('2027-W15');
+        $this->altere($import, 30);
+        $neu = $this->getDataGenerator()->create_user(['email' => 'neu@firma.ch']);
+        // Die Lieferung mit beiden, neu@firma.ch noch ohne Zuordnung.
+        $service = new import_service();
+        $service->verarbeiten(
+            "email;block;kw_von;kw_bis\nanna@firma.ch;4;2027-W20;2027-W20\nneu@firma.ch;4;2027-W20;2027-W20\n",
+            'webservice',
+            (int) get_admin()->id
+        );
+        $lieferung = $service->letzte_lieferung();
+        $this->altere($lieferung, 30);
+
+        $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_zuordnung([
+            'berufsbildnerid' => (int) $this->getDataGenerator()->create_user()->id,
+            'lernendeid' => (int) $neu->id,
+        ]);
+        $this->assertNotNull($service->nachziehen(0));
+
+        $veraltet = (new alterung_service())->veralteter_import();
+        $this->assertNotNull($veraltet);
+        $this->assertSame((int) $lieferung->get('id'), (int) $veraltet->get('id'));
+    }
+
+    /**
      * Nach einer Meldung bestaetigt eine unveraenderte Lieferung den Plan
      * wieder. Bleibt das Skript danach aus, wird dieser neue Ausfall erneut
      * gemeldet - mit dem Zeitpunkt der Bestaetigung, nicht des Imports.

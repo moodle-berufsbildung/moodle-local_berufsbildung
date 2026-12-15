@@ -77,7 +77,9 @@ Moodle verarbeitet eine Zeile nur, wenn die Person **eine aktive Zuordnung zu ei
 
 Das ist zugleich der Steuerungsmechanismus für die Einführungsphase: Für einen Pilot mit zwei Lernenden werden zwei Zuordnungen angelegt; die übrigen achtzehn Zeilen der Lieferung laufen ins Leere. Beim Ausweiten kommen Zuordnungen dazu — am Skript ändert sich nichts.
 
-Inhaltlich ist das auch richtig so: Wer keiner Berufsbildnerin und keinem Berufsbildner zugeordnet ist, wird vom Plugin nicht betreut, und dann braucht Moodle seinen Versetzungsplan nicht.
+Inhaltlich ist das auch richtig so: Wer keiner Berufsbildnerin und keinem Berufsbildner zugeordnet ist, wird vom Plugin nicht betreut, und Moodle legt für ihn keine Einsätze an.
+
+**Nachtrag bei neuer Zuordnung (seit 3.2.0).** Moodle bewahrt die Lieferung des letzten erfolgreichen Imports auf, bis die nächste sie ablöst — vollständig, auch mit den übersprungenen Zeilen. Bekommt eine Person aus ihr eine Zuordnung oder wird eine beendete wieder geöffnet, übernimmt Moodle ihre Einsätze mit dem nächsten Cron-Lauf, meist innert einer Minute, statt erst mit der nächsten Lieferung des Skripts. Eine geplante Aufgabe macht dasselbe täglich und erfasst so auch vorgezogene Zuordnungen am Tag ihres Beginns und korrigierte Mailadressen. Ein solcher Nachtrag erscheint im Verlauf als eigener Lauf, ist aber keine Lieferung: Er bestätigt nichts, zählt nicht für den Alterungshinweis, überholt keine wartende Lieferung und unterliegt nicht dem Vollständigkeitsschutz. Bei der Löschung eines Kontos löscht Moodle jede aufbewahrte Lieferung mit seiner Mailadresse; bis zur nächsten Lieferung gibt es dann keinen Nachtrag.
 
 **Übersprungene Zeilen sind keine Fehler.** Sie werden separat gezählt und erscheinen nicht als Warnungen im Protokoll — sonst stünden dort bei zwei Pilot-Lernenden achtzehn Meldungen, und niemand liest es mehr.
 

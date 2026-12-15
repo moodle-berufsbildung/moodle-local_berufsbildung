@@ -66,6 +66,19 @@ $tasks = [
         'dayofweek' => '*',
         'disabled' => 0,
     ],
+    // Zieht Einsaetze aus der letzten Lieferung nach, etwa wenn eine
+    // vorgezogene Zuordnung beginnt. Neue Zuordnungen loesen das sofort aus
+    // (ziehe_plan_nach_sofort), das hier faengt alles Uebrige auf.
+    [
+        'classname' => 'local_berufsbildung\task\ziehe_plan_nach',
+        'blocking' => 0,
+        'minute' => 'R',
+        'hour' => '5',
+        'day' => '*',
+        'month' => '*',
+        'dayofweek' => '*',
+        'disabled' => 0,
+    ],
     // Das Aenderungsprotokoll der Einsaetze wird hoechstens ein Jahr alt.
     [
         'classname' => 'local_berufsbildung\task\bereinige_planverlauf',

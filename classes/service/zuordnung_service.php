@@ -29,6 +29,7 @@ namespace local_berufsbildung\service;
 use local_berufsbildung\navigation\sichtbarkeit;
 use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\persistent\zuordnung;
+use local_berufsbildung\task\ziehe_plan_nach_sofort;
 
 /**
  * Stellt widerspruchsfreie Zeitraeume je lernender Person und Rolle sicher.
@@ -158,6 +159,10 @@ class zuordnung_service {
         foreach (array_keys($verdraengte) as $verdraengtid) {
             $rollensync->synchronisiere_planungsrolle($verdraengtid);
         }
+        // Beginnt sie spaeter, zieht die taegliche Aufgabe nach.
+        if ($gueltigvon <= time()) {
+            $this->plan_nachziehen();
+        }
         return $neue;
     }
 
@@ -206,6 +211,20 @@ class zuordnung_service {
             (int) $zuordnung->get('berufsbildnerid'),
             (int) $zuordnung->get('lernendeid')
         );
+        if ($waechst) {
+            $this->plan_nachziehen();
+        }
+    }
+
+    /**
+     * Plant das Nachziehen des Versetzungsplans ein: steht die Person in der
+     * letzten Lieferung, bekommt sie ihre Einsaetze mit dem naechsten
+     * Cron-Lauf, nicht erst mit der naechsten Lieferung des Skripts.
+     */
+    private function plan_nachziehen(): void {
+        global $USER;
+
+        ziehe_plan_nach_sofort::einplanen((int) ($USER->id ?? 0));
     }
 
     /**

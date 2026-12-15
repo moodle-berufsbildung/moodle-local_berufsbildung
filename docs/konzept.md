@@ -247,10 +247,11 @@ local_berufsbildung_plan_import
   einsaetze_erzeugt  int(10)
   status             varchar(20)    -- siehe unten
   protokoll          text           -- Zeile für Zeile, was nicht zugeordnet werden konnte; nach einem Jahr geleert, ausser bei zur_freigabe
-  csvdaten           text           -- nur solange eine Lieferung auf Freigabe wartet
+  csvdaten           text           -- solange eine Lieferung auf Freigabe wartet, und beim letzten erfolgreichen Lauf (Nachtrag)
   entschieden_von    int(10)        -- wer freigegeben oder verworfen hat
   entschieden_am     int(10)
   zuletzt_bestaetigt int(10)        -- letzte unveränderte Lieferung, die diesen Import bestätigt hat; 0 = keine
+  nachtrag           int(1)         -- 1 = aus der aufbewahrten Lieferung nachgezogen, keine neue Lieferung
   timecreated, timemodified, usermodified
 
   INDEX (status, zeitpunkt)
@@ -311,6 +312,8 @@ Nicht zuordenbare Mailadressen von Personen, die eine Zuordnung haben sollten, l
 **Schutz vor unvollständigen Lieferungen**: Enthält ein Lauf deutlich weniger *verarbeitete* Personen als der letzte erfolgreiche (Schwelle `versetzungsplan_schwelle_prozent`, Standard 20 %), wird er nicht verarbeitet. Gezählt wird der verarbeitete Bestand, nicht die Zeilenzahl — sonst schlüge die Schwelle beim Ausweiten des Teilnehmerkreises in die falsche Richtung an. Das fängt den Fall ab, dass das Skript wegen eines Fehlers eine halbe Datei erzeugt und Moodle daraufhin sämtliche Einsätze löscht. Ein solcher Lauf wird nicht verworfen, sondern zurückgehalten und der Administration gemeldet. Sie prüft unter *Versetzungsplan-Freigabe*, wer fehlt, und gibt ihn frei oder verwirft ihn (`local/berufsbildung:approveplan`). Eine neuere Lieferung ersetzt die wartende, damit eine späte Freigabe nie einen neueren Plan überschreibt. Weiss das Skript, dass der Rückgang beabsichtigt ist, bestätigt es ihn über einen Parameter.
 
 **Idempotenz**: Über den Hash der Datei und ihre Wirkung. Eine Lieferung ist unverändert, wenn es dieselbe Datei ist wie beim letzten erfolgreichen Import und sie heute gleich viele Personen verarbeiten und keinen Einsatz ändern würde. So verarbeitet Moodle dieselbe Datei neu, wenn sich seither eine Zuordnung, eine Mailadresse oder eine Blocknummer geändert hat, die sie betrifft. Änderungen an unbeteiligten Konten zählen nicht (bis 3.0.0 standen Fingerabdrücke aller Konten und Zuordnungen im Hash, und die wöchentliche Lieferung galt praktisch nie als unverändert). Bei wöchentlicher Lieferung eines Plans, der sich einige Male im Jahr ändert, ist die unveränderte Lieferung der Normalfall — sie wird erkannt und ohne Schreibvorgang beendet.
+
+**Nachtrag**: Die Lieferung des letzten erfolgreichen Laufs bleibt in `csvdaten`, bis die nächste sie ablöst. Wird eine Zuordnung angelegt oder wieder geöffnet, plant `zuordnung_service` die Aufgabe `ziehe_plan_nach_sofort` ein; täglich läuft zusätzlich `ziehe_plan_nach`. Beide rufen `import_service::nachziehen()`, das die aufbewahrte Lieferung wie eine neue verarbeitet, aber nur schreibt, wenn sich Einsätze ändern. Der Lauf trägt `nachtrag = 1`: Er ist keine Lieferung, bestätigt nichts, zählt nicht für den Alterungshinweis (`import_service::letzte_lieferung()`), überholt keine wartende Lieferung und umgeht den Vollständigkeitsschutz, den die Datei schon passiert hat. Damit hält Moodle den Plan von Personen ohne Zuordnung bis zu einer Woche vor — bewusst, damit eine neue Zuordnung sofort wirkt. Bei der Löschung eines Kontos wird jede Lieferung mit seiner Mailadresse gelöscht.
 
 **Ein fehlgeschlagener Import lässt den bestehenden Datenbestand unangetastet.** Nie Einsätze löschen, weil eine Lieferung fehlerhaft war.
 

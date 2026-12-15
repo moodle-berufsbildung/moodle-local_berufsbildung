@@ -54,6 +54,14 @@ $statusname = static function (string $status): string {
         : s($status);
 };
 
+// Ein Nachtrag wendet die letzte Lieferung erneut an, nachdem eine Person
+// aus ihr eine Zuordnung bekommen hat (import_service::nachziehen()).
+$quelle = static function (plan_import $import): string {
+    return $import->get('nachtrag')
+        ? get_string('planverlauf:nachtrag', 'local_berufsbildung', s($import->get('quelle')))
+        : s($import->get('quelle'));
+};
+
 // Eine unveraenderte Lieferung erscheint nicht als eigener Lauf, sondern
 // bestaetigt den letzten erfolgreichen.
 $bestaetigt = static function (plan_import $import): string {
@@ -67,14 +75,14 @@ if ($id > 0) {
     $import = new plan_import($id);
 
     echo $OUTPUT->heading(get_string(
-        'planfreigabe:lieferung_vom',
+        $import->get('nachtrag') ? 'planverlauf:nachtrag_vom' : 'planfreigabe:lieferung_vom',
         'local_berufsbildung',
         userdate((int) $import->get('zeitpunkt'))
     ), 3);
 
     $table = new html_table();
     $table->data = [
-        [get_string('planfreigabe:quelle', 'local_berufsbildung'), s($import->get('quelle'))],
+        [get_string('planfreigabe:quelle', 'local_berufsbildung'), $quelle($import)],
         [get_string('planimport:status', 'local_berufsbildung'), $statusname((string) $import->get('status'))],
         [get_string('planimport:zeilen_gelesen', 'local_berufsbildung'), (int) $import->get('zeilen_gelesen')],
         [get_string('planimport:personen_verarbeitet', 'local_berufsbildung'), (int) $import->get('personen_verarbeitet')],
@@ -137,7 +145,7 @@ foreach ($importe as $import) {
     $importid = (int) $import->get('id');
     $table->data[] = [
         html_writer::link(new moodle_url($url, ['id' => $importid]), userdate((int) $import->get('zeitpunkt'))),
-        s($import->get('quelle')),
+        $quelle($import),
         $statusname((string) $import->get('status')),
         (int) $import->get('personen_verarbeitet'),
         (int) $import->get('einsaetze_erzeugt'),

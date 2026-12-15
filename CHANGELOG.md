@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.2.0] — 2026-12-15
+
+### Neu
+
+- **Versetzungsplan: Einsätze sofort nach einer neuen Zuordnung.** Moodle bewahrt die Lieferung des letzten erfolgreichen Imports auf, bis die nächste sie ablöst. Wird eine Zuordnung angelegt oder eine beendete wieder geöffnet, übernimmt Moodle die Einsätze der Person aus dieser Lieferung mit dem nächsten Cron-Lauf (`task\ziehe_plan_nach_sofort`), statt bis zur nächsten Lieferung des Skripts zu warten. Täglich zieht `task\ziehe_plan_nach` nach, was sonst wirksam wurde, etwa eine vorgezogene Zuordnung an ihrem ersten Tag. Geschrieben wird nur, wenn sich Einsätze ändern, als eigener Lauf «Nachtrag aus der letzten Lieferung» im Verlauf.
+- Ein Nachtrag ist keine Lieferung: Er bestätigt nichts, zählt nicht für den Alterungshinweis (`import_service::letzte_lieferung()`, auch für die Angabe auf der Importseite), überholt keine wartende Lieferung und unterliegt nicht dem Vollständigkeitsschutz. Neues Feld `plan_import.nachtrag`.
+
+### Datenschutz
+
+- Die aufbewahrte Lieferung enthält auch Lernende ohne Zuordnung. Bei der Löschung eines Kontos wird jede Lieferung mit seiner Mailadresse gelöscht, nicht nur eine wartende (`import_service::verwerfe_lieferungen_mit_mailadresse()`, vorher `verwerfe_wartende_mit_mailadresse()`). Die Datenschutzangabe zu `csvdaten` ist nachgeführt.
+
 ## [3.1.0] — 2026-12-15
 
 ### Geändert

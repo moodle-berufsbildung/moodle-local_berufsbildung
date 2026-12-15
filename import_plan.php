@@ -56,7 +56,9 @@ if ($data = $form->get_data()) {
 
 echo $OUTPUT->header();
 
-$letzter = (new import_service())->letzter_erfolgreicher_import();
+// Die letzte Lieferung, nicht ein spaeterer Nachtrag: daran misst auch der
+// Alterungshinweis darunter.
+$letzter = (new import_service())->letzte_lieferung();
 
 echo html_writer::start_tag('p');
 echo get_string('planimport:letzter_import', 'local_berufsbildung') . ': ';

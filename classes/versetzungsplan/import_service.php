@@ -59,6 +59,11 @@ use local_berufsbildung\persistent\zuordnung;
  *    neu sind (einsatz_aenderung). Die Aenderungen gehen in jedem Fall,
  *    auch beim Testlauf und beim Zurueckhalten, mit dem Ergebnis zurueck.
  *
+ * Die Lieferung des letzten erfolgreichen Laufs bleibt in csvdaten stehen,
+ * bis die naechste sie abloest. Bekommt eine Person aus ihr spaeter eine
+ * Zuordnung, zieht nachziehen() ihre Einsaetze sofort nach, nicht erst mit
+ * der naechsten Lieferung des Skripts.
+ *
  * Es wartet hoechstens eine Lieferung auf Freigabe: jede neuere, die
  * verarbeitet oder ihrerseits zurueckgehalten wird, ueberholt sie. Sonst
  * koennte eine spaete Freigabe einen inzwischen uebernommenen, neueren Plan
@@ -160,7 +165,7 @@ class import_service {
 
         if ($this->ist_unveraendert($letztererfolgreicher, $hash, $personenverarbeitet, $aenderungen)) {
             if (!$testlauf) {
-                $this->bestaetige($letztererfolgreicher);
+                $this->bestaetige($this->letzte_lieferung() ?? $letztererfolgreicher);
             }
             return $this->ergebnis('ok', true, 0, 0, 0, 0, []);
         }
@@ -242,6 +247,83 @@ class import_service {
             $status,
             $protokoll,
             $aenderungen
+        );
+
+        return $this->ergebnis(
+            $status,
+            false,
+            $geparst['zeilen_gelesen'],
+            $personenverarbeitet,
+            $aufgeloest['ausserhalb_geltungsbereich'],
+            $einsaetzeerzeugt,
+            $protokoll,
+            $aenderungen
+        );
+    }
+
+    /**
+     * Wendet die Lieferung des letzten erfolgreichen Laufs erneut an, damit
+     * eine Person, die seither eine Zuordnung bekommen hat, ihre Einsaetze
+     * sofort erhaelt und nicht erst mit der naechsten Lieferung des Skripts.
+     * Ebenso nach einer korrigierten Mailadresse oder wenn eine vorgezogene
+     * Zuordnung beginnt.
+     *
+     * Geschrieben wird nur, wenn sich Einsaetze aendern; dann wie bei einer
+     * Lieferung fuer alle Personen der Datei, als eigener Lauf mit
+     * nachtrag = 1. Ein Nachtrag ist keine Lieferung: er bestaetigt nichts
+     * (alterung_service misst ab der letzten Lieferung), ueberholt keine
+     * wartende Lieferung, und der Vollstaendigkeitsschutz greift nicht - die
+     * Datei hat ihn schon passiert, und wer inzwischen keine Zuordnung mehr
+     * hat, behaelt seine Einsaetze ohnehin.
+     *
+     * Aufgerufen von task\ziehe_plan_nach_sofort (nach dem Anlegen oder
+     * Wiederoeffnen einer Zuordnung) und taeglich von task\ziehe_plan_nach.
+     *
+     * @param int $ausgefuehrtvon userid, 0 = System
+     * @return array|null Ergebnis wie verarbeiten(), null wenn sich nichts aendert
+     *  oder keine Lieferung aufbewahrt ist
+     */
+    public function nachziehen(int $ausgefuehrtvon): ?array {
+        $letzter = $this->letzter_erfolgreicher_import();
+        $csvinhalt = $letzter !== null ? (string) $letzter->get('csvdaten') : '';
+        if ($csvinhalt === '') {
+            // Noch nie geliefert, oder der letzte Lauf stammt aus der Zeit
+            // vor 3.2.0 bzw. die Lieferung wurde fuer eine Loeschanfrage
+            // verworfen: dann bringt erst die naechste Lieferung die Einsaetze.
+            return null;
+        }
+
+        $geparst = $this->parser->parsen($csvinhalt);
+        if (!empty($geparst['fehler'])) {
+            // Die Datei ist schon einmal durchgelaufen; scheitert sie jetzt,
+            // nichts riskieren - die naechste Lieferung kommt ohnehin.
+            return null;
+        }
+
+        $aufgeloest = $this->zeilen_aufloesen($geparst['eintraege']);
+        $aenderungen = $this->aenderungen_liste(
+            $this->vergleiche_einsaetze($aufgeloest['nachuserid']),
+            $aufgeloest['nachuserid']
+        );
+        if (empty($aenderungen)) {
+            return null;
+        }
+
+        $protokoll = $aufgeloest['protokoll'];
+        $status = empty($protokoll) ? 'ok' : 'mit_warnungen';
+        $personenverarbeitet = count($aufgeloest['nachuserid']);
+        $einsaetzeerzeugt = $this->schreiben(
+            $aufgeloest['nachuserid'],
+            (string) $letzter->get('quelle'),
+            $csvinhalt,
+            $ausgefuehrtvon,
+            $geparst['zeilen_gelesen'],
+            $personenverarbeitet,
+            $aufgeloest['ausserhalb_geltungsbereich'],
+            $status,
+            $protokoll,
+            $aenderungen,
+            true
         );
 
         return $this->ergebnis(
@@ -593,20 +675,39 @@ class import_service {
 
     /**
      * Fuer die Loeschanfrage einer Person (privacy\provider): eine wartende
-     * Lieferung, die ihre Mailadresse enthaelt, wird verworfen. Die naechste
-     * Lieferung des Skripts kommt ohnehin.
+     * Lieferung, die ihre Mailadresse enthaelt, wird verworfen, eine
+     * aufbewahrte geloescht. Beide liessen sich nicht teilweise bereinigen;
+     * die naechste Lieferung des Skripts kommt ohnehin, bis dahin gibt es
+     * nur keinen Nachtrag.
      *
      * @param string $email
      */
-    public function verwerfe_wartende_mit_mailadresse(string $email): void {
+    public function verwerfe_lieferungen_mit_mailadresse(string $email): void {
         // Exakt gegen die Spalte 'email' - ein Teilstring-Treffer verwuerfe
         // fuer anna@firma.ch auch eine Lieferung mit joanna@firma.ch.
         $email = trim(mb_strtolower($email));
-        foreach (plan_import::get_records(['status' => 'zur_freigabe']) as $wartend) {
-            if (in_array($email, $this->parser->mailadressen((string) $wartend->get('csvdaten')), true)) {
-                $this->entscheide($wartend, 'verworfen', null);
+        foreach (plan_import::get_records_select('csvdaten IS NOT NULL') as $import) {
+            if (!in_array($email, $this->parser->mailadressen((string) $import->get('csvdaten')), true)) {
+                continue;
+            }
+            if ($import->get('status') === 'zur_freigabe') {
+                $this->entscheide($import, 'verworfen', null);
+            } else {
+                $this->vergiss_lieferung((int) $import->get('id'));
             }
         }
+    }
+
+    /**
+     * Loescht die aufbewahrte Lieferung eines erfolgreichen Laufs. Direkt
+     * ins Feld statt ueber update(), Begruendung wie in bestaetige().
+     *
+     * @param int $importid
+     */
+    private function vergiss_lieferung(int $importid): void {
+        global $DB;
+
+        $DB->set_field(plan_import::TABLE, 'csvdaten', null, ['id' => $importid]);
     }
 
     /**
@@ -776,6 +877,7 @@ class import_service {
      * @param string $status
      * @param string[] $protokoll
      * @param array[] $aenderungen siehe aenderungen_liste(), vor dem Ersetzen ermittelt
+     * @param bool $nachtrag true = aus nachziehen(), keine neue Lieferung
      * @return int Anzahl erzeugter Einsaetze
      */
     private function schreiben(
@@ -788,13 +890,18 @@ class import_service {
         int $ausserhalbgeltungsbereich,
         string $status,
         array $protokoll,
-        array $aenderungen
+        array $aenderungen,
+        bool $nachtrag = false
     ): int {
         global $DB;
 
         $transaktion = $DB->start_delegated_transaction();
 
-        $this->ueberhole_wartende();
+        // Ein Nachtrag wendet eine aeltere Lieferung an als die wartende,
+        // er darf sie nicht ueberholen.
+        if (!$nachtrag) {
+            $this->ueberhole_wartende();
+        }
 
         $blocknamen = $this->blocknamen_aus_bemerkung($nachuserid);
         $blockidsnachnummer = [];
@@ -833,9 +940,21 @@ class import_service {
             'einsaetze_erzeugt' => 0,
             'status' => $status,
             'protokoll' => implode("\n", $protokoll),
+            'csvdaten' => $csvinhalt,
+            'nachtrag' => $nachtrag,
         ]);
         $import->create();
         $importid = (int) $import->get('id');
+
+        // Aufbewahrt wird nur die Lieferung des letzten erfolgreichen Laufs,
+        // fuer nachziehen(); die wartende behaelt ihre bis zur Entscheidung.
+        $DB->set_field_select(
+            plan_import::TABLE,
+            'csvdaten',
+            null,
+            "id <> :id AND status IN ('ok', 'mit_warnungen') AND csvdaten IS NOT NULL",
+            ['id' => $importid]
+        );
 
         foreach ($aenderungen as $aenderung) {
             (new einsatz_aenderung(0, (object) [
@@ -1009,6 +1128,26 @@ class import_service {
         // etwa eine Freigabe direkt nach der vorherigen Lieferung.
         $treffer = plan_import::get_records_select(
             "status IN ('ok', 'mit_warnungen')",
+            [],
+            'zeitpunkt DESC, id DESC',
+            '*',
+            0,
+            1
+        );
+
+        return !empty($treffer) ? reset($treffer) : null;
+    }
+
+    /**
+     * Letzter erfolgreicher Lauf, der aus einer Lieferung stammt, nicht aus
+     * nachziehen(). Daran misst alterung_service, ob das Skript noch
+     * liefert, und ihn bestaetigt eine unveraenderte Lieferung.
+     *
+     * @return plan_import|null
+     */
+    public function letzte_lieferung(): ?plan_import {
+        $treffer = plan_import::get_records_select(
+            "status IN ('ok', 'mit_warnungen') AND nachtrag = 0",
             [],
             'zeitpunkt DESC, id DESC',
             '*',
