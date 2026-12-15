@@ -37,18 +37,18 @@ use local_berufsbildung\persistent\zuordnung;
 
 /**
  * Reihenfolge (siehe docs/schnittstelle_versetzungsplan.md):
- * 1. Hash aus CSV-Inhalt und aktuellem Zuordnungsstand gegen den letzten
- *    erfolgreichen Import - unveraendert -> nichts verarbeiten, nur beim
- *    letzten Import festhalten, dass er bestaetigt wurde (Alterungshinweis).
- *    Der Zuordnungsstand fliesst mit ein, damit eine inhaltlich identische Lieferung trotzdem
- *    neu verarbeitet wird, wenn seither eine Zuordnung dazugekommen oder
- *    beendet wurde - sonst wuerde eine neu zugeordnete Person erst mit der
- *    naechsten inhaltlich abweichenden Lieferung erfasst, nicht schon mit
- *    der naechsten (identischen) woechentlichen.
- * 2. CSV parsen - bei Kopfzeilenfehlern: fehlgeschlagen, nichts geschrieben.
- * 3. Jede Zeile aufloesen: E-Mail -> Nutzer/in, nur bei aktiver Zuordnung
+ * 1. CSV parsen - bei Kopfzeilenfehlern: fehlgeschlagen, nichts geschrieben.
+ * 2. Jede Zeile aufloesen: E-Mail -> Nutzer/in, nur bei aktiver Zuordnung
  *    verarbeiten (lautlos gezaehlt, nicht protokolliert), unbekannte
  *    Bloecke werden protokolliert.
+ * 3. Unveraendert, siehe ist_unveraendert(): dieselbe Datei wie beim
+ *    letzten erfolgreichen Import, und sie wuerde heute nichts aendern ->
+ *    nichts schreiben, nur beim letzten Import festhalten, dass er
+ *    bestaetigt wurde (Alterungshinweis). Massgebend ist die Wirkung, nicht
+ *    der Zustand der Plattform: ist seither eine Zuordnung dazugekommen
+ *    oder eine Mailadresse korrigiert worden, aendert dieselbe Datei
+ *    Einsaetze und wird verarbeitet; eine Aenderung an einem unbeteiligten
+ *    Konto haelt sie dagegen nicht fuer neu.
  * 4. Vollstaendigkeitsschutz: deutlich weniger verarbeitete Personen als
  *    beim letzten erfolgreichen Lauf -> zurueckgehalten und der
  *    Administration zur Freigabe gemeldet, ausser bestaetigt. Bis zur
@@ -107,13 +107,6 @@ class import_service {
         $hash = $this->lieferungs_hash($csvinhalt);
         $letztererfolgreicher = $this->letzter_erfolgreicher_import();
 
-        if ($letztererfolgreicher !== null && $letztererfolgreicher->get('daten_hash') === $hash) {
-            if (!$testlauf) {
-                $this->bestaetige($letztererfolgreicher);
-            }
-            return $this->ergebnis('ok', true, 0, 0, 0, 0, []);
-        }
-
         $geparst = $this->parser->parsen($csvinhalt);
 
         if (empty($geparst['eintraege']) && !empty($geparst['fehler'])) {
@@ -164,6 +157,13 @@ class import_service {
             $this->vergleiche_einsaetze($aufgeloest['nachuserid']),
             $aufgeloest['nachuserid']
         );
+
+        if ($this->ist_unveraendert($letztererfolgreicher, $hash, $personenverarbeitet, $aenderungen)) {
+            if (!$testlauf) {
+                $this->bestaetige($letztererfolgreicher);
+            }
+            return $this->ergebnis('ok', true, 0, 0, 0, 0, []);
+        }
 
         if (!$testlauf && $letztererfolgreicher !== null && $letztererfolgreicher->get('personen_verarbeitet') > 0) {
             $schwelle = $this->schwelle_prozent();
@@ -822,9 +822,6 @@ class import_service {
             }
         }
 
-        // Erst nach dem Anlegen der fehlenden Bloecke: sonst gaelte dieselbe
-        // Datei beim naechsten Mal als geaendert, nur weil dieser Lauf die
-        // Bloecke angelegt hat (blocknummern_fingerabdruck()).
         $import = new plan_import(0, (object) [
             'quelle' => $quelle,
             'daten_hash' => $this->lieferungs_hash($csvinhalt),
@@ -956,78 +953,50 @@ class import_service {
     }
 
     /**
-     * Anzahl und juengste Aenderung der zum jetzigen Zeitpunkt aktiven
-     * Zuordnungen - dieselbe Stichtag-Bedingung wie api::get_berufsbildner_for().
-     * Kein voller Abgleich, nur ein billiger Fingerabdruck, der sich aendert,
-     * sobald eine Zuordnung dazukommt, endet oder verschoben wird.
+     * Ob eine Lieferung nichts Neues bringt: dieselbe Datei wie beim letzten
+     * erfolgreichen Import, gleich viele verarbeitete Personen, und kein
+     * Einsatz wuerde sich aendern.
+     *
+     * Die Datei allein genuegt nicht: dieselbe Datei kann heute anders
+     * wirken, wenn seither eine Zuordnung dazugekommen ist, eine Mailadresse
+     * korrigiert oder eine Blocknummer geaendert wurde. Das zeigt sich in den
+     * Aenderungen (vergleiche_einsaetze() vergleicht Blocknummern, nicht
+     * Block-IDs) oder in der Zahl der Personen, etwa wenn eine Zuordnung
+     * geendet hat. Frueher stand dafuer ein Fingerabdruck von Konten und
+     * Zuordnungen im Hash; der aenderte sich mit jeder Kontoaenderung auf
+     * der Plattform, und die woechentliche Lieferung galt nie als unveraendert.
+     *
+     * Eine andere Datei ohne Wirkung gilt dagegen nicht als unveraendert:
+     * sie kann neue Warnungen tragen, etwa eine unbekannte Mailadresse, die
+     * im Verlauf stehen sollen.
+     *
+     * @param plan_import|null $letztererfolgreicher
+     * @param string $hash siehe lieferungs_hash()
+     * @param int $personenverarbeitet
+     * @param array[] $aenderungen siehe aenderungen_liste()
+     * @return bool
      */
-    private function zuordnungs_fingerabdruck(): string {
-        global $DB;
-
-        $jetzt = time();
-        $zeile = $DB->get_record_sql(
-            'SELECT COUNT(*) AS anzahl, COALESCE(MAX(timemodified), 0) AS letzteaenderung
-               FROM {' . zuordnung::TABLE . '}
-              WHERE gueltig_von <= :stichtag1
-                AND (gueltig_bis IS NULL OR gueltig_bis >= :stichtag2)',
-            ['stichtag1' => $jetzt, 'stichtag2' => $jetzt]
-        );
-
-        return $zeile->anzahl . ':' . $zeile->letzteaenderung;
+    private function ist_unveraendert(
+        ?plan_import $letztererfolgreicher,
+        string $hash,
+        int $personenverarbeitet,
+        array $aenderungen
+    ): bool {
+        return $letztererfolgreicher !== null
+            && $letztererfolgreicher->get('daten_hash') === $hash
+            && (int) $letztererfolgreicher->get('personen_verarbeitet') === $personenverarbeitet
+            && empty($aenderungen);
     }
 
     /**
-     * Anzahl und juengste Aenderung der Moodle-Konten. Die Lieferung wird
-     * ueber Mailadressen aufgeloest: wird eine Adresse im Konto korrigiert
-     * oder ein Konto neu angelegt, muss dieselbe Datei neu verarbeitet
-     * werden, sonst fehlten die Einsaetze der Person bis zur naechsten
-     * geaenderten Lieferung. \core\user::update_user() setzt timemodified.
-     */
-    private function konten_fingerabdruck(): string {
-        global $DB;
-
-        $zeile = $DB->get_record_sql(
-            'SELECT COUNT(*) AS anzahl, COALESCE(MAX(timemodified), 0) AS letzteaenderung
-               FROM {user}
-              WHERE deleted = 0'
-        );
-
-        return $zeile->anzahl . ':' . $zeile->letzteaenderung;
-    }
-
-    /**
-     * Erkennt eine unveraenderte Lieferung: dieselbe Datei bei unveraenderten
-     * Zuordnungen, Konten und Blocknummern - alles, wovon das Aufloesen der
-     * Zeilen abhaengt.
+     * Erkennt dieselbe Datei wieder. Was sie heute bewirkt, entscheidet
+     * ist_unveraendert().
      *
      * @param string $csvinhalt Roher CSV-Text
      * @return string
      */
     private function lieferungs_hash(string $csvinhalt): string {
-        return hash('sha256', $csvinhalt
-            . "\x00" . $this->zuordnungs_fingerabdruck()
-            . "\x00" . $this->konten_fingerabdruck()
-            . "\x00" . $this->blocknummern_fingerabdruck());
-    }
-
-    /**
-     * Welcher Block welche Nummer traegt. Die Lieferung nennt Bloecke ueber
-     * ihre Nummer, ein Einsatz verweist aber auf die Block-ID, die beim Import
-     * aufgeloest wurde. Werden in Moodle Nummern getauscht oder korrigiert,
-     * muss dieselbe Datei neu verarbeitet werden - sonst zeigen die Einsaetze
-     * weiter auf den Block, der die Nummer frueher trug. Name, Kurs oder
-     * Aktiv-Status aendern die Aufloesung nicht und zaehlen deshalb nicht.
-     */
-    private function blocknummern_fingerabdruck(): string {
-        global $DB;
-
-        $nummern = $DB->get_records_menu(block::TABLE, null, 'id', 'id, nummer');
-        $paare = [];
-        foreach ($nummern as $id => $nummer) {
-            $paare[] = $id . ':' . $nummer;
-        }
-
-        return hash('sha256', implode("\x00", $paare));
+        return hash('sha256', $csvinhalt);
     }
 
     /**

@@ -115,7 +115,7 @@ class import_versetzungsplan extends external_api {
             'status' => new external_value(PARAM_ALPHAEXT, "'ok' | 'mit_warnungen' | 'zur_freigabe' | 'fehlgeschlagen'"),
             'unveraendert' => new external_value(
                 PARAM_BOOL,
-                'true = identisch zum letzten erfolgreichen Import, nichts geschrieben'
+                'true = dieselbe Datei wie beim letzten erfolgreichen Import, ohne Wirkung - nichts geschrieben'
             ),
             'zeilen_gelesen' => new external_value(PARAM_INT, 'Anzahl gelesener Datenzeilen'),
             'personen_verarbeitet' => new external_value(PARAM_INT, 'Anzahl Personen mit aktiver Zuordnung'),

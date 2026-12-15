@@ -132,7 +132,7 @@ Eine unbekannte Mailadresse wird im Protokoll nur einmal genannt, auch wenn sie 
 
 `status` ist `ok`, `mit_warnungen`, `zur_freigabe` oder `fehlgeschlagen`. Bei `fehlgeschlagen` und `zur_freigabe` wurde nichts geschrieben.
 
-`unveraendert` ist `true`, wenn die Daten dem letzten erfolgreichen Import entsprechen — dann wird nichts verarbeitet, und alle Zähler sind 0, weil die Datei gar nicht erst gelesen wird. Das ist bei wöchentlicher Lieferung der Normalfall, weil der Plan sich nur einige Male im Jahr ändert. Eine solche Lieferung erscheint nicht als eigener Lauf im Versetzungsplan-Verlauf, bestätigt aber den letzten erfolgreichen Import (Spalte *Zuletzt unverändert geliefert*) und hält damit den Alterungshinweis zurück.
+`unveraendert` ist `true`, wenn es dieselbe Datei ist wie beim letzten erfolgreichen Import und sie heute nichts ändern würde: gleich viele Personen, kein Einsatz entfällt oder kommt dazu. Dann wird nichts geschrieben, und alle Zähler sind 0. Massgebend ist die Wirkung: Ist seither eine Zuordnung dazugekommen oder ausgelaufen, eine Mailadresse korrigiert oder eine Blocknummer geändert worden, verarbeitet Moodle dieselbe Datei neu. Änderungen an Konten oder Zuordnungen von Personen, die nicht in der Datei stehen, spielen keine Rolle. Eine andere Datei gilt nie als unverändert, auch wenn sie keinen Einsatz ändert, damit ihre Warnungen im Verlauf stehen. Das ist bei wöchentlicher Lieferung der Normalfall, weil der Plan sich nur einige Male im Jahr ändert. Eine solche Lieferung erscheint nicht als eigener Lauf im Versetzungsplan-Verlauf, bestätigt aber den letzten erfolgreichen Import (Spalte *Zuletzt unverändert geliefert*) und hält damit den Alterungshinweis zurück.
 
 ### Schutz vor unvollständigen Lieferungen
 

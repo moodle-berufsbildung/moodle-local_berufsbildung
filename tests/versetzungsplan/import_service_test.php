@@ -462,6 +462,99 @@ final class import_service_test extends advanced_testcase {
     }
 
     /**
+     * Die woechentliche Lieferung bleibt unveraendert, auch wenn sich auf der
+     * Plattform seither Konten und Zuordnungen geaendert haben, die sie nicht
+     * betreffen: ein neues Konto, ein bearbeitetes Profil, eine neue
+     * Zuordnung fuer jemanden, der nicht in der Datei steht. Frueher stand
+     * ein Fingerabdruck davon im Hash, und keine Lieferung galt je als
+     * unveraendert.
+     */
+    public function test_aenderungen_ausserhalb_der_lieferung_halten_sie_nicht_fuer_neu(): void {
+        global $DB;
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(2);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung(2), 'webservice', (int) $admin->id);
+
+        $fremd = $this->getDataGenerator()->create_user(['email' => 'nicht.im.plan@firma.ch']);
+        $this->lege_aktive_zuordnung_an($fremd);
+        \core\user::update_user((object) ['id' => $admin->id, 'firstname' => 'Neu'], false, false);
+        $DB->set_field('user', 'timemodified', time() + 5, ['id' => $admin->id]);
+
+        $ergebnis = $service->verarbeiten($this->lieferung(2), 'webservice', (int) $admin->id);
+
+        $this->assertTrue($ergebnis['unveraendert']);
+        $this->assertCount(1, plan_import::get_records([]));
+        $this->assertGreaterThan(0, (int) $service->letzter_erfolgreicher_import()->get('zuletzt_bestaetigt'));
+    }
+
+    /**
+     * Randfall Stichtag: endet die Zuordnung einer Person aus der Datei,
+     * verarbeitet dieselbe Datei eine Person weniger und gilt nicht als
+     * unveraendert. Laeuft sie noch, auch nur noch eine Minute, bleibt die
+     * Lieferung unveraendert.
+     */
+    public function test_endende_zuordnung_entscheidet_am_stichtag(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(5);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung(5), 'webservice', (int) $admin->id);
+        $zuordnung = \local_berufsbildung\persistent\zuordnung::get_record(['lernendeid' => (int) $this->person(0)->id]);
+
+        $zuordnung->set('gueltig_bis', time() + MINSECS);
+        $zuordnung->update();
+        $this->assertTrue($service->verarbeiten($this->lieferung(5), 'webservice', (int) $admin->id)['unveraendert']);
+
+        $zuordnung->set('gueltig_bis', time() - 1);
+        $zuordnung->update();
+        $ergebnis = $service->verarbeiten($this->lieferung(5), 'webservice', (int) $admin->id);
+
+        $this->assertFalse($ergebnis['unveraendert']);
+        $this->assertSame(4, $ergebnis['personen_verarbeitet']);
+        $this->assertCount(2, plan_import::get_records([]));
+        $this->assertSame(4, (int) $service->letzter_erfolgreicher_import()->get('personen_verarbeitet'));
+    }
+
+    /**
+     * Eine andere Datei gilt nicht als unveraendert, auch wenn sie keinen
+     * Einsatz aendert: ihre Warnungen, hier eine unbekannte Mailadresse,
+     * sollen im Verlauf stehen.
+     */
+    public function test_andere_datei_ohne_wirkung_wird_als_lauf_festgehalten(): void {
+        $this->resetAfterTest();
+
+        $admin = $this->getDataGenerator()->create_user();
+        $this->lege_lernende_an(2);
+        $service = new import_service();
+        $service->verarbeiten($this->lieferung(2), 'webservice', (int) $admin->id);
+
+        $ergebnis = $service->verarbeiten(
+            $this->lieferung(2) . "neu.im.plan@firma.ch;4;2027-W15;2027-W16\n",
+            'webservice',
+            (int) $admin->id
+        );
+
+        $this->assertFalse($ergebnis['unveraendert']);
+        $this->assertSame([], $ergebnis['aenderungen']);
+        $this->assertSame('mit_warnungen', $ergebnis['status']);
+        $this->assertCount(2, plan_import::get_records([]));
+    }
+
+    /**
+     * Die lernende Person personN@firma.ch aus lege_lernende_an().
+     *
+     * @param int $nummer
+     * @return stdClass
+     */
+    private function person(int $nummer): stdClass {
+        return \core_user::get_user_by_email("person{$nummer}@firma.ch");
+    }
+
+    /**
      * Legt Lernende person0@firma.ch, person1@firma.ch, ... mit laufender
      * Zuordnung an.
      *
@@ -903,7 +996,6 @@ final class import_service_test extends advanced_testcase {
      * der Person kommen dazu.
      */
     public function test_dieselbe_datei_nach_korrigierter_mailadresse_wird_neu_aufgeloest(): void {
-        global $DB;
         $this->resetAfterTest();
 
         $admin = $this->getDataGenerator()->create_user();
@@ -916,10 +1008,7 @@ final class import_service_test extends advanced_testcase {
         $this->assertCount(0, einsatz::get_records(['userid' => (int) $lernende->id]));
         $this->assertSame('mit_warnungen', $erstes['status']);
 
-        // Die Methode \core\user::update_user() setzt timemodified auf jetzt. Im Test faellt das
-        // in dieselbe Sekunde wie das Anlegen, deshalb danach spaeter gesetzt.
         \core\user::update_user((object) ['id' => $lernende->id, 'email' => 'anna.muster@firma.ch'], false, false);
-        $DB->set_field('user', 'timemodified', time() + 5, ['id' => $lernende->id]);
         $zweites = $service->verarbeiten($csv, 'upload', (int) $admin->id);
 
         $this->assertFalse($zweites['unveraendert']);
