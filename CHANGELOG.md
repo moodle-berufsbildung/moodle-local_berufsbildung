@@ -8,6 +8,10 @@
 - **Hinweis «Zu klären»** über den Reitern: Lernende ohne Hauptverantwortung, Lernende ohne Zuordnung, obwohl ihre Lehre läuft (ohne extern nur im üK Teilnehmende), und Hauptverantwortungen, die in den nächsten 30 Tagen ohne Nachfolge enden, ausser die Lehre endet mit ihnen. Ohne Befund «Alles erledigt». Daten aus `service\zuordnung_uebersicht_service`, Darstellung `output\zuordnung_uebersicht`.
 - Die Tabelle mit einer Zeile je Zuordnung, ihren Filtern und dem Export liegt jetzt unter `zuordnung_tabelle.php` («Alle Zuordnungen als Tabelle, mit Export»). Rolle ausgeschrieben statt des gespeicherten Werts, Daten als «14.12.26» statt mit Wochentag und Uhrzeit, «Gültig bis» leer statt ein zweites «laufend».
 
+### Behoben
+
+- **Versetzungsplan: unveränderte Lieferung wieder erkannt.** Im Hash einer Lieferung standen die jüngste Änderung aller Konten und die heute laufenden Zuordnungen. Jede Kontoänderung auf der Plattform machte dieselbe Datei neu, und die wöchentliche Lieferung erschien jedes Mal als eigener Lauf mit 0 geänderten Einsätzen. Jetzt ist eine Lieferung unverändert, wenn es dieselbe Datei ist wie beim letzten erfolgreichen Import und sie gleich viele Personen verarbeitet, ohne einen Einsatz zu ändern. Eine neue Zuordnung, eine korrigierte Mailadresse oder eine geänderte Blocknummer wirken weiterhin sofort. Die erste Lieferung nach dem Update wird noch einmal verarbeitet.
+
 ## [3.0.0] — 2026-12-14
 
 Die Anschlussstellen für aufsetzende Plugins sind jetzt Hooks (Modernisierung M1). Die öffentliche Schnittstelle ändert sich; die alten Callbacks in `lib.php` gelten bis 4.0 weiter.
