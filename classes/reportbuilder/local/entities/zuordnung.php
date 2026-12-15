@@ -30,8 +30,8 @@ use lang_string;
 use core_reportbuilder\local\entities\base;
 use core_reportbuilder\local\filters\{date, select, text};
 use core_reportbuilder\local\helpers\database;
-use core_reportbuilder\local\helpers\format;
 use core_reportbuilder\local\report\{column, filter};
+use local_berufsbildung\output\datum;
 
 /**
  * Spalten und Filter fuer local_berufsbildung_zuordnung, unabhaengig davon,
@@ -105,7 +105,17 @@ class zuordnung extends base {
             ->add_joins($this->get_joins())
             ->set_type(column::TYPE_TEXT)
             ->add_fields("{$alias}.rolle")
-            ->set_is_sortable(true);
+            ->set_is_sortable(true)
+            ->add_callback(static function (?string $rolle): string {
+                if ($rolle === null || $rolle === '') {
+                    return '';
+                }
+                $schluessel = 'zuordnung:rolle_' . $rolle;
+
+                return get_string_manager()->string_exists($schluessel, 'local_berufsbildung')
+                    ? get_string($schluessel, 'local_berufsbildung')
+                    : s($rolle);
+            });
 
         $columns[] = (new column(
             'beruf',
@@ -164,7 +174,9 @@ class zuordnung extends base {
             ->set_type(column::TYPE_TIMESTAMP)
             ->add_fields("{$alias}.gueltig_von")
             ->set_is_sortable(true)
-            ->add_callback([format::class, 'userdate']);
+            ->add_callback(static function (?int $gueltigvon): string {
+                return $gueltigvon !== null ? datum::zahl($gueltigvon) : '';
+            });
 
         $columns[] = (new column(
             'gueltig_bis',
@@ -176,11 +188,7 @@ class zuordnung extends base {
             ->add_fields("{$alias}.gueltig_bis")
             ->set_is_sortable(true)
             ->add_callback(static function (?int $gueltigbis): string {
-                if ($gueltigbis === null) {
-                    return get_string('zuordnung:status_laufend', 'local_berufsbildung');
-                }
-
-                return userdate($gueltigbis, get_string('strftimedate', 'langconfig'));
+                return $gueltigbis !== null ? datum::zahl($gueltigbis) : '–';
             });
 
         return $columns;

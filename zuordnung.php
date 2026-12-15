@@ -15,7 +15,7 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Uebersicht aller Zuordnungen.
+ * Zuordnungen: je lernende Person eine Zeile, mit Hinweis und Reitern nach Status.
  *
  * @package    local_berufsbildung
  * @copyright  2026 jsAce7
@@ -25,13 +25,40 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-use core_reportbuilder\system_report_factory;
+use core\output\html_writer;
+use core\url;
 use local_berufsbildung\output\hilfe_link;
-use local_berufsbildung\reportbuilder\local\systemreports\zuordnungen;
+use local_berufsbildung\output\knopf;
+use local_berufsbildung\output\zuordnung_uebersicht;
+use local_berufsbildung\service\zuordnung_uebersicht_service;
 
+$status = optional_param('status', zuordnung_uebersicht_service::LAUFEND, PARAM_ALPHA);
+if (!in_array($status, zuordnung_uebersicht_service::STATUS, true)) {
+    $status = zuordnung_uebersicht_service::LAUFEND;
+}
+$filter = [
+    'q' => optional_param('q', '', PARAM_TEXT),
+    'bb' => optional_param('bb', 0, PARAM_INT),
+    'beruf' => optional_param('beruf', '', PARAM_TEXT),
+    'lehrjahr' => optional_param('lehrjahr', 0, PARAM_INT),
+];
+$seite = optional_param('page', 0, PARAM_INT);
+
+$jetzt = time();
+$context = context_system::instance();
+$uebersicht = new zuordnung_uebersicht(
+    new zuordnung_uebersicht_service($jetzt),
+    $status,
+    $filter,
+    max(0, $seite),
+    has_capability('local/berufsbildung:managezuordnung', $context),
+    $jetzt
+);
+
+// Ohne die Parameter des Reiters in der Seiten-URL: sonst findet Moodle den
+// Eintrag der Website-Administration nicht und der Navigationspfad fehlt.
 admin_externalpage_setup('local_berufsbildung_zuordnung');
 
-$context = context_system::instance();
 $titel = get_string('zuordnung:uebersicht', 'local_berufsbildung');
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-zuordnungen');
@@ -40,18 +67,17 @@ echo $OUTPUT->header();
 
 if (has_capability('local/berufsbildung:managezuordnung', $context)) {
     echo html_writer::div(
-        \local_berufsbildung\output\knopf::haupt(
-            new moodle_url('/local/berufsbildung/zuordnung_anlegen.php'),
+        knopf::haupt(
+            new url('/local/berufsbildung/zuordnung_anlegen.php'),
             get_string('zuordnung:neue_zuordnung', 'local_berufsbildung')
-        ) . ' ' . \local_berufsbildung\output\knopf::neben(
-            new moodle_url('/local/berufsbildung/zuordnung_import.php'),
+        ) . knopf::neben(
+            new url('/local/berufsbildung/zuordnung_import.php'),
             get_string('import:titel', 'local_berufsbildung')
         ),
-        'mb-3 d-flex flex-wrap gap-2'
+        'mb-4 d-flex flex-wrap gap-2'
     );
 }
 
-$report = system_report_factory::create(zuordnungen::class, $context);
-echo $report->output();
+echo $uebersicht->render();
 
 echo $OUTPUT->footer();

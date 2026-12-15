@@ -1,0 +1,173 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_berufsbildung/zuordnung_uebersicht
+
+    Die Seite "Zuordnungen" unter den Knoepfen: Hinweis "Zu klaeren" oder
+    "Alles erledigt", Reiter nach Status, Filter und je lernende Person eine
+    Zeile mit Haupt- und Stellvertretung nebeneinander. Auf dem Handy
+    stehen die Zellen einer Zeile untereinander.
+
+    Context variables required for this template:
+    * hinweis - string, fertiges HTML, leer ohne Befund
+    * erledigt - bool
+    * reiter - string, fertiges HTML
+    * filter - object: url, status, q, berufsbildner, berufe, lehrjahre (je value, label, selected), hatfilter, zuruecksetzen
+    * anzahl - string
+    * datumspalte - string
+    * zeilen - array: name, profil, lehre, extern, haupt, hauptfehlt, stv (je name, zusatz, folge, ab, abklassen), herkunft (text, manuell), datum, aktionen
+    * haszeilen - bool
+    * leer - string, fertiges HTML
+    * darfaendern - bool
+    * seiten - string, fertiges HTML
+    * tabelle - string, URL
+
+    Example context (json):
+    {
+        "hinweis": "",
+        "erledigt": true,
+        "reiter": "",
+        "filter": {"url": "#", "status": "laufend", "q": "", "berufsbildner": [], "berufe": [], "lehrjahre": [], "hatfilter": false, "zuruecksetzen": "#"},
+        "anzahl": "1 Lernende",
+        "datumspalte": "seit",
+        "zeilen": [
+            {"name": "Anna Muster", "profil": "#", "lehre": "AU_EFZ · 1. Lehrjahr", "extern": false,
+             "haupt": [{"name": "Beat Keller", "zusatz": "", "folge": false}], "hauptfehlt": false,
+             "stv": [], "herkunft": [{"text": "Manuell", "manuell": true}], "datum": "01.08.26", "aktionen": ""}
+        ],
+        "haszeilen": true,
+        "leer": "",
+        "darfaendern": false,
+        "seiten": "",
+        "tabelle": "#"
+    }
+}}
+<div class="local-berufsbildung-zuordnungen">
+    {{#hinweis}}
+    <div class="mb-4">{{{hinweis}}}</div>
+    {{/hinweis}}
+    {{#erledigt}}
+    <div class="mb-4">
+        {{< local_berufsbildung/erledigt }}
+            {{$text}}{{#str}} zuordnung:alles_zugeordnet, local_berufsbildung {{/str}}{{/text}}
+        {{/ local_berufsbildung/erledigt }}
+    </div>
+    {{/erledigt}}
+
+    {{{reiter}}}
+
+    <form method="get" action="{{filter.url}}" class="d-flex flex-wrap align-items-end gap-2 mb-3" role="search">
+        <input type="hidden" name="status" value="{{filter.status}}">
+        <div>
+            <label for="local-berufsbildung-zuordnungen-q" class="form-label small mb-1">{{#str}} zuordnung:filter_name, local_berufsbildung {{/str}}</label>
+            <input type="search" class="form-control local-berufsbildung-zuordnungen-suche" id="local-berufsbildung-zuordnungen-q" name="q" value="{{filter.q}}"
+                placeholder="{{#str}} zuordnung:filter_name_platzhalter, local_berufsbildung {{/str}}">
+        </div>
+        <div>
+            <label for="local-berufsbildung-zuordnungen-bb" class="form-label small mb-1">{{#str}} zuordnung:berufsbildner, local_berufsbildung {{/str}}</label>
+            <select class="form-select" id="local-berufsbildung-zuordnungen-bb" name="bb">
+                <option value="0">{{#str}} zuordnung:filter_alle, local_berufsbildung {{/str}}</option>
+                {{#filter.berufsbildner}}
+                <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                {{/filter.berufsbildner}}
+            </select>
+        </div>
+        <div>
+            <label for="local-berufsbildung-zuordnungen-beruf" class="form-label small mb-1">{{#str}} zuordnung:beruf, local_berufsbildung {{/str}}</label>
+            <select class="form-select" id="local-berufsbildung-zuordnungen-beruf" name="beruf">
+                <option value="">{{#str}} zuordnung:filter_alle, local_berufsbildung {{/str}}</option>
+                {{#filter.berufe}}
+                <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                {{/filter.berufe}}
+            </select>
+        </div>
+        <div>
+            <label for="local-berufsbildung-zuordnungen-lehrjahr" class="form-label small mb-1">{{#str}} zuordnung:lehrjahr, local_berufsbildung {{/str}}</label>
+            <select class="form-select" id="local-berufsbildung-zuordnungen-lehrjahr" name="lehrjahr">
+                <option value="0">{{#str}} zuordnung:filter_alle, local_berufsbildung {{/str}}</option>
+                {{#filter.lehrjahre}}
+                <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                {{/filter.lehrjahre}}
+            </select>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+            <button type="submit" class="btn btn-secondary">{{#str}} zuordnung:filtern, local_berufsbildung {{/str}}</button>
+            {{#filter.hatfilter}}
+            <a href="{{filter.zuruecksetzen}}">{{#str}} zuordnung:filter_zuruecksetzen, local_berufsbildung {{/str}}</a>
+            {{/filter.hatfilter}}
+        </div>
+        <p class="text-muted small mb-0 ms-auto">{{anzahl}}</p>
+    </form>
+
+    {{#haszeilen}}
+    <table class="table local-berufsbildung-zuordnungen-tabelle">
+        <thead>
+            <tr>
+                <th scope="col" class="w-25">{{#str}} zuordnung:lernende, local_berufsbildung {{/str}}</th>
+                <th scope="col">{{#str}} zuordnung:spalte_hauptverantwortlich, local_berufsbildung {{/str}}</th>
+                <th scope="col">{{#str}} zuordnung:spalte_stellvertretung, local_berufsbildung {{/str}}</th>
+                <th scope="col">{{#str}} zuordnung:herkunft, local_berufsbildung {{/str}}</th>
+                <th scope="col">{{datumspalte}}</th>
+                {{#darfaendern}}
+                <th scope="col"><span class="visually-hidden">{{#str}} actions {{/str}}</span></th>
+                {{/darfaendern}}
+            </tr>
+        </thead>
+        <tbody>
+            {{#zeilen}}
+            <tr>
+                <th scope="row" class="fw-normal">
+                    <a href="{{profil}}">{{name}}</a>
+                    {{#extern}}<span class="badge bg-secondary-subtle text-secondary-emphasis ms-1">{{#str}} teilnahmeart:uek_extern, local_berufsbildung {{/str}}</span>{{/extern}}
+                    {{#lehre}}<div class="small text-muted">{{lehre}}</div>{{/lehre}}
+                </th>
+                <td>
+                    <span class="d-sm-none small text-muted">{{#str}} zuordnung:spalte_hauptverantwortlich, local_berufsbildung {{/str}}:</span>
+                    {{#hauptfehlt}}<span class="badge bg-warning-subtle text-warning-emphasis">{{#str}} zuordnung:fehlt, local_berufsbildung {{/str}}</span>{{/hauptfehlt}}
+                    {{^hauptfehlt}}{{^haupt}}<span class="text-muted">–</span>{{/haupt}}{{/hauptfehlt}}
+                    {{#haupt}}{{> local_berufsbildung/zuordnung_person }}{{/haupt}}
+                </td>
+                <td{{^stv}} class="d-none d-sm-table-cell"{{/stv}}>
+                    <span class="d-sm-none small text-muted">{{#str}} zuordnung:spalte_stellvertretung, local_berufsbildung {{/str}}:</span>
+                    {{^stv}}<span class="text-muted">–</span>{{/stv}}
+                    {{#stv}}{{> local_berufsbildung/zuordnung_person }}{{/stv}}
+                </td>
+                <td>
+                    <span class="d-sm-none small text-muted">{{#str}} zuordnung:herkunft, local_berufsbildung {{/str}}:</span>
+                    {{#herkunft}}<div class="local-berufsbildung-zuordnungen-herkunft{{#manuell}} text-muted{{/manuell}}">{{text}}</div>{{/herkunft}}
+                </td>
+                <td class="text-nowrap">
+                    <span class="d-sm-none small text-muted">{{datumspalte}}</span>
+                    {{datum}}
+                </td>
+                {{#darfaendern}}
+                <td class="local-berufsbildung-zuordnungen-aktionen">{{{aktionen}}}</td>
+                {{/darfaendern}}
+            </tr>
+            {{/zeilen}}
+        </tbody>
+    </table>
+    {{{seiten}}}
+    {{/haszeilen}}
+    {{^haszeilen}}
+    {{{leer}}}
+    {{/haszeilen}}
+
+    <p class="mt-4 mb-0">
+        <a href="{{tabelle}}" class="fw-bold">{{#str}} zuordnung:tabelle_link, local_berufsbildung {{/str}} {{#pix}} t/right, core {{/pix}}</a>
+    </p>
+</div>

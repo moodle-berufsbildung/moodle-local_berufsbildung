@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.1.0] — 2026-12-15
+
+### Geändert
+
+- **Zuordnungen übersichtlicher** (`zuordnung.php`): je lernende Person eine Zeile statt einer je Zuordnung, Hauptverantwortung und Stellvertretung nebeneinander. Unter dem Namen grau Beruf und Lehrjahr (Beruf aus der Zuordnung, sonst aus dem Profil), «Extern · nur üK» nur, wo es zutrifft. Ein geplanter Wechsel steht unter der laufenden Person («→ Petra Lang ab 01.08.27»), ein Enddatum grau darunter. Reiter *Laufend*, *Geplant*, *Beendet* mit der Zahl der Lernenden; Filter nach Name, Berufsbildner/in, Beruf und Lehrjahr. Die Aktionen je Zuordnung stehen im Menü ⋮ der Zeile mit dem Namen der Person («Zuordnung mit Beat Keller beenden»). Auf dem Handy stehen die Angaben einer Zeile untereinander.
+- **Hinweis «Zu klären»** über den Reitern: Lernende ohne Hauptverantwortung, Lernende ohne Zuordnung, obwohl ihre Lehre läuft (ohne extern nur im üK Teilnehmende), und Hauptverantwortungen, die in den nächsten 30 Tagen ohne Nachfolge enden, ausser die Lehre endet mit ihnen. Ohne Befund «Alles erledigt». Daten aus `service\zuordnung_uebersicht_service`, Darstellung `output\zuordnung_uebersicht`.
+- Die Tabelle mit einer Zeile je Zuordnung, ihren Filtern und dem Export liegt jetzt unter `zuordnung_tabelle.php` («Alle Zuordnungen als Tabelle, mit Export»). Rolle ausgeschrieben statt des gespeicherten Werts, Daten als «14.12.26» statt mit Wochentag und Uhrzeit, «Gültig bis» leer statt ein zweites «laufend».
+
 ## [3.0.0] — 2026-12-14
 
 Die Anschlussstellen für aufsetzende Plugins sind jetzt Hooks (Modernisierung M1). Die öffentliche Schnittstelle ändert sich; die alten Callbacks in `lib.php` gelten bis 4.0 weiter.
