@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
+use core\context;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -232,7 +232,7 @@ final class role_matrix_service_test extends advanced_testcase {
         $rollen = $this->stelle_rollen_sicher();
 
         $verwalterin = $this->getDataGenerator()->create_user();
-        $context = context_system::instance();
+        $context = context\system::instance();
         role_assign($rollen['verwaltung'], (int) $verwalterin->id, $context->id);
         $this->setUser($verwalterin);
 

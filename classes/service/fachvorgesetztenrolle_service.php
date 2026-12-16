@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
-use context_system;
+use core\context;
 use local_berufsbildung\hook\fachvorgesetztenrechte_sammeln;
 use local_berufsbildung\hook\leitungsrechte_sammeln;
 use local_berufsbildung\persistent\block_fv;
@@ -84,7 +84,7 @@ class fachvorgesetztenrolle_service extends leitungsrolle_service {
                JOIN {user} u ON u.id = fv.userid AND u.deleted = 0'
         )), true);
 
-        $context = context_system::instance();
+        $context = context\system::instance();
         $ist = [];
         $zuweisungen = $DB->get_records('role_assignments', [
             'roleid' => $roleid,
@@ -131,7 +131,7 @@ class fachvorgesetztenrolle_service extends leitungsrolle_service {
             ['userid' => $userid]
         );
 
-        $context = context_system::instance();
+        $context = context\system::instance();
         $ist = $DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => $userid,

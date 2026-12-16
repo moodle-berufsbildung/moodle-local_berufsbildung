@@ -29,7 +29,9 @@ namespace local_berufsbildung\output;
 use core\output\action_menu;
 use core\output\action_menu\link_secondary;
 use core\output\html_writer;
+use core\output\pix_icon;
 use core\url;
+use core\user;
 use core_text;
 use local_berufsbildung\api;
 use local_berufsbildung\service\zuordnung_uebersicht_service as service;
@@ -539,7 +541,7 @@ final class zuordnung_uebersicht {
             $bb = $this->name($zuordnung->berufsbildnerid);
             $menue->add(new link_secondary(
                 new url('/local/berufsbildung/zuordnung_beenden.php', ['id' => $zuordnung->id]),
-                new \pix_icon('t/edit', ''),
+                new pix_icon('t/edit', ''),
                 get_string(
                     $zuordnung->gueltig_bis === null && $zuordnung->status === service::LAUFEND
                         ? 'zuordnung:aktion_beenden'
@@ -550,7 +552,7 @@ final class zuordnung_uebersicht {
             ));
             $menue->add(new link_secondary(
                 new url('/local/berufsbildung/zuordnung_loeschen.php', ['id' => $zuordnung->id]),
-                new \pix_icon('t/delete', ''),
+                new pix_icon('t/delete', ''),
                 get_string('zuordnung:aktion_loeschen', 'local_berufsbildung', $bb),
                 ['class' => 'text-danger']
             ));
@@ -559,7 +561,7 @@ final class zuordnung_uebersicht {
         $neueart = $zeile['teilnahmeart'] === api::TEILNAHMEART_UEK_EXTERN ? api::TEILNAHMEART_LEHRE : api::TEILNAHMEART_UEK_EXTERN;
         $menue->add(new link_secondary(
             new url('/local/berufsbildung/teilnahmeart_setzen.php', ['userid' => $zeile['lernendeid'], 'art' => $neueart]),
-            new \pix_icon('i/settings', ''),
+            new pix_icon('i/settings', ''),
             get_string(
                 $neueart === api::TEILNAHMEART_UEK_EXTERN ? 'teilnahmeart:uek_extern_setzen' : 'teilnahmeart:lehre_setzen',
                 'local_berufsbildung'
@@ -612,7 +614,7 @@ final class zuordnung_uebersicht {
         if ($fehlend === []) {
             return;
         }
-        foreach (\core\user::get_users_by_id(array_values($fehlend)) as $konto) {
+        foreach (user::get_users_by_id(array_values($fehlend)) as $konto) {
             $this->konten[(int) $konto->id] = $konto;
         }
     }

@@ -27,6 +27,9 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use core\context;
+use core\exception\moodle_exception;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\aufloesung;
@@ -181,7 +184,7 @@ final class aufloesung_service_test extends advanced_testcase {
         $ohneprofil = (int) $this->getDataGenerator()->create_user()->id;
         $this->assertSame('aufloesung:fehler_profil', aufloesung_service::fehler($ohneprofil, $this->letzter_tag()));
 
-        $this->expectException(\moodle_exception::class);
+        $this->expectException(moodle_exception::class);
         api::lehrvertrag_aufloesen($id, mktime(0, 0, 0, 7, 31, 2024), null, '');
     }
 
@@ -225,7 +228,7 @@ final class aufloesung_service_test extends advanced_testcase {
         $id = $this->lernende();
         $verwaltung = $this->getDataGenerator()->create_user();
         $managerrolle = (int) $GLOBALS['DB']->get_field('role', 'id', ['shortname' => 'manager']);
-        role_assign($managerrolle, (int) $verwaltung->id, \context_system::instance());
+        role_assign($managerrolle, (int) $verwaltung->id, context\system::instance());
         $berufsbildner = $this->getDataGenerator()->create_user();
         $this->setUser($berufsbildner);
         $sink = $this->redirectMessages();
@@ -275,7 +278,7 @@ final class aufloesung_service_test extends advanced_testcase {
         $id = $this->lernende();
         api::lehrvertrag_aufloesen($id, $this->letzter_tag(), 'Grund', '');
 
-        delete_user(\core_user::get_user($id));
+        delete_user(user::get_user($id));
 
         $this->assertSame(0, aufloesung::count_records(['lernendeid' => $id]));
     }

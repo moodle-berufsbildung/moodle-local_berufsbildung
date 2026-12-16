@@ -22,6 +22,7 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use core\url;
 use local_berufsbildung\service\termin_service;
 
 /**
@@ -47,7 +48,7 @@ function local_berufsbildung_core_calendar_provide_event_action(
 
     return $factory->create_instance(
         get_string('termin:oeffnen', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/termin.php', ['id' => $event->id]),
+        new url('/local/berufsbildung/termin.php', ['id' => $event->id]),
         1,
         true
     );

@@ -16,6 +16,7 @@
 
 namespace local_berufsbildung\pdf;
 
+use core\context;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -265,7 +266,7 @@ final class gestaltung_test extends \advanced_testcase {
      */
     private function logo_ablegen(string $inhalt, string $dateiname): void {
         get_file_storage()->create_file_from_string([
-            'contextid' => \context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => 'local_berufsbildung',
             'filearea' => gestaltung::LOGO_BEREICH,
             'itemid' => 0,
@@ -325,7 +326,7 @@ final class gestaltung_test extends \advanced_testcase {
 
         $this->assertSame('#000000', get_config('local_berufsbildung', gestaltung::AKZENT_EINSTELLUNG));
         $dateien = get_file_storage()->get_area_files(
-            \context_system::instance()->id,
+            context\system::instance()->id,
             'local_berufsbildung',
             gestaltung::LOGO_BEREICH,
             0,
@@ -343,7 +344,7 @@ final class gestaltung_test extends \advanced_testcase {
      */
     private function altes_logo_ablegen(string $component, string $dateiname): void {
         get_file_storage()->create_file_from_string([
-            'contextid' => \context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => $component,
             'filearea' => 'logo',
             'itemid' => 0,

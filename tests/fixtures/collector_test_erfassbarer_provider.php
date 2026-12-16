@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\nachweis;
 
+use core\url;
+
 /**
  * Test-Provider mit eigener Erfassung, wahlweise ohne Erfassungs-URL - fuer
  * den Fall, dass eine Quelle zwar `erfassbare_quelle` implementiert, aber
@@ -84,12 +86,12 @@ class collector_test_erfassbarer_provider implements erfassbare_quelle, provider
      * Erfassungs-URL und Vermerk, dass danach gefragt wurde.
      *
      * @param int $lernendeid
-     * @return moodle_url|null
+     * @return url|null
      */
-    public function get_erfassen_url(int $lernendeid): ?\moodle_url {
+    public function get_erfassen_url(int $lernendeid): ?url {
         $this->erfassenwurdeaufgerufen = true;
 
-        return $this->url === null ? null : new \moodle_url($this->url);
+        return $this->url === null ? null : new url($this->url);
     }
 
     /**

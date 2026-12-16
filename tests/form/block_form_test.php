@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\form;
 
 use advanced_testcase;
+use core\url;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 defined('MOODLE_INTERNAL') || die();
@@ -49,7 +50,7 @@ final class block_form_test extends advanced_testcase {
      * @return array Fehler je Feld
      */
     private function pruefe(array $fachvorgesetzte): array {
-        $form = new block_form(new \moodle_url('/local/berufsbildung/block_bearbeiten.php'), [
+        $form = new block_form(new url('/local/berufsbildung/block_bearbeiten.php'), [
             'berufe' => [],
             'kurse' => [],
             'fachvorgesetzte' => [11 => 'Anna Keller (anna@example.com)', 12 => 'Zora Meier (zora@example.com)'],

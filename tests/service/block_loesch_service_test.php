@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\block_lk;
 use local_berufsbildung\persistent\einsatz;
@@ -142,7 +143,7 @@ final class block_loesch_service_test extends advanced_testcase {
         try {
             $service->loesche($block, self::STICHTAG);
             $this->fail('Ein Block mit begonnenen Einsaetzen darf nicht geloescht werden.');
-        } catch (\moodle_exception $e) {
+        } catch (moodle_exception $e) {
             $this->assertSame('block:loeschen_begonnen', $e->errorcode);
         }
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.0] — 2026-12-16
+
+### Geändert
+
+- **Klassennamen von Moodle 5** (Modernisierung M5): `core\url`, `core\context\*`, `core\output\html_writer`, `core_table\output\html_table`, `core\navigation\navigation_node`, `core\exception\*`, `core\lang_string` und `core\user` statt der alten Aliase, als `use`-Import am Dateianfang. `db/` und der Behat-Kontext bleiben bei den alten Namen. Für die Bedienung ändert sich nichts.
+
 ## [3.3.0] — 2026-12-16
 
 ### Geändert

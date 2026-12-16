@@ -27,8 +27,8 @@ declare(strict_types=1);
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use core\url;
 use local_berufsbildung\service\lk_abdeckung_service;
-use moodle_url;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -87,7 +87,7 @@ final class lk_abdeckung_test extends advanced_testcase {
         $html = lk_abdeckung::render(
             $this->abdeckung(),
             false,
-            new moodle_url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => 'AU_EFZ'])
+            new url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => 'AU_EFZ'])
         );
 
         $this->assertStringContainsString('1 of 2 performance criteria are assigned to a block, 1 to none yet.', $html);
@@ -107,7 +107,7 @@ final class lk_abdeckung_test extends advanced_testcase {
         $html = lk_abdeckung::render(
             $this->abdeckung(),
             true,
-            new moodle_url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => 'AU_EFZ'])
+            new url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => 'AU_EFZ'])
         );
 
         $this->assertStringNotContainsString('AU a1 01', $html);

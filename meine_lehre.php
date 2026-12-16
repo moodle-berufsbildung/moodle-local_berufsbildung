@@ -29,6 +29,9 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\output\html_writer;
+use core\url;
 use local_berufsbildung\api;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\navigation\menuepunkt;
@@ -47,8 +50,8 @@ require_login();
 
 $lernendeid = (int) $USER->id;
 
-$PAGE->set_context(context_user::instance($lernendeid));
-$PAGE->set_url(new moodle_url('/local/berufsbildung/meine_lehre.php'));
+$PAGE->set_context(context\user::instance($lernendeid));
+$PAGE->set_url(new url('/local/berufsbildung/meine_lehre.php'));
 $titel = get_string('nav:meine_lehre', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -195,7 +198,7 @@ if ($stand !== null) {
         foreach ($aktionen as $aktion) {
             if (!isset($gezeigtequellen[$aktion->quellekey])) {
                 $nebenaktionen .= html_writer::link(
-                    new moodle_url($aktion->url),
+                    new url($aktion->url),
                     $aktion->label,
                     ['class' => 'btn btn-outline-primary']
                 );

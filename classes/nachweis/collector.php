@@ -26,10 +26,10 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\nachweis;
 
+use core\exception\moodle_exception;
 use local_berufsbildung\api;
 use local_berufsbildung\hook\nachweisquellen_sammeln;
 use local_berufsbildung\local\hooks;
-use moodle_exception;
 
 /**
  * Die Zustaendigkeitspruefung passiert hier, bevor ein Provider gefragt

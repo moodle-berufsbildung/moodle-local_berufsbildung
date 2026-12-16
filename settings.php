@@ -24,6 +24,10 @@
 
 defined('MOODLE_INTERNAL') || die();
 
+use core\context;
+use core\lang_string;
+use core\url;
+
 // Die Verwaltungsseiten haengen an eigenen Capabilities, nicht an
 // moodle/site:config. Sie muessen deshalb auch fuer Nicht-Admins im
 // Admin-Baum registriert werden: sonst findet admin_externalpage_setup()
@@ -46,7 +50,7 @@ foreach ($verwaltungscaps as $verwaltungscap) {
     if ($hatverwaltung) {
         break;
     }
-    $hatverwaltung = has_capability($verwaltungscap, context_system::instance());
+    $hatverwaltung = has_capability($verwaltungscap, context\system::instance());
 }
 
 if ($hatverwaltung) {
@@ -242,42 +246,42 @@ if ($hatverwaltung) {
     $ADMIN->add('ausbildungsverwaltung_organisation', new admin_externalpage(
         'local_berufsbildung_zuordnung',
         new lang_string('admin:zuordnungen', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/zuordnung.php'),
+        new url('/local/berufsbildung/zuordnung.php'),
         'local/berufsbildung:viewzuordnung'
     ));
 
     $ADMIN->add('ausbildungsverwaltung_organisation', new admin_externalpage(
         'local_berufsbildung_aufloesung',
         new lang_string('aufloesung:uebersicht', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/aufloesungen.php'),
+        new url('/local/berufsbildung/aufloesungen.php'),
         'local/berufsbildung:manageaufloesung'
     ));
 
     $ADMIN->add('ausbildungsverwaltung_organisation', new admin_externalpage(
         'local_berufsbildung_kohortenlinks',
         new lang_string('kohortenlink:uebersicht', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/kohorten_links.php'),
+        new url('/local/berufsbildung/kohorten_links.php'),
         'local/berufsbildung:managezuordnung'
     ));
 
     $ADMIN->add('ausbildungsverwaltung_planung', new admin_externalpage(
         'local_berufsbildung_bloecke',
         new lang_string('bloecke:uebersicht', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/bloecke.php'),
+        new url('/local/berufsbildung/bloecke.php'),
         'local/berufsbildung:manageblocks'
     ));
 
     $ADMIN->add('ausbildungsverwaltung_planung', new admin_externalpage(
         'local_berufsbildung_berufrahmen',
         new lang_string('berufrahmen:uebersicht', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/beruf_rahmen.php'),
+        new url('/local/berufsbildung/beruf_rahmen.php'),
         'local/berufsbildung:manageblocks'
     ));
 
     $ADMIN->add('ausbildungsverwaltung_planung', new admin_externalpage(
         'local_berufsbildung_importplan',
         new lang_string('planimport:titel', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/import_plan.php'),
+        new url('/local/berufsbildung/import_plan.php'),
         'local/berufsbildung:importplan'
     ));
 
@@ -286,21 +290,21 @@ if ($hatverwaltung) {
     $ADMIN->add('ausbildungsverwaltung_planung', new admin_externalpage(
         'local_berufsbildung_planverlauf',
         new lang_string('planverlauf:titel', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/plan_verlauf.php'),
+        new url('/local/berufsbildung/plan_verlauf.php'),
         ['local/berufsbildung:importplan', 'local/berufsbildung:approveplan']
     ));
 
     $ADMIN->add('ausbildungsverwaltung_planung', new admin_externalpage(
         'local_berufsbildung_planfreigabe',
         new lang_string('planfreigabe:titel', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/plan_freigabe.php'),
+        new url('/local/berufsbildung/plan_freigabe.php'),
         'local/berufsbildung:approveplan'
     ));
 
     $ADMIN->add('ausbildungsverwaltung_system', new admin_externalpage(
         'local_berufsbildung_aufbewahrung',
         new lang_string('aufbewahrung:uebersicht', 'local_berufsbildung'),
-        new moodle_url('/local/berufsbildung/aufbewahrung.php'),
+        new url('/local/berufsbildung/aufbewahrung.php'),
         'local/berufsbildung:manageaufbewahrung'
     ));
 }

@@ -26,7 +26,10 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
 use core_competency\competency_framework;
+use core_table\output\html_table;
 use local_berufsbildung\form\beruf_rahmen_form;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\service\beruf_katalog;
@@ -34,14 +37,14 @@ use local_berufsbildung\service\rahmen_resolver;
 
 admin_externalpage_setup('local_berufsbildung_berufrahmen');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/beruf_rahmen.php'));
+$PAGE->set_url(new url('/local/berufsbildung/beruf_rahmen.php'));
 $titel = get_string('berufrahmen:uebersicht', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-kompetenzrahmen');
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/beruf_rahmen.php');
+$returnurl = new url('/local/berufsbildung/beruf_rahmen.php');
 
 $resolver = new rahmen_resolver();
 $konfiguration = get_config('local_berufsbildung', 'beruf_rahmen_mapping');
@@ -100,7 +103,7 @@ if (empty($paare)) {
             ? format_string($framework->get('shortname')) . ' (' . s($idnumber) . ')'
             : '#' . s($idnumber);
 
-        $entfernenurl = new moodle_url('/local/berufsbildung/beruf_rahmen_entfernen.php', [
+        $entfernenurl = new url('/local/berufsbildung/beruf_rahmen_entfernen.php', [
             'beruf' => $beruf,
             'sesskey' => sesskey(),
         ]);

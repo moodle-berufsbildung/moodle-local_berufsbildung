@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\local;
 
+use core\exception\coding_exception;
+
 /**
  * Die Sammel-Hooks unter local_berufsbildung\hook ersetzen seit 3.0.0 die
  * Callbacks <komponente>_berufsbildung_*() in lib.php (docs/konzept.md
@@ -128,11 +130,11 @@ final class hooks {
      *
      * @param string $komponente z.B. local_bildungsbericht
      * @return string Derselbe Name
-     * @throws \coding_exception wenn es kein gueltiger Komponentenname ist
+     * @throws coding_exception wenn es kein gueltiger Komponentenname ist
      */
     public static function komponente(string $komponente): string {
         if ($komponente === '' || clean_param($komponente, PARAM_COMPONENT) !== $komponente) {
-            throw new \coding_exception('Ungueltiger Komponentenname: ' . $komponente);
+            throw new coding_exception('Ungueltiger Komponentenname: ' . $komponente);
         }
 
         return $komponente;

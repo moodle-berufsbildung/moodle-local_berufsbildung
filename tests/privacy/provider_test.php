@@ -26,7 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\privacy;
 
-use context_user;
+use core\context;
+use core\user;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\userlist;
@@ -81,7 +82,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
             'importid' => 1, 'userid' => (int) $lernende->id, 'art' => einsatz_aenderung::ENTFAELLT,
             'block' => '4', 'kw_von' => '2027-W15', 'kw_bis' => '2027-W16', 'von' => strtotime('2027-04-12'),
         ]))->create();
-        $kontext = context_user::instance((int) $lernende->id);
+        $kontext = context\user::instance((int) $lernende->id);
 
         $this->assertEquals([$kontext->id], provider::get_contexts_for_userid((int) $lernende->id)->get_contextids());
         $userlist = new userlist($kontext, 'local_berufsbildung');
@@ -116,10 +117,10 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         ]);
 
         $lernendekontexte = provider::get_contexts_for_userid((int) $lernende->id);
-        $this->assertEquals([context_user::instance((int) $lernende->id)->id], $lernendekontexte->get_contextids());
+        $this->assertEquals([context\user::instance((int) $lernende->id)->id], $lernendekontexte->get_contextids());
 
         $berufsbildnerkontexte = provider::get_contexts_for_userid((int) $berufsbildner->id);
-        $this->assertEquals([context_user::instance((int) $berufsbildner->id)->id], $berufsbildnerkontexte->get_contextids());
+        $this->assertEquals([context\user::instance((int) $berufsbildner->id)->id], $berufsbildnerkontexte->get_contextids());
 
         $fremdekontexte = provider::get_contexts_for_userid((int) $fremd->id);
         $this->assertCount(0, $fremdekontexte->get_contextids());
@@ -158,7 +159,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
 
         // Export fuer die lernende Person: eigene Zuordnung und eigener Einsatz.
         $this->export_all_data_for_user((int) $lernende->id, 'local_berufsbildung');
-        $lernendewriter = writer::with_context(context_user::instance((int) $lernende->id));
+        $lernendewriter = writer::with_context(context\user::instance((int) $lernende->id));
         $this->assertTrue($lernendewriter->has_any_data());
         $zuordnungsdaten = $lernendewriter->get_data([get_string('privacy:pfad_zuordnungen_lernende', 'local_berufsbildung')]);
         $this->assertCount(1, $zuordnungsdaten->zuordnungen);
@@ -169,7 +170,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
 
         // Export fuer die/den Berufsbildner/in: eigene Zuordnung, Kohorten-Link, Planimport.
         $this->export_all_data_for_user((int) $berufsbildner->id, 'local_berufsbildung');
-        $berufsbildnerwriter = writer::with_context(context_user::instance((int) $berufsbildner->id));
+        $berufsbildnerwriter = writer::with_context(context\user::instance((int) $berufsbildner->id));
         $this->assertTrue($berufsbildnerwriter->has_any_data());
         $zuordnungsdaten = $berufsbildnerwriter->get_data([
             get_string('privacy:pfad_zuordnungen_berufsbildner', 'local_berufsbildung'),
@@ -194,11 +195,11 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
             'gueltig_von' => strtotime('-1 year'),
         ]);
 
-        $userlist = new userlist(context_user::instance((int) $lernende->id), 'local_berufsbildung');
+        $userlist = new userlist(context\user::instance((int) $lernende->id), 'local_berufsbildung');
         provider::get_users_in_context($userlist);
         $this->assertEquals([(int) $lernende->id], $userlist->get_userids());
 
-        $userlist = new userlist(context_user::instance((int) $fremd->id), 'local_berufsbildung');
+        $userlist = new userlist(context\user::instance((int) $fremd->id), 'local_berufsbildung');
         provider::get_users_in_context($userlist);
         $this->assertCount(0, $userlist->get_userids());
     }
@@ -229,7 +230,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
 
         $contextlist = provider::get_contexts_for_userid((int) $berufsbildner->id);
         $approved = new approved_contextlist(
-            \core_user::get_user((int) $berufsbildner->id),
+            user::get_user((int) $berufsbildner->id),
             'local_berufsbildung',
             $contextlist->get_contextids()
         );
@@ -261,12 +262,12 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $import->create();
 
         $this->assertEquals(
-            [context_user::instance((int) $verwaltung->id)->id],
+            [context\user::instance((int) $verwaltung->id)->id],
             provider::get_contexts_for_userid((int) $verwaltung->id)->get_contextids()
         );
 
         $this->export_all_data_for_user((int) $verwaltung->id, 'local_berufsbildung');
-        $daten = writer::with_context(context_user::instance((int) $verwaltung->id))
+        $daten = writer::with_context(context\user::instance((int) $verwaltung->id))
             ->get_data([get_string('privacy:pfad_planfreigaben', 'local_berufsbildung')]);
         $this->assertCount(1, $daten->entscheidungen);
 
@@ -323,7 +324,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $contextlist = provider::get_contexts_for_userid((int) $lernende->id);
 
         return new approved_contextlist(
-            \core_user::get_user((int) $lernende->id, '*', MUST_EXIST),
+            user::get_user((int) $lernende->id, '*', MUST_EXIST),
             'local_berufsbildung',
             $contextlist->get_contextids()
         );
@@ -454,7 +455,7 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         (new termin_service(new collector([$quelle])))->nachfuehren((int) $lernende->id);
 
         $this->export_all_data_for_user((int) $lernende->id, 'local_berufsbildung');
-        $writer = writer::with_context(context_user::instance((int) $lernende->id));
+        $writer = writer::with_context(context\user::instance((int) $lernende->id));
         $termine = $writer->get_data([get_string('privacy:pfad_termine', 'local_berufsbildung')])->termine;
         $this->assertCount(2, $termine);
 
@@ -574,10 +575,10 @@ final class provider_test extends \core_privacy\tests\provider_testcase {
         $this->assertSame((int) $verwaltung->id, (int) $zuordnung->get('usermodified'));
 
         $kontexte = provider::get_contexts_for_userid((int) $verwaltung->id);
-        $this->assertSame([context_user::instance((int) $verwaltung->id)->id], array_map('intval', $kontexte->get_contextids()));
+        $this->assertSame([context\user::instance((int) $verwaltung->id)->id], array_map('intval', $kontexte->get_contextids()));
 
         $this->export_all_data_for_user((int) $verwaltung->id, 'local_berufsbildung');
-        $writer = writer::with_context(context_user::instance((int) $verwaltung->id));
+        $writer = writer::with_context(context\user::instance((int) $verwaltung->id));
         $bearbeitungen = $writer->get_data([get_string('privacy:pfad_bearbeitungen', 'local_berufsbildung')])->bearbeitungen;
         $this->assertSame('local_berufsbildung_zuordnung', $bearbeitungen[0]['tabelle']);
         $this->assertSame(1, $bearbeitungen[0]['anzahl']);

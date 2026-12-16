@@ -25,6 +25,7 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\url;
 use local_berufsbildung\datum;
 use local_berufsbildung\form\aufbewahrung_form;
 use local_berufsbildung\output\hilfe_link;
@@ -36,7 +37,7 @@ $id = optional_param('id', 0, PARAM_INT);
 // Vorbelegt aus der Liste der anstehenden Loeschungen auf aufbewahrung.php.
 $lernendeid = optional_param('lernendeid', 0, PARAM_INT);
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/aufbewahrung_bearbeiten.php', ['id' => $id]));
+$PAGE->set_url(new url('/local/berufsbildung/aufbewahrung_bearbeiten.php', ['id' => $id]));
 $titel = $id
     ? get_string('aufbewahrung:bearbeiten', 'local_berufsbildung')
     : get_string('aufbewahrung:neu', 'local_berufsbildung');
@@ -45,11 +46,11 @@ $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-aufbewahrung');
 $PAGE->navbar->add(
     get_string('aufbewahrung:uebersicht', 'local_berufsbildung'),
-    new moodle_url('/local/berufsbildung/aufbewahrung.php')
+    new url('/local/berufsbildung/aufbewahrung.php')
 );
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/aufbewahrung.php');
+$returnurl = new url('/local/berufsbildung/aufbewahrung.php');
 $eintrag = $id ? new aufbewahrung($id) : null;
 
 $form = new aufbewahrung_form();

@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\dashboard;
 
+use core\exception\coding_exception;
+use core\url;
 use local_berufsbildung\hook\dashboard_sammeln;
 use local_berufsbildung\local\hooks;
 
@@ -53,8 +55,8 @@ final class teil {
      *            z.B. wer gerade in der Abteilung ist.
      */
     public readonly array $listen;
-    /** @var \moodle_url|null Link auf die Seite des Plugins. */
-    public readonly ?\moodle_url $link;
+    /** @var url|null Link auf die Seite des Plugins. */
+    public readonly ?url $link;
     /** @var string Text des Links. */
     public readonly string $linktext;
 
@@ -65,7 +67,7 @@ final class teil {
      * @param string $titel
      * @param aufgabe[] $aufgaben
      * @param array $listen Siehe $listen
-     * @param \moodle_url|null $link
+     * @param url|null $link
      * @param string $linktext
      */
     public function __construct(
@@ -73,12 +75,12 @@ final class teil {
         string $titel,
         array $aufgaben,
         array $listen = [],
-        ?\moodle_url $link = null,
+        ?url $link = null,
         string $linktext = ''
     ) {
         foreach ($aufgaben as $aufgabe) {
             if (!$aufgabe instanceof aufgabe) {
-                throw new \coding_exception('teil erwartet aufgabe-Objekte');
+                throw new coding_exception('teil erwartet aufgabe-Objekte');
             }
         }
         $this->schluessel = $schluessel;

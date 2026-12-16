@@ -27,6 +27,7 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->dirroot . '/cohort/lib.php');
 
+use core\url;
 use local_berufsbildung\form\kohorten_link_form;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\kohorten_link;
@@ -34,18 +35,18 @@ use local_berufsbildung\service\kohorten_sync_service;
 
 admin_externalpage_setup('local_berufsbildung_kohortenlinks');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/kohorten_link_anlegen.php'));
+$PAGE->set_url(new url('/local/berufsbildung/kohorten_link_anlegen.php'));
 $titel = get_string('kohortenlink:anlegen', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-globale-gruppen');
 $PAGE->navbar->add(
     get_string('kohortenlink:uebersicht', 'local_berufsbildung'),
-    new moodle_url('/local/berufsbildung/kohorten_links.php')
+    new url('/local/berufsbildung/kohorten_links.php')
 );
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/kohorten_links.php');
+$returnurl = new url('/local/berufsbildung/kohorten_links.php');
 
 $cohorts = [];
 foreach (cohort_get_all_cohorts(0, 0)['cohorts'] as $cohort) {

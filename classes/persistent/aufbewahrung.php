@@ -26,8 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\persistent;
 
+use core\lang_string;
 use core\persistent;
-use lang_string;
 
 /**
  * Dokumentierte Ausnahme von der automatischen Retention-Loeschung einer

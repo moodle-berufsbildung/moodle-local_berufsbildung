@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\block_lk;
 use local_berufsbildung\persistent\einsatz;
@@ -102,7 +103,7 @@ class block_loesch_service {
      * @param block $block
      * @param int|null $stichtag Timestamp, null = jetzt
      * @return array{kompetenzen: int, einsaetze: int} Anzahl mitgeloeschter Datensaetze
-     * @throws \moodle_exception Wenn ein Einsatz des Blocks bis zum Stichtag begonnen hat
+     * @throws moodle_exception Wenn ein Einsatz des Blocks bis zum Stichtag begonnen hat
      */
     public function loesche(block $block, ?int $stichtag = null): array {
         global $DB;
@@ -113,7 +114,7 @@ class block_loesch_service {
             // In der Transaktion geprueft, damit ein Import dazwischen den
             // Block nicht unbemerkt in Gebrauch nimmt.
             if (!$this->kann_loeschen($block, $stichtag)) {
-                throw new \moodle_exception('block:loeschen_begonnen', 'local_berufsbildung');
+                throw new moodle_exception('block:loeschen_begonnen', 'local_berufsbildung');
             }
 
             $zuordnungen = block_lk::get_records(['blockid' => $blockid]);

@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\versetzungsplan;
 
-use coding_exception;
+use core\exception\coding_exception;
 
 /**
  * Kennt weder $DB noch Moodle-Nutzer - liefert reine Zeitraeume je

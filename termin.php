@@ -29,16 +29,19 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\url;
+
 $id = required_param('id', PARAM_INT);
 
 require_login(null, false);
-$PAGE->set_url(new moodle_url('/local/berufsbildung/termin.php', ['id' => $id]));
-$PAGE->set_context(context_user::instance((int) $USER->id));
+$PAGE->set_url(new url('/local/berufsbildung/termin.php', ['id' => $id]));
+$PAGE->set_context(context\user::instance((int) $USER->id));
 
 $service = new \local_berufsbildung\service\termin_service();
 $ziel = $service->ziel_fuer($id, (int) $USER->id);
 if ($ziel !== null) {
-    redirect(new moodle_url($ziel));
+    redirect(new url($ziel));
 }
 
 redirect(

@@ -27,6 +27,8 @@ declare(strict_types=1);
 namespace local_berufsbildung\versetzungsplan;
 
 use advanced_testcase;
+use core\context;
+use core\user;
 use local_berufsbildung\persistent\plan_import;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -44,7 +46,7 @@ final class alterung_service_test extends advanced_testcase {
      */
     private function importiere(string $kw): plan_import {
         $generator = $this->getDataGenerator()->get_plugin_generator('local_berufsbildung');
-        if (!\core_user::get_user_by_email('anna@firma.ch')) {
+        if (!user::get_user_by_email('anna@firma.ch')) {
             $lernende = $this->getDataGenerator()->create_user(['email' => 'anna@firma.ch']);
             $berufsbildner = $this->getDataGenerator()->create_user();
             $generator->create_zuordnung([
@@ -131,8 +133,8 @@ final class alterung_service_test extends advanced_testcase {
 
         $verwaltung = $this->getDataGenerator()->create_user();
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability(import_service::CAPABILITY_FREIGABE, CAP_ALLOW, $roleid, \context_system::instance()->id);
-        role_assign($roleid, (int) $verwaltung->id, \context_system::instance()->id);
+        assign_capability(import_service::CAPABILITY_FREIGABE, CAP_ALLOW, $roleid, context\system::instance()->id);
+        role_assign($roleid, (int) $verwaltung->id, context\system::instance()->id);
         $sink = $this->redirectMessages();
         $service = new alterung_service();
 

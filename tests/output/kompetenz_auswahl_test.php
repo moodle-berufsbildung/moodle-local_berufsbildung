@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use core\url;
 use core_competency\competency;
 use local_berufsbildung\service\kompetenz_baum;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -336,7 +337,7 @@ final class kompetenz_auswahl_test extends advanced_testcase {
         $html = kompetenz_auswahl::render(
             $baum,
             $this->zugeordnet('Fertigungsunterlagen erstellen oder überarbeiten', 'MEM 07 01'),
-            new \moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]),
+            new url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]),
             7
         );
 
@@ -372,7 +373,7 @@ final class kompetenz_auswahl_test extends advanced_testcase {
         $html = kompetenz_auswahl::render(
             $baum,
             $this->zugeordnet('Fertigungsunterlagen erstellen oder überarbeiten', 'MEM 07 01'),
-            new \moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]),
+            new url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]),
             7
         );
 
@@ -398,7 +399,7 @@ final class kompetenz_auswahl_test extends advanced_testcase {
         $html = kompetenz_auswahl::render(
             $baum,
             $this->zugeordnet('MEM 07 01'),
-            new \moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]),
+            new url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]),
             7,
             'MEM 07'
         );
@@ -476,7 +477,7 @@ final class kompetenz_auswahl_test extends advanced_testcase {
     public function test_render_meldet_nicht_gefundene_codes(): void {
         $this->resetAfterTest();
         $baum = $this->lege_rahmen_an();
-        $url = new \moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]);
+        $url = new url('/local/berufsbildung/block_kompetenzen.php', ['id' => 7]);
 
         $html = kompetenz_auswahl::render($baum, [], $url, 7, 'MEM 02 02, XY 99 01');
         $this->assertMatchesRegularExpression(

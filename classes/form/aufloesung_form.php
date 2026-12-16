@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\form;
 
+use core\user;
 use local_berufsbildung\api;
 
 defined('MOODLE_INTERNAL') || die();
@@ -46,7 +47,7 @@ class aufloesung_form extends \moodleform {
 
         if ($lernendeid > 0) {
             $mform->addElement('hidden', 'lernendeid', $lernendeid);
-            $person = \core_user::get_user($lernendeid);
+            $person = user::get_user($lernendeid);
             $mform->addElement(
                 'static',
                 'person',

@@ -25,6 +25,7 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\url;
 use local_berufsbildung\api;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\kohorten_link;
@@ -33,9 +34,9 @@ admin_externalpage_setup('local_berufsbildung_kohortenlinks');
 
 $id = required_param('id', PARAM_INT);
 $link = new kohorten_link($id);
-$returnurl = new moodle_url('/local/berufsbildung/kohorten_links.php');
+$returnurl = new url('/local/berufsbildung/kohorten_links.php');
 $title = get_string('kohortenlink:loeschen', 'local_berufsbildung');
-$PAGE->set_url(new moodle_url('/local/berufsbildung/kohorten_link_loeschen.php', ['id' => $id]));
+$PAGE->set_url(new url('/local/berufsbildung/kohorten_link_loeschen.php', ['id' => $id]));
 $PAGE->set_title($title);
 $PAGE->set_heading($title);
 hilfe_link::fuer_seite('berufsbildung-globale-gruppen');
@@ -53,7 +54,7 @@ if (optional_param('bestaetigt', 0, PARAM_BOOL) && confirm_sesskey()) {
 echo $OUTPUT->header();
 echo $OUTPUT->confirm(
     get_string('kohortenlink:loeschen_bestaetigung', 'local_berufsbildung', $link->get('id')),
-    new moodle_url('/local/berufsbildung/kohorten_link_loeschen.php', [
+    new url('/local/berufsbildung/kohorten_link_loeschen.php', [
         'id' => $id,
         'bestaetigt' => 1,
         'sesskey' => sesskey(),

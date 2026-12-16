@@ -25,6 +25,8 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\url;
+use core\user;
 use local_berufsbildung\form\block_form;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\block;
@@ -40,7 +42,7 @@ $id = optional_param('id', 0, PARAM_INT);
 // Angaben; nach dem Speichern kommen seine Kompetenzen dazu.
 $kopie = $id ? 0 : optional_param('kopie', 0, PARAM_INT);
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/block_bearbeiten.php', $kopie ? ['kopie' => $kopie] : ['id' => $id]));
+$PAGE->set_url(new url('/local/berufsbildung/block_bearbeiten.php', $kopie ? ['kopie' => $kopie] : ['id' => $id]));
 if ($id) {
     $titel = get_string('block:bearbeiten', 'local_berufsbildung');
 } else if ($kopie) {
@@ -53,11 +55,11 @@ $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-ausbildungsbloecke');
 $PAGE->navbar->add(
     get_string('bloecke:uebersicht', 'local_berufsbildung'),
-    new moodle_url('/local/berufsbildung/bloecke.php')
+    new url('/local/berufsbildung/bloecke.php')
 );
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/bloecke.php');
+$returnurl = new url('/local/berufsbildung/bloecke.php');
 $block = $id ? new block($id) : null;
 $quelle = $kopie ? new block($kopie) : null;
 
@@ -82,7 +84,7 @@ if ($gesendet && confirm_sesskey() && is_array($gesendet->fachvorgesetzte ?? nul
 }
 $fvoptionen = [];
 foreach (array_unique(array_merge($fachvorgesetzte, $gewaehlt)) as $fvid) {
-    $fvuser = core_user::get_user((int) $fvid);
+    $fvuser = user::get_user((int) $fvid);
     if ($fvuser && !$fvuser->deleted) {
         // Wie die Treffer der Suche (amd/src/fachvorgesetzte_auswahl.js).
         $fvoptionen[(int) $fvid] = s(fullname($fvuser) . ' (' . $fvuser->email . ')');

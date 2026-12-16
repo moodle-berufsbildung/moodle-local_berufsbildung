@@ -39,6 +39,7 @@ require_once($CFG->libdir . '/clilib.php');
 require_once($CFG->dirroot . '/user/lib.php');
 require_once($CFG->dirroot . '/user/profile/lib.php');
 
+use core\context;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\zuordnung;
 
@@ -163,7 +164,7 @@ if (api::is_zustaendig((int) $bb->id, (int) $lernende->id)) {
 }
 
 $roleid = $DB->get_field('role', 'id', ['shortname' => 'berufsbildner'], MUST_EXIST);
-$context = context_user::instance($lernende->id);
+$context = context\user::instance($lernende->id);
 if (user_has_role_assignment((int) $bb->id, $roleid, $context->id)) {
     cli_writeln('Rolle bereits zugewiesen: berufsbildner an test_bb im Kontext von test_lernende');
 } else {

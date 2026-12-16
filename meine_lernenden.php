@@ -43,6 +43,10 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\output\html_writer;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\navigation\menuepunkt;
@@ -72,8 +76,8 @@ $nurhandlungsbedarf = optional_param('handlungsbedarf', false, PARAM_BOOL);
 
 // Der Systemkontext zeigt keinen Avatar der betreuenden Person im Moodle-
 // Seitenkopf. Die personenbezogenen Detaildaten bleiben separat geschützt.
-$PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/berufsbildung/meine_lernenden.php'));
+$PAGE->set_context(context\system::instance());
+$PAGE->set_url(new url('/local/berufsbildung/meine_lernenden.php'));
 $titel = get_string('nav:meine_lernenden', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -83,7 +87,7 @@ $PAGE->set_heading($titel);
 $nutzer = [];
 $namen = [];
 foreach (api::get_lernende_for($berufsbildnerid) as $lernendeid) {
-    $nutzer[$lernendeid] = core_user::get_user($lernendeid, '*', MUST_EXIST);
+    $nutzer[$lernendeid] = user::get_user($lernendeid, '*', MUST_EXIST);
     $namen[$lernendeid] = fullname($nutzer[$lernendeid]);
 }
 core_collator::asort($namen);
@@ -251,7 +255,7 @@ if (empty($eintraege)) {
     echo html_writer::start_tag('div', ['class' => 'card-body']);
     echo html_writer::start_tag('div', ['class' => 'local-berufsbildung-roster-toolbar']);
 
-    $formurl = new moodle_url('/local/berufsbildung/meine_lernenden.php');
+    $formurl = new url('/local/berufsbildung/meine_lernenden.php');
     echo html_writer::start_tag('form', [
         'method' => 'get',
         'action' => $formurl->out_omit_querystring(),
@@ -357,7 +361,7 @@ if (empty($eintraege)) {
             echo html_writer::start_tag('div', ['class' => 'local-berufsbildung-roster-erfassen mb-3']);
             foreach ($aktionen as $aktion) {
                 echo html_writer::start_tag('div', ['class' => 'local-berufsbildung-roster-erfassen-aktion']);
-                echo html_writer::link(new moodle_url($aktion->url), $aktion->label, ['class' => 'btn btn-primary btn-sm']);
+                echo html_writer::link(new url($aktion->url), $aktion->label, ['class' => 'btn btn-primary btn-sm']);
                 if ($aktion->hinweis !== null) {
                     echo html_writer::tag('p', $aktion->hinweis, ['class' => 'small text-muted mt-1 mb-0']);
                 }
@@ -452,7 +456,7 @@ if (empty($eintraege)) {
         }
         echo html_writer::div(implode('', $module), 'local-berufsbildung-kachel-module');
 
-        $profilurl = new moodle_url('/user/profile.php', ['id' => $lernendeid]);
+        $profilurl = new url('/user/profile.php', ['id' => $lernendeid]);
         echo html_writer::div(html_writer::link(
             $profilurl,
             get_string('meine_lernenden:profil_oeffnen', 'local_berufsbildung')

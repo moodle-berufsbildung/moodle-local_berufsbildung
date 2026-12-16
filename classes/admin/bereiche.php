@@ -28,8 +28,8 @@ namespace local_berufsbildung\admin;
 
 use admin_category;
 use admin_root;
-use coding_exception;
-use lang_string;
+use core\exception\coding_exception;
+use core\lang_string;
 
 /**
  * Legt die Bereiche der Kategorie "Berufsbildung" im Admin-Baum an, fuer

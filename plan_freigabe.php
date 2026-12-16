@@ -26,6 +26,9 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\exception\moodle_exception;
+use core\output\html_writer;
+use core\url;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\output\plan_freigabe;
 use local_berufsbildung\persistent\plan_import;
@@ -33,7 +36,7 @@ use local_berufsbildung\versetzungsplan\import_service;
 
 admin_externalpage_setup('local_berufsbildung_planfreigabe');
 
-$url = new moodle_url('/local/berufsbildung/plan_freigabe.php');
+$url = new url('/local/berufsbildung/plan_freigabe.php');
 $PAGE->set_url($url);
 $titel = get_string('planfreigabe:titel', 'local_berufsbildung');
 $PAGE->set_title($titel);
@@ -67,7 +70,7 @@ if (in_array($aktion, ['freigeben', 'verwerfen'], true) && $id > 0) {
     echo $OUTPUT->header();
     echo $OUTPUT->confirm(
         get_string('planfreigabe:' . $aktion . '_bestaetigung', 'local_berufsbildung'),
-        new moodle_url($url, ['aktion' => $aktion, 'id' => $id, 'bestaetigt' => 1, 'sesskey' => sesskey()]),
+        new url($url, ['aktion' => $aktion, 'id' => $id, 'bestaetigt' => 1, 'sesskey' => sesskey()]),
         $url
     );
     echo $OUTPUT->footer();

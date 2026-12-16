@@ -27,7 +27,8 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
+use core\context;
+use core\exception\required_capability_exception;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\block;
 use PHPUnit\Framework\Attributes\CoversClass;
@@ -64,7 +65,7 @@ final class fachvorgesetzte_service_test extends advanced_testcase {
         return $DB->record_exists('role_assignments', [
             'roleid' => (new fachvorgesetztenrolle_service())->rolle_id(),
             'userid' => $userid,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => 'local_berufsbildung',
         ]);
     }
@@ -149,7 +150,7 @@ final class fachvorgesetzte_service_test extends advanced_testcase {
         $verwaist = (int) $this->getDataGenerator()->create_user()->id;
         $rolle = new fachvorgesetztenrolle_service();
         $roleid = $rolle->rolle_id();
-        $system = context_system::instance()->id;
+        $system = context\system::instance()->id;
 
         // Eintrag ohne Service (Rolle fehlt), eine verwaiste und eine von Hand vergebene Zuweisung.
         $DB->insert_record('local_berufsbildung_block_fv', (object) [
@@ -241,12 +242,12 @@ final class fachvorgesetzte_service_test extends advanced_testcase {
         // Der Webservice verlangt die Blockverwaltung, nicht mehr.
         $planer = $this->getDataGenerator()->create_user();
         $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'berufsbildung_planung'], MUST_EXIST);
-        role_assign($roleid, $planer->id, context_system::instance()->id);
+        role_assign($roleid, $planer->id, context\system::instance()->id);
         $this->setUser($planer);
         $this->assertCount(1, \local_berufsbildung\external\fachvorgesetzte_suchen::execute('Vorgesetzter'));
 
         $this->setUser($this->getDataGenerator()->create_user());
-        $this->expectException(\required_capability_exception::class);
+        $this->expectException(required_capability_exception::class);
         \local_berufsbildung\external\fachvorgesetzte_suchen::execute('Vorgesetzter');
     }
 

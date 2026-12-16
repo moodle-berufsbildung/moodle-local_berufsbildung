@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
+use core\exception\moodle_exception;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\persistent\zuordnung;
@@ -64,7 +65,7 @@ class kohorten_sync_service {
             // Ein Link, der scheitert, haelt die uebrigen nicht auf.
             try {
                 $einzelergebnis = $this->synchronisiere_link($link);
-            } catch (\moodle_exception $e) {
+            } catch (moodle_exception $e) {
                 debugging(
                     'local_berufsbildung: Kohorten-Link ' . $link->get('id') . ' nicht abgeglichen: ' . $e->getMessage(),
                     DEBUG_DEVELOPER
@@ -145,7 +146,7 @@ class kohorten_sync_service {
                     $linkid
                 );
                 $erzeugt++;
-            } catch (\moodle_exception $e) {
+            } catch (moodle_exception $e) {
                 debugging(
                     "local_berufsbildung: Kohorten-Link {$linkid}, Zuordnung fuer {$lernendeid} nicht angelegt: "
                         . $e->getMessage(),

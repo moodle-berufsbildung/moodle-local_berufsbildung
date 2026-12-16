@@ -26,6 +26,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\event;
 
+use core\exception\coding_exception;
+use core\url;
+
 /**
  * Im Benutzerkontext der lernenden Person, relateduserid ist sie selbst.
  */
@@ -61,10 +64,10 @@ class lehrvertrag_aufgeloest extends \core\event\base {
     /**
      * Link zur Uebersicht der Aufloesungen.
      *
-     * @return \moodle_url
+     * @return url
      */
     public function get_url() {
-        return new \moodle_url('/local/berufsbildung/aufloesungen.php');
+        return new url('/local/berufsbildung/aufloesungen.php');
     }
 
     /**
@@ -74,10 +77,10 @@ class lehrvertrag_aufgeloest extends \core\event\base {
         parent::validate_data();
 
         if (!isset($this->relateduserid)) {
-            throw new \coding_exception('The relateduserid must be set.');
+            throw new coding_exception('The relateduserid must be set.');
         }
         if (!isset($this->other['letzter_tag'])) {
-            throw new \coding_exception('The letzter_tag must be set in other.');
+            throw new coding_exception('The letzter_tag must be set in other.');
         }
     }
 

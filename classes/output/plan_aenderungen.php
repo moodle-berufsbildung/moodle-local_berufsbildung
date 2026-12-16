@@ -26,8 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
+use core\user;
 use core_collator;
-use core_user;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz_aenderung;
 
@@ -128,7 +128,7 @@ class plan_aenderungen {
     public static function namen(array $userids): array {
         $namen = [];
         foreach ($userids as $userid) {
-            $person = core_user::get_user((int) $userid);
+            $person = user::get_user((int) $userid);
             $namen[(int) $userid] = $person ? fullname($person) : (string) $userid;
         }
         core_collator::asort($namen);

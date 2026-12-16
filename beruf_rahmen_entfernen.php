@@ -24,16 +24,18 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\url;
 use local_berufsbildung\service\rahmen_resolver;
 
 require_login();
-require_capability('local/berufsbildung:manageblocks', context_system::instance());
+require_capability('local/berufsbildung:manageblocks', context\system::instance());
 require_sesskey();
 
 $beruf = required_param('beruf', PARAM_TEXT);
 
-$PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/berufsbildung/beruf_rahmen_entfernen.php', ['beruf' => $beruf]));
+$PAGE->set_context(context\system::instance());
+$PAGE->set_url(new url('/local/berufsbildung/beruf_rahmen_entfernen.php', ['beruf' => $beruf]));
 
 $resolver = new rahmen_resolver();
 $konfiguration = get_config('local_berufsbildung', 'beruf_rahmen_mapping');
@@ -43,7 +45,7 @@ unset($paare[$beruf]);
 set_config('beruf_rahmen_mapping', $resolver->serialisiere($paare), 'local_berufsbildung');
 
 redirect(
-    new moodle_url('/local/berufsbildung/beruf_rahmen.php'),
+    new url('/local/berufsbildung/beruf_rahmen.php'),
     get_string('berufrahmen:entfernt', 'local_berufsbildung'),
     null,
     \core\output\notification::NOTIFY_SUCCESS

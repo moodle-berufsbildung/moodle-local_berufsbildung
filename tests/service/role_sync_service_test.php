@@ -27,8 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
-use context_user;
+use core\context;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -76,7 +75,7 @@ final class role_sync_service_test extends advanced_testcase {
             'local/berufsbildung:manageblocks',
             CAP_ALLOW,
             $roleid,
-            context_system::instance()->id,
+            context\system::instance()->id,
             true
         );
 
@@ -114,7 +113,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertSame(1, $ergebnis['zugewiesen']);
         $this->assertSame(0, $ergebnis['entzogen']);
 
-        $context = context_user::instance((int) $lernende->id);
+        $context = context\user::instance((int) $lernende->id);
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => (int) $berufsbildner->id,
@@ -150,7 +149,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertSame(0, $ergebnis['zugewiesen']);
         $this->assertSame(0, $ergebnis['entzogen']);
 
-        $context = context_user::instance((int) $lernende->id);
+        $context = context\user::instance((int) $lernende->id);
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => (int) $berufsbildner->id,
@@ -171,7 +170,7 @@ final class role_sync_service_test extends advanced_testcase {
 
         $berufsbildner = $this->getDataGenerator()->create_user();
         $fremde = $this->getDataGenerator()->create_user();
-        $context = context_user::instance((int) $fremde->id);
+        $context = context\user::instance((int) $fremde->id);
         // Manuell zugewiesen, kein component - keine Zuordnung dahinter.
         role_assign($roleid, (int) $berufsbildner->id, $context->id);
 
@@ -226,7 +225,7 @@ final class role_sync_service_test extends advanced_testcase {
         accesslib_clear_all_caches_for_unit_testing();
         $this->assertTrue(has_capability(
             'local/berufsbildung:manageblocks',
-            context_system::instance(),
+            context\system::instance(),
             (int) $berufsbildner->id
         ));
     }
@@ -260,7 +259,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertFalse($DB->record_exists('role_assignments', [
             'roleid' => $planungsroleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
         ]));
 
         $ergebnis = $service->synchronisiere();
@@ -269,7 +268,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertFalse($DB->record_exists('role_assignments', [
             'roleid' => $planungsroleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
         ]));
 
         // Die personenbezogene Rolle bleibt - der Unterschied ist Absicht.
@@ -277,14 +276,14 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_user::instance((int) $lernende->id)->id,
+            'contextid' => context\user::instance((int) $lernende->id)->id,
             'component' => 'local_berufsbildung',
         ]));
 
         accesslib_clear_all_caches_for_unit_testing();
         $this->assertFalse(has_capability(
             'local/berufsbildung:manageblocks',
-            context_system::instance(),
+            context\system::instance(),
             (int) $berufsbildner->id
         ));
     }
@@ -314,7 +313,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertFalse($DB->record_exists('role_assignments', [
             'roleid' => $planungsroleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
         ]));
     }
 
@@ -341,7 +340,7 @@ final class role_sync_service_test extends advanced_testcase {
         accesslib_clear_all_caches_for_unit_testing();
         $this->assertTrue(has_capability(
             'local/berufsbildung:manageblocks',
-            context_system::instance(),
+            context\system::instance(),
             (int) $berufsbildner->id
         ));
     }
@@ -385,7 +384,7 @@ final class role_sync_service_test extends advanced_testcase {
         accesslib_clear_all_caches_for_unit_testing();
         $this->assertFalse(has_capability(
             'local/berufsbildung:manageblocks',
-            context_system::instance(),
+            context\system::instance(),
             (int) $fremde->id
         ));
     }
@@ -409,7 +408,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => 'local_berufsbildung',
         ]));
     }
@@ -426,7 +425,7 @@ final class role_sync_service_test extends advanced_testcase {
         $roleid = $this->stelle_planungsrolle_sicher();
 
         $leitung = $this->getDataGenerator()->create_user();
-        role_assign($roleid, (int) $leitung->id, context_system::instance()->id);
+        role_assign($roleid, (int) $leitung->id, context\system::instance()->id);
 
         $ergebnis = (new role_sync_service())->synchronisiere();
 
@@ -434,7 +433,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => (int) $leitung->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => '',
         ]));
     }
@@ -461,7 +460,7 @@ final class role_sync_service_test extends advanced_testcase {
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_user::instance((int) $lernende->id)->id,
+            'contextid' => context\user::instance((int) $lernende->id)->id,
         ]));
         $this->assertFalse($DB->record_exists('role_assignments', ['userid' => (int) $geloescht->id]));
     }

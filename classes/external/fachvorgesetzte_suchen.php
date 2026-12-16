@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\external;
 
-use context_system;
+use core\context;
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
@@ -58,7 +58,7 @@ class fachvorgesetzte_suchen extends external_api {
      */
     public static function execute(string $suche): array {
         ['suche' => $suche] = self::validate_parameters(self::execute_parameters(), ['suche' => $suche]);
-        $context = context_system::instance();
+        $context = context\system::instance();
         self::validate_context($context);
         require_capability('local/berufsbildung:manageblocks', $context);
 

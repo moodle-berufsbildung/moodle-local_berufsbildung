@@ -27,13 +27,16 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
+use core\context;
+use core\output\html_writer;
+use core\url;
 use core_competency\competency;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz;
 use local_berufsbildung\raster_bereich;
 use local_berufsbildung\raster_kompetenz;
-use local_berufsbildung\wahlpflicht_vorgabe;
 use local_berufsbildung\service\kompetenz_baum;
+use local_berufsbildung\wahlpflicht_vorgabe;
 
 /**
  * Handlungskompetenzbereiche als Zeilen, Handlungskompetenzen als Spalten -
@@ -128,7 +131,7 @@ class kompetenzraster {
         // Auf schmalen Bildschirmen oeffnet die Liste den LK-Dialog der
         // Tabellenzelle, statt die LK-Liste ein zweites Mal mitzubringen.
         // Eindeutig je Raster, weil auf meine_lernenden.php mehrere stehen.
-        $rasterid = \html_writer::random_id('local-berufsbildung-raster');
+        $rasterid = html_writer::random_id('local-berufsbildung-raster');
 
         $bereiche = [];
         foreach ($raster as $bereich) {
@@ -204,7 +207,7 @@ class kompetenzraster {
             );
         }
         $bloeckelink = $hinweis !== '' && $horizont !== null
-            && has_capability('local/berufsbildung:manageblocks', \context_system::instance());
+            && has_capability('local/berufsbildung:manageblocks', context\system::instance());
         $mitwahlpflicht = !$kompakt && $hinweis === '' && $wahlpflicht !== null;
 
         // Die LK-Liste einer Zelle oeffnet sich in einem Dialog statt in der
@@ -257,7 +260,7 @@ class kompetenzraster {
             'hathinweis' => $hinweis !== '',
             'hinweis' => $hinweis,
             'hatbloeckelink' => $bloeckelink,
-            'bloeckeurl' => (new \moodle_url('/local/berufsbildung/bloecke.php'))->out(false),
+            'bloeckeurl' => (new url('/local/berufsbildung/bloecke.php'))->out(false),
             'bloeckelinktext' => get_string('raster:hinweis_bloecke', 'local_berufsbildung'),
             'hathorizont' => $horizont !== null,
             'horizont' => $horizont !== null

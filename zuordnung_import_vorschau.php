@@ -28,25 +28,29 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->libdir . '/csvlib.class.php');
 
+use core\context;
+use core\output\html_writer;
+use core\url;
+use core_table\output\html_table;
 use local_berufsbildung\import\zuordnung_csv_importer;
 use local_berufsbildung\output\hilfe_link;
 
 admin_externalpage_setup('local_berufsbildung_zuordnung');
-require_capability('local/berufsbildung:managezuordnung', context_system::instance());
+require_capability('local/berufsbildung:managezuordnung', context\system::instance());
 
 $iid = required_param('iid', PARAM_INT);
 $bestaetigt = optional_param('bestaetigt', 0, PARAM_BOOL);
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/zuordnung_import_vorschau.php', ['iid' => $iid]));
+$PAGE->set_url(new url('/local/berufsbildung/zuordnung_import_vorschau.php', ['iid' => $iid]));
 $titel = get_string('import:vorschau', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-zuordnungen');
-$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new moodle_url('/local/berufsbildung/zuordnung.php'));
+$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new url('/local/berufsbildung/zuordnung.php'));
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/zuordnung.php');
-$uploadurl = new moodle_url('/local/berufsbildung/zuordnung_import.php');
+$returnurl = new url('/local/berufsbildung/zuordnung.php');
+$uploadurl = new url('/local/berufsbildung/zuordnung_import.php');
 
 $cir = new csv_import_reader($iid, 'local_berufsbildungzuordnung');
 $columns = $cir->get_columns();
@@ -188,7 +192,7 @@ if ($bestaetigt) {
         }
         echo html_writer::table($table);
 
-        $bestaetigenurl = new moodle_url('/local/berufsbildung/zuordnung_import_vorschau.php', [
+        $bestaetigenurl = new url('/local/berufsbildung/zuordnung_import_vorschau.php', [
             'iid' => $iid,
             'bestaetigt' => 1,
             'sesskey' => sesskey(),

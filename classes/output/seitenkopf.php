@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
+use core\url;
 use local_berufsbildung\api;
 
 /**
@@ -65,7 +66,7 @@ final class seitenkopf {
      *
      * @param int $lernendeid
      * @param array $optionen Alle freiwillig:
-     *     zurueck   => [\core\url, Text] Link zurueck zur Uebersicht
+     *     zurueck   => [url, Text] Link zurueck zur Uebersicht
      *     titel     => Ueberschrift des Dokuments (h2), Klartext
      *     badge     => fertiges Status-Badge (status_ton::badge)
      *     angaben   => Kopfangaben aus kopfangaben::angabe()
@@ -101,7 +102,7 @@ final class seitenkopf {
             'haslehre' => $lehre !== '',
             'lehre' => $lehre,
             'haszurueck' => $zurueck !== null,
-            'zurueckurl' => $zurueck !== null ? (new \core\url($zurueck[0]))->out(false) : '',
+            'zurueckurl' => $zurueck !== null ? (new url($zurueck[0]))->out(false) : '',
             'zuruecktext' => $zurueck !== null ? (string) $zurueck[1] : '',
             'haskopfangaben' => $kopfangaben['hastitel'] || $kopfangaben['hasangaben'] || $kopfangaben['hasaktionen'],
             'kopfangaben' => $kopfangaben,

@@ -25,6 +25,7 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\url;
 use local_berufsbildung\api;
 use local_berufsbildung\form\aufloesung_form;
 use local_berufsbildung\output\hilfe_link;
@@ -39,7 +40,7 @@ if ($lernendeid > 0 && $bestehend === null) {
     $lernendeid = 0;
 }
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/aufloesung_bearbeiten.php', ['lernendeid' => $lernendeid]));
+$PAGE->set_url(new url('/local/berufsbildung/aufloesung_bearbeiten.php', ['lernendeid' => $lernendeid]));
 $titel = $bestehend !== null
     ? get_string('aufloesung:bearbeiten', 'local_berufsbildung')
     : get_string('aufloesung:neu', 'local_berufsbildung');
@@ -48,11 +49,11 @@ $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-aufloesung');
 $PAGE->navbar->add(
     get_string('aufloesung:uebersicht', 'local_berufsbildung'),
-    new moodle_url('/local/berufsbildung/aufloesungen.php')
+    new url('/local/berufsbildung/aufloesungen.php')
 );
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/aufloesungen.php');
+$returnurl = new url('/local/berufsbildung/aufloesungen.php');
 $form = new aufloesung_form($PAGE->url, ['lernendeid' => $lernendeid]);
 
 if ($form->is_cancelled()) {

@@ -25,6 +25,8 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\output\lk_abdeckung;
 use local_berufsbildung\service\lk_abdeckung_service;
@@ -34,10 +36,10 @@ admin_externalpage_setup('local_berufsbildung_bloecke');
 $beruf = required_param('beruf', PARAM_TEXT);
 $nuroffen = optional_param('nuroffen', 0, PARAM_BOOL);
 
-$bloeckeurl = new moodle_url('/local/berufsbildung/bloecke.php');
-$seitenurl = new moodle_url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => $beruf]);
+$bloeckeurl = new url('/local/berufsbildung/bloecke.php');
+$seitenurl = new url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => $beruf]);
 
-$PAGE->set_url(new moodle_url($seitenurl, $nuroffen ? ['nuroffen' => 1] : []));
+$PAGE->set_url(new url($seitenurl, $nuroffen ? ['nuroffen' => 1] : []));
 // Titel und Navigation escapen selbst, die Ueberschrift nicht.
 $titel = get_string('lkabdeckung:titel', 'local_berufsbildung', $beruf);
 $PAGE->set_title($titel);

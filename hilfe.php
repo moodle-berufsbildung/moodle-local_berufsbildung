@@ -26,12 +26,14 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\url;
 use local_berufsbildung\hilfe\sammlung;
 
 require_login();
 
-$PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/berufsbildung/hilfe.php'));
+$PAGE->set_context(context\system::instance());
+$PAGE->set_url(new url('/local/berufsbildung/hilfe.php'));
 $PAGE->set_pagelayout('standard');
 $titel = get_string('hilfe:titel', 'local_berufsbildung');
 $PAGE->set_title($titel);

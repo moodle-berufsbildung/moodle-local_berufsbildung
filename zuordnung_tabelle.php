@@ -26,13 +26,15 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\context;
+use core\navigation\navigation_node;
 use core_reportbuilder\system_report_factory;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\reportbuilder\local\systemreports\zuordnungen;
 
 admin_externalpage_setup('local_berufsbildung_zuordnung', '', null, new \core\url('/local/berufsbildung/zuordnung_tabelle.php'));
 
-$context = context_system::instance();
+$context = context\system::instance();
 navigation_node::override_active_url(new \core\url('/local/berufsbildung/zuordnung.php'));
 $titel = get_string('zuordnung:tabelle', 'local_berufsbildung');
 $PAGE->set_title($titel);

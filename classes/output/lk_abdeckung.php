@@ -26,9 +26,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
+use core\url;
 use core_competency\competency;
 use local_berufsbildung\service\kompetenz_baum;
-use moodle_url;
 
 /**
  * Je Handlungskompetenzbereich eine Tabelle: die Leistungskriterien unter
@@ -42,9 +42,9 @@ class lk_abdeckung {
      *
      * @param array $abdeckung Ergebnis von lk_abdeckung_service::fuer_beruf()
      * @param bool $nuroffen Nur Leistungskriterien ohne zaehlenden Block zeigen
-     * @param moodle_url $seitenurl Adresse der Seite, fuer den Filter
+     * @param url $seitenurl Adresse der Seite, fuer den Filter
      */
-    public static function render(array $abdeckung, bool $nuroffen, moodle_url $seitenurl): string {
+    public static function render(array $abdeckung, bool $nuroffen, url $seitenurl): string {
         global $OUTPUT;
 
         $bereiche = [];
@@ -84,9 +84,9 @@ class lk_abdeckung {
             ];
         }
 
-        $alleurl = new moodle_url($seitenurl);
+        $alleurl = new url($seitenurl);
         $alleurl->remove_params('nuroffen');
-        $offenurl = new moodle_url($seitenurl, ['nuroffen' => 1]);
+        $offenurl = new url($seitenurl, ['nuroffen' => 1]);
 
         return $OUTPUT->render_from_template('local_berufsbildung/lk_abdeckung', [
             'zusammenfassung' => get_string('lkabdeckung:zusammenfassung', 'local_berufsbildung', (object) [
@@ -127,7 +127,7 @@ class lk_abdeckung {
             $bloecke[] = [
                 'nummer' => format_string((string) $block->get('nummer')),
                 'name' => format_string((string) $block->get('name')),
-                'url' => (new moodle_url('/local/berufsbildung/block_kompetenzen.php', [
+                'url' => (new url('/local/berufsbildung/block_kompetenzen.php', [
                     'id' => (int) $block->get('id'),
                 ]))->out(false),
                 'zaehlt' => $eintrag['zaehlt'],

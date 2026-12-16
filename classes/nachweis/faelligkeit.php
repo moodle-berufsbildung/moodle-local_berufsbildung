@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\nachweis;
 
+use core\exception\coding_exception;
+
 /**
  * A source-independent due item.
  */
@@ -100,7 +102,7 @@ final class faelligkeit {
         ?string $aktion = null
     ) {
         if ($aufgabe !== null && !in_array($aufgabe, [self::AUFGABE_LERNENDE, self::AUFGABE_ZUSTAENDIGE], true)) {
-            throw new \coding_exception('Unbekannte Aufgabe: ' . $aufgabe);
+            throw new coding_exception('Unbekannte Aufgabe: ' . $aufgabe);
         }
 
         $this->quellekey = $quellekey;

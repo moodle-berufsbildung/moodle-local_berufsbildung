@@ -26,11 +26,12 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use context_system;
+use core\context;
+use core\exception\coding_exception;
+use core\url;
 use local_berufsbildung\hook_callbacks;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\navigation\menuepunkt;
-use moodle_url;
 use tabobject;
 
 /**
@@ -113,7 +114,7 @@ final class seitennavigation {
 
         $reiter = [new tabobject(
             self::uebersicht_schluessel($menue),
-            new moodle_url('/local/berufsbildung/' . self::SEITEN[$menue]),
+            new url('/local/berufsbildung/' . self::SEITEN[$menue]),
             get_string('seitennavigation:uebersicht', 'local_berufsbildung')
         )];
 
@@ -121,7 +122,7 @@ final class seitennavigation {
             foreach ((new collector())->get_stationen_quellen() as $quellekey => $name) {
                 $reiter[] = new tabobject(
                     self::stationen_schluessel($quellekey),
-                    new moodle_url('/local/berufsbildung/stationen.php', ['quelle' => $quellekey]),
+                    new url('/local/berufsbildung/stationen.php', ['quelle' => $quellekey]),
                     $name
                 );
             }
@@ -133,11 +134,11 @@ final class seitennavigation {
 
         if (
             $menue === menuepunkt::MEINE_LERNENDEN
-            && has_capability('local/berufsbildung:manageblocks', context_system::instance())
+            && has_capability('local/berufsbildung:manageblocks', context\system::instance())
         ) {
             $reiter[] = new tabobject(
                 self::BLOECKE,
-                new moodle_url('/local/berufsbildung/bloecke.php'),
+                new url('/local/berufsbildung/bloecke.php'),
                 get_string('bloecke:uebersicht', 'local_berufsbildung')
             );
         }
@@ -173,7 +174,7 @@ final class seitennavigation {
      */
     private static function pruefe_menue(string $menue): void {
         if (!array_key_exists($menue, self::SEITEN)) {
-            throw new \coding_exception('Menue ohne eigene Seite: ' . $menue);
+            throw new coding_exception('Menue ohne eigene Seite: ' . $menue);
         }
     }
 }

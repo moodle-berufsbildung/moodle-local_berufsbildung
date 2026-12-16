@@ -26,9 +26,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use core_user;
+use core\url;
+use core\user;
 use local_berufsbildung\persistent\plan_import;
-use moodle_url;
 
 /**
  * Eine wartende Lieferung mit allem, was die Administration fuer die
@@ -44,10 +44,10 @@ class plan_freigabe {
      * @param plan_import $wartend
      * @param array $pruefung Ergebnis von import_service::pruefe_wartende()
      * @param plan_import|null $letzter letzter erfolgreicher Import, null wenn es noch keinen gab
-     * @param moodle_url $url Adresse der Seite, Ziel der Knoepfe
+     * @param url $url Adresse der Seite, Ziel der Knoepfe
      * @return string
      */
-    public static function render(plan_import $wartend, array $pruefung, ?plan_import $letzter, moodle_url $url): string {
+    public static function render(plan_import $wartend, array $pruefung, ?plan_import $letzter, url $url): string {
         global $OUTPUT;
 
         return $OUTPUT->render_from_template(
@@ -62,12 +62,12 @@ class plan_freigabe {
      * @param plan_import $wartend
      * @param array $pruefung Ergebnis von import_service::pruefe_wartende()
      * @param plan_import|null $letzter letzter erfolgreicher Import, null wenn es noch keinen gab
-     * @param moodle_url $url Adresse der Seite, Ziel der Knoepfe
+     * @param url $url Adresse der Seite, Ziel der Knoepfe
      * @return array
      */
-    public static function daten(plan_import $wartend, array $pruefung, ?plan_import $letzter, moodle_url $url): array {
+    public static function daten(plan_import $wartend, array $pruefung, ?plan_import $letzter, url $url): array {
         // 0, wenn das Konto inzwischen anonymisiert wurde (privacy\provider).
-        $ausgefuehrtvon = core_user::get_user((int) $wartend->get('ausgefuehrt_von'));
+        $ausgefuehrtvon = user::get_user((int) $wartend->get('ausgefuehrt_von'));
 
         $liste = [];
         foreach ($pruefung['aenderungen'] as $userid => $jeart) {

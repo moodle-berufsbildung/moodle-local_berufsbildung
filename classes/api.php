@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung;
 
+use core\exception\coding_exception;
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz;
@@ -35,13 +37,13 @@ use local_berufsbildung\service\aufloesung_service;
 use local_berufsbildung\service\beruf_katalog;
 use local_berufsbildung\service\fachvorgesetzte_service;
 use local_berufsbildung\service\kohorten_resolver;
-use local_berufsbildung\service\lk_abdeckung_service;
 use local_berufsbildung\service\kompetenz_baum;
 use local_berufsbildung\service\lehrdauer_resolver;
+use local_berufsbildung\service\lk_abdeckung_service;
 use local_berufsbildung\service\rahmen_resolver;
-use local_berufsbildung\service\zuordnung_service;
-use local_berufsbildung\service\wahlpflicht_resolver;
 use local_berufsbildung\service\semester_calculator;
+use local_berufsbildung\service\wahlpflicht_resolver;
+use local_berufsbildung\service\zuordnung_service;
 use local_berufsbildung\versetzungsplan\luecken_analyse;
 use local_berufsbildung\versetzungsplan\plan_service;
 use local_berufsbildung\versetzungsplan\raster_analyse;
@@ -125,7 +127,7 @@ class api {
      */
     public static function set_teilnahmeart(int $userid, string $art): void {
         if (!in_array($art, [self::TEILNAHMEART_LEHRE, self::TEILNAHMEART_UEK_EXTERN], true)) {
-            throw new \coding_exception('Ungültige Teilnahmeart.');
+            throw new coding_exception('Ungültige Teilnahmeart.');
         }
         $profil = teilnahmeprofil::get_record(['userid' => $userid]);
         if ($profil === false) {
@@ -1274,7 +1276,7 @@ class api {
      * @param int $letztertag Ein Zeitpunkt am letzten Tag des Lehrverhaeltnisses
      * @param string|null $grund Bemerkung, optional
      * @param string $quelle Aufrufende Komponente, z.B. 'local_bildungsbericht'
-     * @throws \moodle_exception Wenn der Tag nicht zwischen Lehrbeginn und regulaerem Ende liegt
+     * @throws moodle_exception Wenn der Tag nicht zwischen Lehrbeginn und regulaerem Ende liegt
      */
     public static function lehrvertrag_aufloesen(int $lernendeid, int $letztertag, ?string $grund, string $quelle): void {
         (new aufloesung_service())->erfassen($lernendeid, $letztertag, $grund, $quelle);

@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\hilfe;
 
+use core\exception\coding_exception;
+
 /**
  * Eine Anleitung auf hilfe.php, z.B. "Einen Bildungsbericht erfassen".
  * Ein aufsetzendes Plugin liefert seine Abschnitte ueber den Hook
@@ -101,10 +103,10 @@ class abschnitt {
         public readonly int $reihenfolge = 0,
     ) {
         if (!in_array($zielgruppe, self::ZIELGRUPPEN, true)) {
-            throw new \coding_exception('Unbekannte Zielgruppe: ' . $zielgruppe);
+            throw new coding_exception('Unbekannte Zielgruppe: ' . $zielgruppe);
         }
         if (!preg_match('/^[a-z0-9]+(-[a-z0-9]+)*$/', $anker)) {
-            throw new \coding_exception('Ungueltiger Anker: ' . $anker);
+            throw new coding_exception('Ungueltiger Anker: ' . $anker);
         }
     }
 }
