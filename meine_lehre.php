@@ -180,7 +180,7 @@ if ($stand !== null) {
     // (wie im Kalender); die Erfassen-Links der Quellen daneben, ausser die
     // Quelle steht schon als Aufgabe da.
     if (!$istbeendet) {
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
         $eigene = array_values(array_filter(
             $collector->get_faelligkeiten($lernendeid, $lernendeid),
             static fn ($f): bool => $f->im_kalender_von(true)
@@ -247,7 +247,7 @@ if ($stand !== null) {
     // Ohne die Nachweise einer Quelle mit Stationen: ein besprochener
     // Bildungsbericht steht in deren Zeitleiste und ist keine Taetigkeit.
     $nachweise = array_values(array_filter(
-        $collector->get_nachweise($lernendeid, $lernendeid, 0, time()),
+        $collector->get_nachweise($lernendeid, $lernendeid, 0, \core\di::get(\core\clock::class)->time()),
         static fn ($nachweis): bool => !isset($stationen[$nachweis->quellekey])
     ));
     $links .= $abschnitt(nachweis_liste::render(

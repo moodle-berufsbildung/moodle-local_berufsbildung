@@ -252,7 +252,7 @@ class zuordnung extends base {
      * @return array{0: string, 1: array} [SQL, Parameter]
      */
     private function status_sql(string $alias): array {
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
         $von = database::generate_param_name();
         $bis = database::generate_param_name();
 

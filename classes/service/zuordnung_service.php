@@ -160,7 +160,7 @@ class zuordnung_service {
             $rollensync->synchronisiere_planungsrolle($verdraengtid);
         }
         // Beginnt sie spaeter, zieht die taegliche Aufgabe nach.
-        if ($gueltigvon <= time()) {
+        if ($gueltigvon <= \core\di::get(\core\clock::class)->time()) {
             $this->plan_nachziehen();
         }
         return $neue;
@@ -260,7 +260,7 @@ class zuordnung_service {
      * @return int Anzahl beendeter oder geloeschter Zuordnungen
      */
     public function beende_fuer_geloeschtes_konto(int $berufsbildnerid): int {
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
         $anzahl = 0;
 
         $offen = zuordnung::get_records_select(
@@ -297,7 +297,7 @@ class zuordnung_service {
      * @return bool
      */
     public function hat_laufende_als_berufsbildner(int $berufsbildnerid): bool {
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
 
         return zuordnung::record_exists_select(
             'berufsbildnerid = :berufsbildnerid

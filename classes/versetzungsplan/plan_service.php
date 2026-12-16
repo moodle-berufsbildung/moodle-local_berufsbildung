@@ -265,7 +265,7 @@ class plan_service {
      * @return einsatz|null
      */
     public function get_aktueller_einsatz(int $lernendeid): ?einsatz {
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
 
         $treffer = einsatz::get_records_select(
             'userid = :userid AND von <= :jetzt1 AND bis >= :jetzt2',

@@ -45,7 +45,7 @@ class local_berufsbildung_generator extends component_generator_base {
         $record += [
             'beruf' => 'AU_EFZ',
             'rolle' => 'hauptverantwortlich',
-            'gueltig_von' => time() - YEARSECS,
+            'gueltig_von' => \core\di::get(\core\clock::class)->time() - YEARSECS,
             'gueltig_bis' => null,
         ];
 

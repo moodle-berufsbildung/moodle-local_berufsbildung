@@ -68,9 +68,10 @@ class role_sync_service {
 
         $roleid = $DB->get_field('role', 'id', ['shortname' => 'berufsbildner'], MUST_EXIST);
         $context = context_user::instance($lernendeid);
+        $jetzt = \core\di::get(\core\clock::class)->time();
         $besteht = zuordnung::record_exists_select(
             'berufsbildnerid = :berufsbildnerid AND lernendeid = :lernendeid AND gueltig_von <= :jetzt',
-            ['berufsbildnerid' => $berufsbildnerid, 'lernendeid' => $lernendeid, 'jetzt' => time()]
+            ['berufsbildnerid' => $berufsbildnerid, 'lernendeid' => $lernendeid, 'jetzt' => $jetzt]
         );
         $zuweisung = $DB->get_record('role_assignments', [
             'roleid' => $roleid,
@@ -106,7 +107,7 @@ class role_sync_service {
         if ($this->geloeschte_konten([$berufsbildnerid])) {
             return;
         }
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
 
         // Laufende, nicht bloss begonnene Zuordnung - siehe
         // synchronisiere_planungsrollen(). Bedingung wie api::is_zustaendig().
@@ -248,7 +249,7 @@ class role_sync_service {
         global $DB;
 
         $roleid = $DB->get_field('role', 'id', ['shortname' => 'berufsbildner'], MUST_EXIST);
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
 
         // Die Rolle liefert nur die Moodle-Capability. Der konkrete Zugriff
         // bleibt an api::is_zustaendig() zum jeweiligen Stichtag gebunden.

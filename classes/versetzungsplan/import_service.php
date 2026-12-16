@@ -593,7 +593,7 @@ class import_service {
     public function bereinige_verlauf(?int $stichtag = null): array {
         global $DB;
 
-        $grenze = strtotime('-' . self::VERLAUF_MONATE . ' months', $stichtag ?? time());
+        $grenze = strtotime('-' . self::VERLAUF_MONATE . ' months', $stichtag ?? \core\di::get(\core\clock::class)->time());
 
         $bedingung = 'timecreated < :grenze';
         $aenderungen = $DB->count_records_select(einsatz_aenderung::TABLE, $bedingung, ['grenze' => $grenze]);
@@ -669,7 +669,7 @@ class import_service {
         $wartend->set('status', $status);
         $wartend->set('csvdaten', null);
         $wartend->set('entschieden_von', $entschiedenvon);
-        $wartend->set('entschieden_am', time());
+        $wartend->set('entschieden_am', \core\di::get(\core\clock::class)->time());
         $wartend->update();
     }
 
@@ -932,7 +932,7 @@ class import_service {
         $import = new plan_import(0, (object) [
             'quelle' => $quelle,
             'daten_hash' => $this->lieferungs_hash($csvinhalt),
-            'zeitpunkt' => time(),
+            'zeitpunkt' => \core\di::get(\core\clock::class)->time(),
             'ausgefuehrt_von' => $ausgefuehrtvon,
             'zeilen_gelesen' => $zeilengelesen,
             'personen_verarbeitet' => $personenverarbeitet,
@@ -1056,7 +1056,7 @@ class import_service {
         $eintrag = new plan_import(0, (object) [
             'quelle' => $quelle,
             'daten_hash' => $hash,
-            'zeitpunkt' => time(),
+            'zeitpunkt' => \core\di::get(\core\clock::class)->time(),
             'ausgefuehrt_von' => $ausgefuehrtvon,
             'zeilen_gelesen' => $zeilengelesen,
             'personen_verarbeitet' => $personenverarbeitet,
@@ -1171,7 +1171,7 @@ class import_service {
     private function bestaetige(plan_import $import): void {
         global $DB;
 
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
         $DB->set_field(plan_import::TABLE, 'zuletzt_bestaetigt', $jetzt, ['id' => (int) $import->get('id')]);
         $import->set('zuletzt_bestaetigt', $jetzt);
     }

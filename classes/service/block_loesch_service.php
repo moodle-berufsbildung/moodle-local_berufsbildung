@@ -56,7 +56,7 @@ class block_loesch_service {
     public function kann_loeschen(block $block, ?int $stichtag = null): bool {
         return !einsatz::record_exists_select(
             'blockid = :blockid AND von <= :stichtag',
-            ['blockid' => (int) $block->get('id'), 'stichtag' => $stichtag ?? time()]
+            ['blockid' => (int) $block->get('id'), 'stichtag' => $stichtag ?? \core\di::get(\core\clock::class)->time()]
         );
     }
 
@@ -72,7 +72,7 @@ class block_loesch_service {
 
         $ids = $DB->get_fieldset_sql(
             'SELECT DISTINCT blockid FROM {' . einsatz::TABLE . '} WHERE von <= :stichtag',
-            ['stichtag' => $stichtag ?? time()]
+            ['stichtag' => $stichtag ?? \core\di::get(\core\clock::class)->time()]
         );
 
         return array_fill_keys(array_map('intval', $ids), true);

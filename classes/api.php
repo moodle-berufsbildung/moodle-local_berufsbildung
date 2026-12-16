@@ -159,7 +159,7 @@ class api {
      * @return bool
      */
     public static function is_zustaendig(int $berufsbildnerid, int $lernendeid, ?int $stichtag = null): bool {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
 
         $select = 'berufsbildnerid = :berufsbildnerid
                     AND lernendeid = :lernendeid
@@ -204,7 +204,7 @@ class api {
      * @return int[] Liste von userids
      */
     public static function get_lernende_for(int $berufsbildnerid, ?int $stichtag = null): array {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
 
         $select = 'berufsbildnerid = :berufsbildnerid
                     AND gueltig_von <= :stichtag1
@@ -238,7 +238,7 @@ class api {
      * @return int[] Distinkte Liste von userids
      */
     public static function get_aktive_lernende(?int $stichtag = null, bool $ohneuekextern = false): array {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
 
         $select = 'gueltig_von <= :stichtag1
                     AND (gueltig_bis IS NULL OR gueltig_bis >= :stichtag2)';
@@ -272,7 +272,7 @@ class api {
      * @return int[] Liste von userids
      */
     public static function get_berufsbildner_for(int $lernendeid, ?int $stichtag = null): array {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
 
         $select = 'lernendeid = :lernendeid
                     AND gueltig_von <= :stichtag1
@@ -310,7 +310,7 @@ class api {
         }
 
         $calculator = new semester_calculator($parameter['startmonat'], $parameter['lehrdauer']);
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
         $semester = $calculator->berechne_semester($parameter['jahrgang'], $stichtag);
 
         if ($semester === null) {
@@ -606,7 +606,7 @@ class api {
         }
 
         $calculator = new semester_calculator($parameter['startmonat'], $parameter['lehrdauer']);
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
 
         // Nach einer Aufloesung des Lehrvertrags ist die Lehre beendet wie
         // nach dem regulaeren Abschluss.
@@ -673,7 +673,7 @@ class api {
      * @return bool
      */
     public static function hat_aufbewahrungspflicht(int $lernendeid, ?int $stichtag = null): bool {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
 
         return aufbewahrung::record_exists_select(
             'lernendeid = :lernendeid AND gueltig_von <= :stichtag1 AND (gueltig_bis IS NULL OR gueltig_bis >= :stichtag2)',
@@ -693,7 +693,7 @@ class api {
      * @return bool
      */
     public static function ist_ausbildung_beendet(int $lernendeid, ?int $stichtag = null): bool {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
         $ende = self::get_ausbildungsende($lernendeid);
 
         return $ende !== null && $stichtag > $ende;
@@ -727,7 +727,7 @@ class api {
      * @return bool
      */
     public static function aufbewahrungsfrist_abgelaufen(int $lernendeid, ?int $stichtag = null): bool {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
         $ablauf = self::get_aufbewahrungsende($lernendeid);
         if ($ablauf === null) {
             return false;

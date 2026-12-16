@@ -196,6 +196,11 @@ die Zeit festhalten und vorspulen.
 Zuerst dort, wo Tests heute Zeiten berechnen oder um Grenzen herum
 tricksen: Semesterabschluss, Fälligkeiten, Erinnerungen, Aufbewahrung.
 
+**Stand 16.12.2026.** In allen fünf Plugins umgesetzt: Block 0.7.0,
+local_lerndokumentation 2.8.0, local_bildungsbericht 1.10.0,
+local_uekkn 2.7.0, local_berufsbildung 3.3.0. `db/` und die Behat-Kontexte
+bleiben bei `time()`.
+
 ### M5 – Namespaced Kernklassen (Priorität 3)
 
 **Befund.** Der Code nutzt die alten globalen Namen `moodle_url`,

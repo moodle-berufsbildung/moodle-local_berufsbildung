@@ -82,7 +82,7 @@ class alterung_service {
      * @return plan_import|null
      */
     public function veralteter_import(?int $stichtag = null): ?plan_import {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
         $letzter = $this->importservice->letzte_lieferung();
         if ($letzter === null || $letzter->zuletzt_aktuell() >= $stichtag - $this->frist_tage() * DAYSECS) {
             return null;

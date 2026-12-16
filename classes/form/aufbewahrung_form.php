@@ -59,7 +59,7 @@ class aufbewahrung_form extends \moodleform {
         $mform->addRule('grund', null, 'required');
 
         $mform->addElement('date_selector', 'gueltig_von', get_string('aufbewahrung:gueltig_von', 'local_berufsbildung'));
-        $mform->setDefault('gueltig_von', time());
+        $mform->setDefault('gueltig_von', \core\di::get(\core\clock::class)->time());
 
         // Optional: unbefristet, bis auf Widerruf, wenn leer gelassen.
         $mform->addElement(

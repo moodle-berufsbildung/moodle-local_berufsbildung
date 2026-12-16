@@ -101,7 +101,7 @@ class zuordnung_form extends \moodleform {
         $mform->addHelpButton('rolle', 'zuordnung_rolle', 'local_berufsbildung');
 
         $mform->addElement('date_selector', 'gueltig_von', get_string('zuordnung:gueltig_von', 'local_berufsbildung'));
-        $mform->setDefault('gueltig_von', time());
+        $mform->setDefault('gueltig_von', \core\di::get(\core\clock::class)->time());
 
         $this->add_action_buttons(true, get_string('zuordnung:anlegen', 'local_berufsbildung'));
     }

@@ -95,7 +95,7 @@ class raster_analyse {
         // (import_service::schreiben()), reicht der Bestand tatsaechlich
         // ueber die bisherige Lehrzeit und nicht nur ueber die letzte
         // Lieferung.
-        $bis = $stichtag ?? time();
+        $bis = $stichtag ?? \core\di::get(\core\clock::class)->time();
 
         // Die Zuordnungen, wie sie an den Bloecken stehen - je Zeitraum
         // einmal. Die uebergeordneten Kompetenzen kommen aus dem bereits

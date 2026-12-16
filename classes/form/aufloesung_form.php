@@ -67,7 +67,7 @@ class aufloesung_form extends \moodleform {
 
         $mform->addElement('date_selector', 'letzter_tag', get_string('aufloesung:letzter_tag', 'local_berufsbildung'));
         $mform->addHelpButton('letzter_tag', 'aufloesung:letzter_tag', 'local_berufsbildung');
-        $mform->setDefault('letzter_tag', time());
+        $mform->setDefault('letzter_tag', \core\di::get(\core\clock::class)->time());
 
         $mform->addElement('textarea', 'grund', get_string('aufloesung:grund', 'local_berufsbildung'), ['rows' => 3]);
         $mform->setType('grund', PARAM_RAW);
