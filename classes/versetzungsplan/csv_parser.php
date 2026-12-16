@@ -28,7 +28,6 @@ namespace local_berufsbildung\versetzungsplan;
 
 use core\exception\coding_exception;
 
-
 /**
  * Kennt weder $DB noch Moodle-Nutzer - liefert reine Zeitraeume je
  * (E-Mail, Block). Die Aufloesung von E-Mail zu Nutzer/in und Blocknummer
