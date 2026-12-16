@@ -27,10 +27,11 @@ declare(strict_types=1);
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use core\exception\coding_exception;
+use core\url;
 use local_berufsbildung\hook_callbacks;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\navigation\menuepunkt;
-use moodle_url;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -108,7 +109,7 @@ final class seitennavigation_test extends advanced_testcase {
         $quellen = (new collector())->get_stationen_quellen();
         $html = seitennavigation::render(menuepunkt::MEINE_LERNENDEN);
         foreach ($quellen as $quellekey => $name) {
-            $url = new moodle_url('/local/berufsbildung/stationen.php', ['quelle' => $quellekey]);
+            $url = new url('/local/berufsbildung/stationen.php', ['quelle' => $quellekey]);
             $this->assertStringContainsString($url->out(), $html);
             $this->assertStringContainsString($name, $html);
         }
@@ -124,12 +125,12 @@ final class seitennavigation_test extends advanced_testcase {
     }
 
     public function test_berufsbildung_hat_keine_reiter(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         seitennavigation::render(menuepunkt::BERUFSBILDUNG);
     }
 
     public function test_hauptleiste_nur_fuer_menues_mit_eigener_seite(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         seitennavigation::markiere_hauptleiste(menuepunkt::BERUFSBILDUNG);
     }
 }

@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\persistent\zuordnung;
 
@@ -41,7 +42,7 @@ class kohorten_link_service {
      */
     public function loeschen(int $linkid): void {
         if (zuordnung::record_exists_select('kohorten_link_id = :linkid', ['linkid' => $linkid])) {
-            throw new \moodle_exception('kohortenlink:loeschen_mit_zuordnungen', 'local_berufsbildung');
+            throw new moodle_exception('kohortenlink:loeschen_mit_zuordnungen', 'local_berufsbildung');
         }
 
         (new kohorten_link($linkid))->delete();

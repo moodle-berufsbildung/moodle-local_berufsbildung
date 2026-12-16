@@ -27,7 +27,9 @@ declare(strict_types=1);
 namespace local_berufsbildung\external;
 
 use advanced_testcase;
-use context_system;
+use core\context;
+use core\exception\invalid_parameter_exception;
+use core\exception\required_capability_exception;
 use core_external\external_api;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz;
@@ -53,8 +55,8 @@ final class import_versetzungsplan_test extends advanced_testcase {
     private function melde_dienstkonto_an(): stdClass {
         $dienstkonto = $this->getDataGenerator()->create_user();
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability('local/berufsbildung:importplan', CAP_ALLOW, $roleid, context_system::instance()->id);
-        role_assign($roleid, (int) $dienstkonto->id, context_system::instance()->id);
+        assign_capability('local/berufsbildung:importplan', CAP_ALLOW, $roleid, context\system::instance()->id);
+        role_assign($roleid, (int) $dienstkonto->id, context\system::instance()->id);
         $this->setUser($dienstkonto);
 
         return $dienstkonto;
@@ -152,7 +154,7 @@ final class import_versetzungsplan_test extends advanced_testcase {
         try {
             $this->rufe_auf($this->lieferung(1));
             $this->fail('Ohne local/berufsbildung:importplan haette der Aufruf abgewiesen werden muessen.');
-        } catch (\required_capability_exception $e) {
+        } catch (required_capability_exception $e) {
             $this->assertStringContainsString(get_capability_string('local/berufsbildung:importplan'), $e->getMessage());
         }
 
@@ -165,7 +167,7 @@ final class import_versetzungsplan_test extends advanced_testcase {
 
         $this->melde_dienstkonto_an();
 
-        $this->expectException(\invalid_parameter_exception::class);
+        $this->expectException(invalid_parameter_exception::class);
         $this->rufe_auf('email;block;kw_von;kw_bis');
     }
 

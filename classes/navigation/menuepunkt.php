@@ -26,7 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\navigation;
 
-use moodle_url;
+use core\exception\coding_exception;
+use core\url;
 
 /**
  * Ein Eintrag unter einem der drei Einstiege der primaeren Navigation. Ein
@@ -63,7 +64,7 @@ class menuepunkt {
      *
      * @param string $menue self::MEINE_LEHRE, self::MEINE_LERNENDEN, self::BERUFSBILDUNG oder self::EIGENSTAENDIG
      * @param string $text Beschriftung
-     * @param moodle_url $url Ziel
+     * @param url $url Ziel
      * @param string $schluessel Eindeutiger Schluessel des Knotens, z.B. 'local_uekkn_jahrgaenge'
      */
     public function __construct(
@@ -71,13 +72,13 @@ class menuepunkt {
         public readonly string $menue,
         /** @var string Beschriftung. */
         public readonly string $text,
-        /** @var moodle_url Ziel. */
-        public readonly moodle_url $url,
+        /** @var url Ziel. */
+        public readonly url $url,
         /** @var string Eindeutiger Schluessel des Knotens. */
         public readonly string $schluessel,
     ) {
         if (!in_array($menue, [self::MEINE_LEHRE, self::MEINE_LERNENDEN, self::BERUFSBILDUNG, self::EIGENSTAENDIG], true)) {
-            throw new \coding_exception('Unbekanntes Menue: ' . $menue);
+            throw new coding_exception('Unbekanntes Menue: ' . $menue);
         }
     }
 }

@@ -26,6 +26,9 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
+use core_table\output\html_table;
 use local_berufsbildung\form\plan_import_form;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\output\plan_aenderungen;
@@ -34,7 +37,7 @@ use local_berufsbildung\versetzungsplan\import_service;
 
 admin_externalpage_setup('local_berufsbildung_importplan');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/import_plan.php'));
+$PAGE->set_url(new url('/local/berufsbildung/import_plan.php'));
 $titel = get_string('planimport:titel', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -114,7 +117,7 @@ if ($ergebnis !== null) {
                 get_string(
                     'planimport:zur_freigabe_hinweis',
                     'local_berufsbildung',
-                    (new moodle_url('/local/berufsbildung/plan_freigabe.php'))->out()
+                    (new url('/local/berufsbildung/plan_freigabe.php'))->out()
                 ),
                 'info'
             );
@@ -151,7 +154,7 @@ if ($ergebnis !== null) {
 }
 
 echo html_writer::tag('p', html_writer::link(
-    new moodle_url('/local/berufsbildung/plan_verlauf.php'),
+    new url('/local/berufsbildung/plan_verlauf.php'),
     get_string('planverlauf:titel', 'local_berufsbildung')
 ));
 

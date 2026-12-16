@@ -26,8 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use html_writer;
-use moodle_url;
+use core\output\html_writer;
+use core\url;
 
 /**
  * Fuehrt von einer Seite direkt zu ihrem Abschnitt auf hilfe.php. Steht
@@ -65,7 +65,7 @@ final class hilfe_link {
         $text = get_string('hilfe:link', 'local_berufsbildung');
 
         return html_writer::link(
-            new moodle_url('/local/berufsbildung/hilfe.php', null, $anker),
+            new url('/local/berufsbildung/hilfe.php', null, $anker),
             $OUTPUT->pix_icon('help', '', 'core', ['class' => 'me-1']) . $text,
             ['class' => 'btn btn-outline-secondary btn-sm', 'title' => get_string('hilfe:link_titel', 'local_berufsbildung')]
         );

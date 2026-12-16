@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\versetzungsplan;
 
-use coding_exception;
+use core\exception\coding_exception;
 use DateTime;
 
 /**

@@ -27,6 +27,9 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
+use core_table\output\html_table;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\output\plan_aenderungen;
 use local_berufsbildung\persistent\plan_import;
@@ -36,8 +39,8 @@ admin_externalpage_setup('local_berufsbildung_planverlauf');
 
 $id = optional_param('id', 0, PARAM_INT);
 
-$url = new moodle_url('/local/berufsbildung/plan_verlauf.php');
-$PAGE->set_url($id > 0 ? new moodle_url($url, ['id' => $id]) : $url);
+$url = new url('/local/berufsbildung/plan_verlauf.php');
+$PAGE->set_url($id > 0 ? new url($url, ['id' => $id]) : $url);
 $titel = get_string('planverlauf:titel', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -144,7 +147,7 @@ $anzahlaenderungen = (new import_service())->anzahl_aenderungen_je_import(array_
 foreach ($importe as $import) {
     $importid = (int) $import->get('id');
     $table->data[] = [
-        html_writer::link(new moodle_url($url, ['id' => $importid]), userdate((int) $import->get('zeitpunkt'))),
+        html_writer::link(new url($url, ['id' => $importid]), userdate((int) $import->get('zeitpunkt'))),
         $quelle($import),
         $statusname((string) $import->get('status')),
         (int) $import->get('personen_verarbeitet'),

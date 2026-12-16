@@ -26,9 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
-use context;
-use context_system;
-use context_user;
+use core\context;
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\zuordnung;
 
 /**
@@ -67,7 +66,7 @@ class role_sync_service {
         }
 
         $roleid = $DB->get_field('role', 'id', ['shortname' => 'berufsbildner'], MUST_EXIST);
-        $context = context_user::instance($lernendeid);
+        $context = context\user::instance($lernendeid);
         $jetzt = \core\di::get(\core\clock::class)->time();
         $besteht = zuordnung::record_exists_select(
             'berufsbildnerid = :berufsbildnerid AND lernendeid = :lernendeid AND gueltig_von <= :jetzt',
@@ -174,7 +173,7 @@ class role_sync_service {
             return;
         }
 
-        $context = context_system::instance();
+        $context = context\system::instance();
         $zuweisung = $DB->record_exists('role_assignments', [
             'roleid' => $roleid,
             'userid' => $berufsbildnerid,
@@ -203,7 +202,7 @@ class role_sync_service {
             return ['zugewiesen' => 0, 'entzogen' => 0];
         }
 
-        $context = context_system::instance();
+        $context = context\system::instance();
         $soll = array_fill_keys(array_map('intval', $berufsbildnerids), true);
 
         // Wie beim personenbezogenen Abgleich: nur die selbst vergebenen
@@ -309,10 +308,10 @@ class role_sync_service {
                 continue;
             }
             try {
-                $context = context_user::instance($paar['lernendeid']);
+                $context = context\user::instance($paar['lernendeid']);
                 role_assign($roleid, $paar['berufsbildnerid'], $context->id, 'local_berufsbildung');
                 $zugewiesen++;
-            } catch (\moodle_exception $e) {
+            } catch (moodle_exception $e) {
                 debugging(
                     "local_berufsbildung: Rolle fuer Paar {$schluessel} nicht zugewiesen: " . $e->getMessage(),
                     DEBUG_DEVELOPER

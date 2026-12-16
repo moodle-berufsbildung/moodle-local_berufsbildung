@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
+use core\context;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -65,7 +65,7 @@ final class leitungsrolle_service_test extends advanced_testcase {
 
         $wert = $DB->get_field('role_capabilities', 'permission', [
             'roleid' => $roleid,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'capability' => self::CAPABILITY,
         ]);
 
@@ -100,7 +100,7 @@ final class leitungsrolle_service_test extends advanced_testcase {
     public function test_verhindern_bleibt_stehen(): void {
         $this->resetAfterTest();
         $roleid = $this->rolle();
-        assign_capability(self::CAPABILITY, CAP_PREVENT, $roleid, context_system::instance()->id, true);
+        assign_capability(self::CAPABILITY, CAP_PREVENT, $roleid, context\system::instance()->id, true);
 
         $anzahl = (new leitungsrolle_service())->stelle_sicher([self::CAPABILITY]);
 
@@ -138,7 +138,7 @@ final class leitungsrolle_service_test extends advanced_testcase {
     public function test_zuruecksetzen_macht_die_rolle_wieder_zuweisbar(): void {
         $this->resetAfterTest();
         $roleid = $this->rolle();
-        $systemid = context_system::instance()->id;
+        $systemid = context\system::instance()->id;
         assign_capability(self::CAPABILITY, CAP_ALLOW, $roleid, $systemid);
 
         set_role_contextlevels($roleid, []);

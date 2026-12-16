@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\hilfe;
 
-use context_system;
+use core\context;
 use local_berufsbildung\hook\hilfe_sammeln;
 use local_berufsbildung\hook_callbacks;
 use local_berufsbildung\local\hooks;
@@ -102,7 +102,7 @@ final class sammlung {
         }
 
         $userid = (int) $USER->id;
-        $system = context_system::instance();
+        $system = context\system::instance();
         $lehre = hook_callbacks::sieht_meine_lehre($userid);
         $lernende = hook_callbacks::sieht_meine_lernenden($userid);
         $bloecke = has_capability('local/berufsbildung:manageblocks', $system);

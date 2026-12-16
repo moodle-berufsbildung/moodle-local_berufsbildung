@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\reportbuilder\local\entities;
 
-use lang_string;
+use core\lang_string;
 use core_reportbuilder\local\entities\base;
 use core_reportbuilder\local\filters\{date, select, text};
 use core_reportbuilder\local\helpers\database;

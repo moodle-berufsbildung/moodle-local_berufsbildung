@@ -25,8 +25,11 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
 use core_competency\competency;
 use core_competency\competency_framework;
+use core_table\output\html_table;
 use local_berufsbildung\api;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\output\kompetenz_auswahl;
@@ -40,13 +43,13 @@ $id = required_param('id', PARAM_INT);
 $suchbegriff = optional_param('suche', '', PARAM_TEXT);
 $block = new block($id);
 
-$bloeckeurl = new moodle_url('/local/berufsbildung/bloecke.php');
-$blockurl = new moodle_url('/local/berufsbildung/block_bearbeiten.php', ['id' => $id]);
+$bloeckeurl = new url('/local/berufsbildung/bloecke.php');
+$blockurl = new url('/local/berufsbildung/block_bearbeiten.php', ['id' => $id]);
 
 // Der Filter bleibt in der Rueckkehr-Adresse stehen: nach dem Speichern
 // steht man dort weiter, wo man gesucht hat, statt wieder vor dem ganzen
 // Rahmen.
-$returnurl = new moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => $id]);
+$returnurl = new url('/local/berufsbildung/block_kompetenzen.php', ['id' => $id]);
 if (trim($suchbegriff) !== '') {
     $returnurl->param('suche', $suchbegriff);
 }
@@ -260,7 +263,7 @@ if (empty($zeilen)) {
 
     foreach ($zeilen as $kompetenzid => $beschriftung) {
         $abdeckung = $zugeordnet[$kompetenzid];
-        $entfernenurl = new moodle_url('/local/berufsbildung/block_lk_entfernen.php', [
+        $entfernenurl = new url('/local/berufsbildung/block_lk_entfernen.php', [
             'id' => $abdeckung->get('id'),
             'blockid' => $id,
             'sesskey' => sesskey(),
@@ -287,7 +290,7 @@ if (empty($auswaehlbar)) {
             \local_berufsbildung\output\hinweis::INFO
         );
         echo html_writer::div(\local_berufsbildung\output\knopf::neben(
-            new moodle_url('/admin/settings.php', ['section' => 'optionalsubsystems']),
+            new url('/admin/settings.php', ['section' => 'optionalsubsystems']),
             get_string('blocklk:kompetenzen_einschalten', 'local_berufsbildung')
         ), 'mb-3');
     } else if ($beruf === '') {
@@ -307,7 +310,7 @@ if (empty($auswaehlbar)) {
             \local_berufsbildung\output\hinweis::INFO
         );
         echo html_writer::div(\local_berufsbildung\output\knopf::neben(
-            new moodle_url('/local/berufsbildung/beruf_rahmen.php'),
+            new url('/local/berufsbildung/beruf_rahmen.php'),
             get_string('berufrahmen:uebersicht', 'local_berufsbildung')
         ), 'mb-3');
     } else {

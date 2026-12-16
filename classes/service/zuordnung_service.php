@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
+use core\exception\moodle_exception;
 use local_berufsbildung\navigation\sichtbarkeit;
 use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\persistent\zuordnung;
@@ -109,7 +110,7 @@ class zuordnung_service {
      * @param string $rolle
      * @param int|null $kohortenlinkid
      * @return zuordnung
-     * @throws \moodle_exception bei Ueberschneidung, gleichem Beginn mit anderer Person oder gleicher Person
+     * @throws moodle_exception bei Ueberschneidung, gleichem Beginn mit anderer Person oder gleicher Person
      */
     public function anlegen(
         int $berufsbildnerid,
@@ -123,7 +124,7 @@ class zuordnung_service {
 
         $bewertung = $this->bewerte($berufsbildnerid, $lernendeid, $gueltigvon, $rolle);
         if ($bewertung['fehler'] !== null) {
-            throw new \moodle_exception($bewertung['fehler'], 'local_berufsbildung');
+            throw new moodle_exception($bewertung['fehler'], 'local_berufsbildung');
         }
         if ($bewertung['identisch'] !== null) {
             return $bewertung['identisch'];
@@ -175,7 +176,7 @@ class zuordnung_service {
     public function beenden(int $zuordnungid, ?int $gueltigbis): void {
         $zuordnung = new zuordnung($zuordnungid);
         if ($gueltigbis !== null && $gueltigbis < (int) $zuordnung->get('gueltig_von')) {
-            throw new \moodle_exception('zuordnung:fehler_enddatum', 'local_berufsbildung');
+            throw new moodle_exception('zuordnung:fehler_enddatum', 'local_berufsbildung');
         }
         // Nur pruefen, wenn der Zeitraum waechst (Wiederoeffnen oder spaeteres
         // Ende): ein frueheres Ende kann keine Ueberschneidung erzeugen, und
@@ -196,7 +197,7 @@ class zuordnung_service {
                 $params['gueltigbis'] = $gueltigbis;
             }
             if (zuordnung::record_exists_select($select, $params)) {
-                throw new \moodle_exception('zuordnung:fehler_ueberschneidung', 'local_berufsbildung');
+                throw new moodle_exception('zuordnung:fehler_ueberschneidung', 'local_berufsbildung');
             }
         }
         $zuordnung->set('gueltig_bis', $gueltigbis);

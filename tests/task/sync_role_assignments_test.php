@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\task;
 
 use advanced_testcase;
-use context_system;
+use core\context;
 use local_berufsbildung\service\fachvorgesetztenrolle_service;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -46,7 +46,7 @@ final class sync_role_assignments_test extends advanced_testcase {
         $service = new fachvorgesetztenrolle_service();
         $roleid = $service->rolle_id();
         $this->assertNotNull($roleid);
-        $systemid = context_system::instance()->id;
+        $systemid = context\system::instance()->id;
         $gemeldet = array_values(array_filter(
             $service->gemeldete_capabilities(),
             static fn(string $capability): bool => (bool) get_capability_info($capability)
@@ -93,7 +93,7 @@ final class sync_role_assignments_test extends advanced_testcase {
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => (new fachvorgesetztenrolle_service())->rolle_id(),
             'userid' => $fv,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => 'local_berufsbildung',
         ]));
     }

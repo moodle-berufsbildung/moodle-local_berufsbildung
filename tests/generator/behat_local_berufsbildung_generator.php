@@ -189,7 +189,7 @@ class behat_local_berufsbildung_generator extends behat_generator_base {
     protected function preprocess_plan_lieferung(array $data): array {
         $data['emails'] = [];
         foreach (explode(',', $data['learners']) as $username) {
-            $data['emails'][] = core_user::get_user($this->get_user_id(trim($username)), 'email', MUST_EXIST)->email;
+            $data['emails'][] = \core\user::get_user($this->get_user_id(trim($username)), 'email', MUST_EXIST)->email;
         }
         unset($data['learners']);
 

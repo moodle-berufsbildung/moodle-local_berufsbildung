@@ -27,14 +27,14 @@ declare(strict_types=1);
 namespace local_berufsbildung;
 
 use core\hook\navigation\primary_extend;
+use core\navigation\navigation_node;
+use core\url;
 use core_user\hook\extend_user_menu;
 use local_berufsbildung\hilfe\sammlung;
 use local_berufsbildung\hook\menuepunkte_sammeln;
 use local_berufsbildung\local\hooks;
 use local_berufsbildung\navigation\menuepunkt;
 use local_berufsbildung\navigation\sichtbarkeit;
-use moodle_url;
-use navigation_node;
 
 /**
  * Haengt die Einstiege direkt in die primaere Navigationsleiste
@@ -120,13 +120,13 @@ class hook_callbacks {
         $vor = $primaryview->find(self::SITEADMIN_KEY, null) ? self::SITEADMIN_KEY : null;
 
         foreach ($eintraege as $schluessel => [$stringkey, $seite, $punkte]) {
-            if ($seite instanceof moodle_url) {
+            if ($seite instanceof url) {
                 // Eigenstaendiger Eintrag: Text und Ziel kommen vom Plugin.
                 $text = $stringkey;
                 $url = $seite;
             } else {
                 $text = get_string($stringkey, 'local_berufsbildung');
-                $url = $seite !== null ? new moodle_url('/local/berufsbildung/' . $seite) : null;
+                $url = $seite !== null ? new url('/local/berufsbildung/' . $seite) : null;
             }
 
             if (empty($punkte)) {
@@ -163,7 +163,7 @@ class hook_callbacks {
         }
 
         $hook->add_menu_item(new \core_user\output\user_action_menu\link(
-            new moodle_url('/local/berufsbildung/hilfe.php'),
+            new url('/local/berufsbildung/hilfe.php'),
             get_string('hilfe:titel', 'local_berufsbildung')
         ));
     }

@@ -214,6 +214,12 @@ Code aber laufend um.
 Plugin in einem eigenen Commit, danach volle Testsuite und codechecker.
 Nicht mit inhaltlichen Änderungen mischen.
 
+**Stand 16.12.2026.** In allen fünf Plugins umgesetzt mit
+`scripts/klassennamen.sh` der Entwicklungsumgebung: Block 0.8.0,
+local_lerndokumentation 2.9.0, local_bildungsbericht 1.12.0,
+local_uekkn 2.8.0, local_berufsbildung 3.4.0. `db/` und `tests/behat/`
+bleiben bei den alten Namen, weil `behat_base` `moodle_url` erwartet.
+
 ### M6 – Markup in Templates statt `html_writer` (Priorität 3)
 
 **Befund.** Vor allem local_bildungsbericht (453 Aufrufe in 42 Dateien) und
@@ -249,10 +255,13 @@ auch in eigenen Berichten nutzbar sind. Pro Liste entscheiden; kein Muss.
    und Voraussetzung für saubere Testläufe.~~ Erledigt am 14.12.2026.
 4. ~~**M1** Hooks: zuerst local_berufsbildung 3.0.0, dann die vier anderen.~~
    Umgesetzt am 14.12.2026.
-5. **Plugin-eigene Punkte** (siehe deren Pläne), vor allem der Umbau von
-   local_uekkn.
-6. **M4** Uhr, je Plugin.
-7. **M5** Klassennamen, je Plugin in einem eigenen Commit.
+5. ~~**Plugin-eigene Punkte** (siehe deren Pläne), vor allem der Umbau von
+   local_uekkn.~~ Erledigt am 16.12.2026. Offen bleiben bewusst Schritt 3
+   von R2 in local_bildungsbericht (bei der nächsten inhaltlichen Änderung)
+   und B1 im Block (frühestens nach einem Semester im Betrieb).
+6. ~~**M4** Uhr, je Plugin.~~ Erledigt am 16.12.2026.
+7. ~~**M5** Klassennamen, je Plugin in einem eigenen Commit.~~ Erledigt am
+   16.12.2026.
 8. **M6/M7** laufend, bei Änderungen an den betroffenen Seiten.
 
 Jeder Schritt ist ein eigener Branch je Plugin mit grüner CI vor dem Merge.

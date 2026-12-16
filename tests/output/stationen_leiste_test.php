@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use core\exception\coding_exception;
 use local_berufsbildung\nachweis\erfassen_aktion;
 use local_berufsbildung\nachweis\station;
 use local_berufsbildung\nachweis\stationen;
@@ -264,7 +265,7 @@ final class stationen_leiste_test extends advanced_testcase {
     }
 
     public function test_station_nimmt_nur_unterpunkte(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         new station('q', 'Station', station::STATUS_GEPLANT, 'geplant', null, null, false, null, ['kein Unterpunkt']);
     }
 

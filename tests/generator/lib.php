@@ -22,6 +22,8 @@
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
+use core\exception\coding_exception;
+
 /**
  * Erzeugt Testdaten fuer local_berufsbildung, aufrufbar ueber
  * $this->getDataGenerator()->get_plugin_generator('local_berufsbildung').

@@ -27,6 +27,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
+use core\url;
 use local_berufsbildung\persistent\einsatz;
 
 /**
@@ -51,7 +52,7 @@ class einsatz_karte {
             'haskurs' => $kurs !== null,
             'kursname' => $kurs !== null ? format_string($kurs->fullname) : '',
             'kursurl' => $kurs !== null
-                ? (new \moodle_url('/course/view.php', ['id' => (int) $kurs->id]))->out(false)
+                ? (new url('/course/view.php', ['id' => (int) $kurs->id]))->out(false)
                 : '',
         ];
 

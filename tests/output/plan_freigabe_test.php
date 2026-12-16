@@ -27,9 +27,9 @@ declare(strict_types=1);
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use core\url;
 use local_berufsbildung\persistent\plan_import;
 use local_berufsbildung\versetzungsplan\import_service;
-use moodle_url;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -82,7 +82,7 @@ final class plan_freigabe_test extends advanced_testcase {
 
         $wartend = $this->wartende_lieferung();
         $service = new import_service();
-        $url = new moodle_url('/local/berufsbildung/plan_freigabe.php');
+        $url = new url('/local/berufsbildung/plan_freigabe.php');
 
         $daten = plan_freigabe::daten(
             $wartend,
@@ -123,7 +123,7 @@ final class plan_freigabe_test extends advanced_testcase {
             $wartend,
             $service->pruefe_wartende($wartend),
             null,
-            new moodle_url('/local/berufsbildung/plan_freigabe.php')
+            new url('/local/berufsbildung/plan_freigabe.php')
         );
 
         $this->assertSame('-', $daten['personenvorher']);
@@ -140,7 +140,7 @@ final class plan_freigabe_test extends advanced_testcase {
             $wartend,
             $service->pruefe_wartende($wartend),
             $service->letzter_erfolgreicher_import(),
-            new moodle_url('/local/berufsbildung/plan_freigabe.php')
+            new url('/local/berufsbildung/plan_freigabe.php')
         );
 
         $this->assertStringContainsString('Anna Eins', $html);

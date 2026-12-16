@@ -26,21 +26,23 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->libdir . '/csvlib.class.php');
 
+use core\context;
+use core\url;
 use local_berufsbildung\form\zuordnung_import_form;
 use local_berufsbildung\output\hilfe_link;
 
 admin_externalpage_setup('local_berufsbildung_zuordnung');
-require_capability('local/berufsbildung:managezuordnung', context_system::instance());
+require_capability('local/berufsbildung:managezuordnung', context\system::instance());
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/zuordnung_import.php'));
+$PAGE->set_url(new url('/local/berufsbildung/zuordnung_import.php'));
 $titel = get_string('import:titel', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-zuordnungen');
-$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new moodle_url('/local/berufsbildung/zuordnung.php'));
+$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new url('/local/berufsbildung/zuordnung.php'));
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/zuordnung.php');
+$returnurl = new url('/local/berufsbildung/zuordnung.php');
 
 $form = new zuordnung_import_form();
 
@@ -66,7 +68,7 @@ if ($data = $form->get_data()) {
         );
     }
 
-    redirect(new moodle_url('/local/berufsbildung/zuordnung_import_vorschau.php', ['iid' => $iid]));
+    redirect(new url('/local/berufsbildung/zuordnung_import_vorschau.php', ['iid' => $iid]));
 }
 
 echo $OUTPUT->header();

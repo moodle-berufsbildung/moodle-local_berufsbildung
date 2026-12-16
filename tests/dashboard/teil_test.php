@@ -25,6 +25,7 @@
 namespace local_berufsbildung\dashboard;
 
 use advanced_testcase;
+use core\exception\coding_exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -42,7 +43,7 @@ final class teil_test extends advanced_testcase {
     }
 
     public function test_teil_nimmt_nur_aufgaben(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
 
         new teil('test', 'Test', ['keine Aufgabe']);
     }

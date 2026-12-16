@@ -26,13 +26,17 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
+use core\user;
+use core_table\output\html_table;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\service\zuordnung_retention_service;
 
 admin_externalpage_setup('local_berufsbildung_aufbewahrung');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/aufbewahrung.php'));
+$PAGE->set_url(new url('/local/berufsbildung/aufbewahrung.php'));
 $titel = get_string('aufbewahrung:uebersicht', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -41,7 +45,7 @@ hilfe_link::fuer_seite('berufsbildung-aufbewahrung');
 echo $OUTPUT->header();
 
 echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
-    new moodle_url('/local/berufsbildung/aufbewahrung_bearbeiten.php'),
+    new url('/local/berufsbildung/aufbewahrung_bearbeiten.php'),
     get_string('aufbewahrung:neu', 'local_berufsbildung')
 ), 'mb-3');
 
@@ -65,7 +69,7 @@ if (empty($anstehend)) {
     ];
 
     foreach ($anstehend as $eintrag) {
-        $lernende = core_user::get_user($eintrag['lernendeid']);
+        $lernende = user::get_user($eintrag['lernendeid']);
         $loeschungab = userdate($eintrag['loeschung_ab'], get_string('strftimedate', 'langconfig'));
         if ($eintrag['faellig']) {
             $loeschungab .= ' ' . html_writer::span(
@@ -79,7 +83,7 @@ if (empty($anstehend)) {
             userdate($eintrag['ausbildungsende'], get_string('strftimedate', 'langconfig')),
             $loeschungab,
             html_writer::link(
-                new moodle_url('/local/berufsbildung/aufbewahrung_bearbeiten.php', ['lernendeid' => $eintrag['lernendeid']]),
+                new url('/local/berufsbildung/aufbewahrung_bearbeiten.php', ['lernendeid' => $eintrag['lernendeid']]),
                 get_string('aufbewahrung:erfassen', 'local_berufsbildung')
             ),
         ];
@@ -105,10 +109,10 @@ if (empty($eintraege)) {
 
     foreach ($eintraege as $eintrag) {
         $eintragid = (int) $eintrag->get('id');
-        $lernende = core_user::get_user((int) $eintrag->get('lernendeid'));
+        $lernende = user::get_user((int) $eintrag->get('lernendeid'));
         $gueltigbis = $eintrag->get('gueltig_bis');
 
-        $bearbeitenurl = new moodle_url('/local/berufsbildung/aufbewahrung_bearbeiten.php', ['id' => $eintragid]);
+        $bearbeitenurl = new url('/local/berufsbildung/aufbewahrung_bearbeiten.php', ['id' => $eintragid]);
 
         $table->data[] = [
             $lernende !== false ? fullname($lernende) : '-',

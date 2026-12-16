@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
+use core\context;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\einsatz_aenderung;
@@ -87,7 +87,7 @@ final class zuordnung_retention_service_test extends advanced_testcase {
         $this->assertTrue($DB->record_exists('role_assignments', [
             'roleid' => (int) $roleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
         ]));
 
         (new zuordnung_retention_service())->loesche_fuer_lernende((int) $lernende->id);
@@ -95,7 +95,7 @@ final class zuordnung_retention_service_test extends advanced_testcase {
         $this->assertFalse($DB->record_exists('role_assignments', [
             'roleid' => (int) $roleid,
             'userid' => (int) $berufsbildner->id,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
         ]));
     }
 

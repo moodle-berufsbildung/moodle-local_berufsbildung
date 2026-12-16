@@ -30,6 +30,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\pdf;
 
+use core\context;
+
 /**
  * Getrennt von den PDF-Renderern, die entscheiden, wo etwas hinkommt.
  * Farbe, Logo und Schrift kommen von aussen und muessen ohne Konfiguration
@@ -218,7 +220,7 @@ class gestaltung {
         }
 
         $fs = get_file_storage();
-        $kontextid = \context_system::instance()->id;
+        $kontextid = context\system::instance()->id;
         if (!$fs->is_area_empty($kontextid, 'local_berufsbildung', self::LOGO_BEREICH, 0)) {
             return;
         }
@@ -250,7 +252,7 @@ class gestaltung {
         require_once($CFG->libdir . '/filelib.php');
 
         $dateien = get_file_storage()->get_area_files(
-            \context_system::instance()->id,
+            context\system::instance()->id,
             'local_berufsbildung',
             self::LOGO_BEREICH,
             0,

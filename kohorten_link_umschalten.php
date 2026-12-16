@@ -25,10 +25,12 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\url;
 use local_berufsbildung\persistent\kohorten_link;
 
 require_login();
-require_capability('local/berufsbildung:managezuordnung', context_system::instance());
+require_capability('local/berufsbildung:managezuordnung', context\system::instance());
 require_sesskey();
 
 $id = required_param('id', PARAM_INT);
@@ -42,7 +44,7 @@ $meldung = $link->get('aktiv')
     : get_string('kohortenlink:deaktiviert_hinweis', 'local_berufsbildung');
 
 redirect(
-    new moodle_url('/local/berufsbildung/kohorten_links.php'),
+    new url('/local/berufsbildung/kohorten_links.php'),
     $meldung,
     null,
     \core\output\notification::NOTIFY_SUCCESS

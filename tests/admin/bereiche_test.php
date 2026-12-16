@@ -26,6 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\admin;
 
+use core\exception\coding_exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -147,7 +148,7 @@ final class bereiche_test extends \advanced_testcase {
      * Ein unbekannter Bereich ist ein Programmierfehler.
      */
     public function test_unbekannter_bereich(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         bereiche::anlegen($this->leerer_baum(), 'ausbildungsverwaltung_lernbegleitung', 'alt');
     }
 }

@@ -27,6 +27,9 @@ declare(strict_types=1);
 namespace local_berufsbildung\versetzungsplan;
 
 use advanced_testcase;
+use core\context;
+use core\exception\moodle_exception;
+use core\user;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\einsatz;
 use local_berufsbildung\persistent\einsatz_aenderung;
@@ -480,7 +483,7 @@ final class import_service_test extends advanced_testcase {
 
         $fremd = $this->getDataGenerator()->create_user(['email' => 'nicht.im.plan@firma.ch']);
         $this->lege_aktive_zuordnung_an($fremd);
-        \core\user::update_user((object) ['id' => $admin->id, 'firstname' => 'Neu'], false, false);
+        user::update_user((object) ['id' => $admin->id, 'firstname' => 'Neu'], false, false);
         $DB->set_field('user', 'timemodified', time() + 5, ['id' => $admin->id]);
 
         $ergebnis = $service->verarbeiten($this->lieferung(2), 'webservice', (int) $admin->id);
@@ -551,7 +554,7 @@ final class import_service_test extends advanced_testcase {
      * @return stdClass
      */
     private function person(int $nummer): stdClass {
-        return \core_user::get_user_by_email("person{$nummer}@firma.ch");
+        return user::get_user_by_email("person{$nummer}@firma.ch");
     }
 
     /**
@@ -562,7 +565,7 @@ final class import_service_test extends advanced_testcase {
      * @return string
      */
     private function lieferung_mit_neuer_person(int $anzahl): string {
-        if (!\core_user::get_user_by_email('neu@firma.ch')) {
+        if (!user::get_user_by_email('neu@firma.ch')) {
             $this->getDataGenerator()->create_user(['email' => 'neu@firma.ch']);
         }
 
@@ -607,7 +610,7 @@ final class import_service_test extends advanced_testcase {
         $service = new import_service();
         $service->verarbeiten($this->lieferung_mit_neuer_person(2), 'webservice', (int) $admin->id);
         $lieferung = $service->letzte_lieferung();
-        $neu = \core_user::get_user_by_email('neu@firma.ch');
+        $neu = user::get_user_by_email('neu@firma.ch');
         $this->assertCount(0, einsatz::get_records(['userid' => (int) $neu->id]));
 
         $this->lege_aktive_zuordnung_an($neu);
@@ -671,7 +674,7 @@ final class import_service_test extends advanced_testcase {
         $this->lege_lernende_an(1);
         $service->verarbeiten($this->lieferung_mit_neuer_person(1), 'webservice', (int) $admin->id);
         $DB->set_field(plan_import::TABLE, 'csvdaten', null, []);
-        $this->lege_aktive_zuordnung_an(\core_user::get_user_by_email('neu@firma.ch'));
+        $this->lege_aktive_zuordnung_an(user::get_user_by_email('neu@firma.ch'));
 
         $this->assertNull($service->nachziehen((int) $admin->id));
         $this->assertCount(1, plan_import::get_records([]));
@@ -688,7 +691,7 @@ final class import_service_test extends advanced_testcase {
         $this->lege_lernende_an(1);
         $service = new import_service();
         $service->verarbeiten($this->lieferung_mit_neuer_person(1), 'webservice', (int) $admin->id);
-        $neu = \core_user::get_user_by_email('neu@firma.ch');
+        $neu = user::get_user_by_email('neu@firma.ch');
         $berufsbildner = $this->getDataGenerator()->create_user();
         $zuordnung = $this->getDataGenerator()->get_plugin_generator('local_berufsbildung')->create_zuordnung([
             'berufsbildnerid' => (int) $berufsbildner->id,
@@ -720,7 +723,7 @@ final class import_service_test extends advanced_testcase {
         $service->verarbeiten($this->lieferung(1, '2027-W20', '2027-W21'), 'webservice', (int) $dienstkonto->id);
         $wartend = $this->wartende();
 
-        $this->lege_aktive_zuordnung_an(\core_user::get_user_by_email('neu@firma.ch'));
+        $this->lege_aktive_zuordnung_an(user::get_user_by_email('neu@firma.ch'));
         $ergebnis = $service->nachziehen(0);
 
         $this->assertSame('ok', $ergebnis['status']);
@@ -851,8 +854,8 @@ final class import_service_test extends advanced_testcase {
 
         $verwaltung = $this->getDataGenerator()->create_user();
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability(import_service::CAPABILITY_FREIGABE, CAP_ALLOW, $roleid, \context_system::instance()->id);
-        role_assign($roleid, (int) $verwaltung->id, \context_system::instance()->id);
+        assign_capability(import_service::CAPABILITY_FREIGABE, CAP_ALLOW, $roleid, context\system::instance()->id);
+        role_assign($roleid, (int) $verwaltung->id, context\system::instance()->id);
         $sink = $this->redirectMessages();
 
         $this->liefere_mit_rueckgang(new import_service(), (int) get_admin()->id);
@@ -919,7 +922,7 @@ final class import_service_test extends advanced_testcase {
 
         $this->assertSame(1, $ergebnis['personen_verarbeitet']);
         $this->assertSame(1, $ergebnis['einsaetze_erzeugt']);
-        $person0 = \core_user::get_user_by_email('person0@firma.ch');
+        $person0 = user::get_user_by_email('person0@firma.ch');
         $wochen = array_map(
             static fn (einsatz $eintrag): string => $eintrag->get('kw_von'),
             array_values(einsatz::get_records(['userid' => (int) $person0->id], 'von'))
@@ -954,7 +957,7 @@ final class import_service_test extends advanced_testcase {
         $this->assertSame('verworfen', $wartend->get('status'));
         $this->assertNull($wartend->get('csvdaten'));
 
-        $this->expectException(\moodle_exception::class);
+        $this->expectException(moodle_exception::class);
         $service->freigeben((int) $wartend->get('id'), (int) $verwaltung->id);
     }
 
@@ -977,7 +980,7 @@ final class import_service_test extends advanced_testcase {
         $this->assertSame('ueberholt', $wartend->get('status'));
         $this->assertNull($wartend->get('csvdaten'));
 
-        $this->expectException(\moodle_exception::class);
+        $this->expectException(moodle_exception::class);
         $service->freigeben((int) $wartend->get('id'), (int) get_admin()->id);
     }
 
@@ -997,7 +1000,7 @@ final class import_service_test extends advanced_testcase {
         $this->assertSame(1, $pruefung['personen_verarbeitet']);
         $this->assertSame(1, $pruefung['einsaetze_erzeugt']);
         $fehlend = array_map(
-            static fn (int $userid): string => \core_user::get_user($userid)->email,
+            static fn (int $userid): string => user::get_user($userid)->email,
             $pruefung['fehlende_personen']
         );
         sort($fehlend);
@@ -1205,7 +1208,7 @@ final class import_service_test extends advanced_testcase {
         $this->assertCount(0, einsatz::get_records(['userid' => (int) $lernende->id]));
         $this->assertSame('mit_warnungen', $erstes['status']);
 
-        \core\user::update_user((object) ['id' => $lernende->id, 'email' => 'anna.muster@firma.ch'], false, false);
+        user::update_user((object) ['id' => $lernende->id, 'email' => 'anna.muster@firma.ch'], false, false);
         $zweites = $service->verarbeiten($csv, 'upload', (int) $admin->id);
 
         $this->assertFalse($zweites['unveraendert']);

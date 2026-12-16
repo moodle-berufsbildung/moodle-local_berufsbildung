@@ -26,6 +26,10 @@ declare(strict_types=1);
 
 namespace local_berufsbildung;
 
+use core\context;
+use core\exception\coding_exception;
+use core\navigation\navigation_node;
+use core\url;
 use local_berufsbildung\navigation\menuepunkt;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -47,7 +51,7 @@ final class hook_callbacks_test extends \advanced_testcase {
 
         $PAGE = new \moodle_page();
         $PAGE->set_url('/');
-        $PAGE->set_context(\context_system::instance());
+        $PAGE->set_context(context\system::instance());
 
         $primary = new \core\navigation\views\primary($PAGE);
         $primary->initialise();
@@ -58,10 +62,10 @@ final class hook_callbacks_test extends \advanced_testcase {
     /**
      * Die Schluessel der Kinder eines Knotens, in ihrer Reihenfolge.
      *
-     * @param \navigation_node $knoten
+     * @param navigation_node $knoten
      * @return string[]
      */
-    private function kinder(\navigation_node $knoten): array {
+    private function kinder(navigation_node $knoten): array {
         $schluessel = [];
         foreach ($knoten->children as $kind) {
             $schluessel[] = (string) $kind->key;
@@ -109,7 +113,7 @@ final class hook_callbacks_test extends \advanced_testcase {
         // Uebersichten, sofern sie installiert sind.
         $leitung = $this->getDataGenerator()->create_user();
         $roleid = (int) $DB->get_field('role', 'id', ['shortname' => 'berufsbildung_leitung'], MUST_EXIST);
-        role_assign($roleid, (int) $leitung->id, \context_system::instance()->id);
+        role_assign($roleid, (int) $leitung->id, context\system::instance()->id);
         $this->setUser($leitung);
 
         $gemeldet = hook_callbacks::gemeldete_menuepunkte()[menuepunkt::BERUFSBILDUNG] ?? [];
@@ -158,7 +162,7 @@ final class hook_callbacks_test extends \advanced_testcase {
     }
 
     public function test_unbekanntes_menue_wird_abgelehnt(): void {
-        $this->expectException(\coding_exception::class);
-        new menuepunkt('irgendwo', 'Text', new \moodle_url('/'), 'schluessel');
+        $this->expectException(coding_exception::class);
+        new menuepunkt('irgendwo', 'Text', new url('/'), 'schluessel');
     }
 }

@@ -27,6 +27,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\versetzungsplan;
 
+use core\url;
+use core\user;
 use local_berufsbildung\persistent\plan_import;
 
 /**
@@ -118,7 +120,7 @@ class alterung_service {
             return 0;
         }
 
-        $url = new \moodle_url('/local/berufsbildung/import_plan.php');
+        $url = new url('/local/berufsbildung/import_plan.php');
         $a = (object) [
             'zeitpunkt' => userdate($veraltet->zuletzt_aktuell()),
             'tage' => $this->frist_tage(),
@@ -130,7 +132,7 @@ class alterung_service {
             $nachricht = new \core\message\message();
             $nachricht->component = 'local_berufsbildung';
             $nachricht->name = self::NACHRICHT_ALTERUNG;
-            $nachricht->userfrom = \core_user::get_noreply_user();
+            $nachricht->userfrom = user::get_noreply_user();
             $nachricht->userto = $admin;
             $nachricht->subject = get_string('planimport:alterung_nachricht_betreff', 'local_berufsbildung');
             $nachricht->fullmessage = get_string('planimport:alterung_nachricht_text', 'local_berufsbildung', $a);

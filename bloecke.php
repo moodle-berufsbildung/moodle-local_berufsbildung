@@ -25,6 +25,9 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
+use core_table\output\html_table;
 use local_berufsbildung\api;
 use local_berufsbildung\navigation\menuepunkt;
 use local_berufsbildung\output\hilfe_link;
@@ -38,7 +41,7 @@ use local_berufsbildung\service\lk_abdeckung_service;
 
 admin_externalpage_setup('local_berufsbildung_bloecke');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/bloecke.php'));
+$PAGE->set_url(new url('/local/berufsbildung/bloecke.php'));
 $titel = get_string('bloecke:uebersicht', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -62,7 +65,7 @@ if ($mitreitern) {
 echo html_writer::tag('p', get_string('bloecke:einleitung', 'local_berufsbildung'));
 
 echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
-    new moodle_url('/local/berufsbildung/block_bearbeiten.php'),
+    new url('/local/berufsbildung/block_bearbeiten.php'),
     get_string('bloecke:neu', 'local_berufsbildung')
 ), 'mb-3');
 
@@ -86,7 +89,7 @@ if (!empty($befunde)) {
         html_writer::tag('p', get_string('einrichtung:titel', 'local_berufsbildung'), ['class' => 'mb-1 fw-bold'])
             . html_writer::tag('ul', $punkte, ['class' => 'mb-1'])
             . html_writer::link(
-                new moodle_url('/local/berufsbildung/beruf_rahmen.php'),
+                new url('/local/berufsbildung/beruf_rahmen.php'),
                 get_string('einrichtung:link_rahmen', 'local_berufsbildung')
             ),
         $warnung ? 'warning' : 'info',
@@ -142,7 +145,7 @@ if (empty($bloecke)) {
             $abdeckung = $abdeckungservice->fuer_beruf($beruf);
             if ($abdeckung !== null) {
                 $kopf .= html_writer::link(
-                    new moodle_url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => $beruf]),
+                    new url('/local/berufsbildung/lk_abdeckung.php', ['beruf' => $beruf]),
                     get_string('lkabdeckung:link', 'local_berufsbildung'),
                     ['class' => 'btn btn-sm btn-outline-primary ms-1']
                 );
@@ -173,8 +176,8 @@ if (empty($bloecke)) {
             $blockid = (int) $block->get('id');
             $anzahl = $anzahlkompetenzen[$blockid] ?? 0;
 
-            $bearbeitenurl = new moodle_url('/local/berufsbildung/block_bearbeiten.php', ['id' => $blockid]);
-            $kompetenzenurl = new moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => $blockid]);
+            $bearbeitenurl = new url('/local/berufsbildung/block_bearbeiten.php', ['id' => $blockid]);
+            $kompetenzenurl = new url('/local/berufsbildung/block_kompetenzen.php', ['id' => $blockid]);
 
             $kurs = $kurse[$blockid] ?? null;
 
@@ -191,7 +194,7 @@ if (empty($bloecke)) {
                     get_string('block:bearbeiten', 'local_berufsbildung'),
                     ['class' => 'btn btn-sm btn-outline-primary']
                 ) . html_writer::link(
-                    new moodle_url('/local/berufsbildung/block_bearbeiten.php', ['kopie' => $blockid]),
+                    new url('/local/berufsbildung/block_bearbeiten.php', ['kopie' => $blockid]),
                     get_string('block:kopieren', 'local_berufsbildung'),
                     ['class' => 'btn btn-sm btn-outline-primary']
                 ) . (isset($begonnen[$blockid])
@@ -207,7 +210,7 @@ if (empty($bloecke)) {
                         ]
                     )
                     : html_writer::link(
-                        new moodle_url('/local/berufsbildung/block_loeschen.php', ['id' => $blockid]),
+                        new url('/local/berufsbildung/block_loeschen.php', ['id' => $blockid]),
                         get_string('block:loeschen', 'local_berufsbildung'),
                         ['class' => 'btn btn-sm btn-outline-danger']
                     )),
@@ -221,7 +224,7 @@ if (empty($bloecke)) {
                 $block->get('aktiv') ? get_string('yes') : get_string('no'),
                 $kurs !== null
                     ? html_writer::link(
-                        new moodle_url('/course/view.php', ['id' => (int) $kurs->id]),
+                        new url('/course/view.php', ['id' => (int) $kurs->id]),
                         format_string($kurs->fullname)
                     )
                     : html_writer::span(get_string('block:kein_kurs', 'local_berufsbildung'), 'text-muted'),

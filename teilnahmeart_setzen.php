@@ -29,25 +29,29 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\context;
+use core\exception\moodle_exception;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\output\hilfe_link;
 
 admin_externalpage_setup('local_berufsbildung_zuordnung');
-require_capability('local/berufsbildung:managezuordnung', context_system::instance());
+require_capability('local/berufsbildung:managezuordnung', context\system::instance());
 
 $userid = required_param('userid', PARAM_INT);
 $art = required_param('art', PARAM_ALPHANUMEXT);
 if (!in_array($art, [api::TEILNAHMEART_LEHRE, api::TEILNAHMEART_UEK_EXTERN], true)) {
     throw new moodle_exception('invalidparameter', 'debug');
 }
-$nutzer = core_user::get_user($userid, '*', MUST_EXIST);
+$nutzer = user::get_user($userid, '*', MUST_EXIST);
 
-$returnurl = new moodle_url('/local/berufsbildung/zuordnung.php');
+$returnurl = new url('/local/berufsbildung/zuordnung.php');
 $titel = get_string(
     $art === api::TEILNAHMEART_UEK_EXTERN ? 'teilnahmeart:uek_extern_setzen' : 'teilnahmeart:lehre_setzen',
     'local_berufsbildung'
 );
-$PAGE->set_url(new moodle_url('/local/berufsbildung/teilnahmeart_setzen.php', ['userid' => $userid, 'art' => $art]));
+$PAGE->set_url(new url('/local/berufsbildung/teilnahmeart_setzen.php', ['userid' => $userid, 'art' => $art]));
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-zuordnungen');
@@ -69,7 +73,7 @@ echo $OUTPUT->confirm(
         'local_berufsbildung',
         fullname($nutzer)
     ),
-    new moodle_url('/local/berufsbildung/teilnahmeart_setzen.php', [
+    new url('/local/berufsbildung/teilnahmeart_setzen.php', [
         'userid' => $userid,
         'art' => $art,
         'bestaetigt' => 1,

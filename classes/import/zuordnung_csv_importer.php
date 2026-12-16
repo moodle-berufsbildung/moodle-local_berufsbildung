@@ -26,7 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\import;
 
-use core_user;
+use core\exception\moodle_exception;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\service\zuordnung_service;
 
@@ -90,13 +91,13 @@ class zuordnung_csv_importer {
             return $ergebnis;
         }
 
-        $berufsbildner = core_user::get_user_by_username($zeile['berufsbildner']);
+        $berufsbildner = user::get_user_by_username($zeile['berufsbildner']);
         if (!$berufsbildner) {
             $ergebnis['fehler'] = get_string('import:fehler_person_nicht_gefunden', 'local_berufsbildung', $zeile['berufsbildner']);
             return $ergebnis;
         }
 
-        $lernende = core_user::get_user_by_username($zeile['lernende']);
+        $lernende = user::get_user_by_username($zeile['lernende']);
         if (!$lernende) {
             $ergebnis['fehler'] = get_string('import:fehler_person_nicht_gefunden', 'local_berufsbildung', $zeile['lernende']);
             return $ergebnis;
@@ -136,7 +137,7 @@ class zuordnung_csv_importer {
             // derselben Datei), wird ebenfalls zum Zeilenfehler.
             try {
                 api::set_zuordnung((int) $berufsbildner->id, (int) $lernende->id, $beruf, $gueltigvon, self::ROLLE);
-            } catch (\moodle_exception $e) {
+            } catch (moodle_exception $e) {
                 $ergebnis['fehler'] = $e->getMessage();
             }
         }

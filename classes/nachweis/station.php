@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\nachweis;
 
+use core\exception\coding_exception;
+
 /**
  * Ein Schritt, den eine Quelle ueber die ganze Lehre hinweg erwartet, etwa
  * der Bildungsbericht eines Semesters - mit seinem Stand, ob erledigt,
@@ -98,7 +100,7 @@ class station {
     ) {
         foreach ($unterpunkte as $unterpunkt) {
             if (!$unterpunkt instanceof unterpunkt) {
-                throw new \coding_exception('station: unterpunkte muessen nachweis\\unterpunkt sein.');
+                throw new coding_exception('station: unterpunkte muessen nachweis\\unterpunkt sein.');
             }
         }
     }

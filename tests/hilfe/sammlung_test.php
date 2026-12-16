@@ -26,6 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\hilfe;
 
+use core\context;
+use core\exception\coding_exception;
 use core_user\hook\extend_user_menu;
 use local_berufsbildung\hook\hilfe_sammeln;
 use local_berufsbildung\hook_callbacks;
@@ -131,8 +133,8 @@ final class sammlung_test extends \advanced_testcase {
         $this->resetAfterTest();
         $nutzer = $this->getDataGenerator()->create_user();
         $roleid = $this->getDataGenerator()->create_role();
-        assign_capability('local/berufsbildung:viewzuordnung', CAP_ALLOW, $roleid, \context_system::instance()->id);
-        role_assign($roleid, (int) $nutzer->id, \context_system::instance()->id);
+        assign_capability('local/berufsbildung:viewzuordnung', CAP_ALLOW, $roleid, context\system::instance()->id);
+        role_assign($roleid, (int) $nutzer->id, context\system::instance()->id);
         $this->setUser($nutzer);
 
         $je = sammlung::je_zielgruppe([]);
@@ -186,7 +188,7 @@ final class sammlung_test extends \advanced_testcase {
     }
 
     public function test_unbekannte_zielgruppe_wird_abgelehnt(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         new abschnitt('irgendwer', 'anker', 'Titel', 'local_fremd/hilfe/x');
     }
 
@@ -213,7 +215,7 @@ final class sammlung_test extends \advanced_testcase {
      */
     #[DataProvider('ungueltige_anker')]
     public function test_ungueltiger_anker_wird_abgelehnt(string $anker): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         new abschnitt(abschnitt::LERNENDE, $anker, 'Titel', 'local_fremd/hilfe/x');
     }
 
@@ -222,7 +224,7 @@ final class sammlung_test extends \advanced_testcase {
         $this->resetAfterTest();
         $this->setAdminUser();
         $PAGE->set_url('/local/berufsbildung/hilfe.php');
-        $PAGE->set_context(\context_system::instance());
+        $PAGE->set_context(context\system::instance());
 
         // Der Admin sieht alles ausser den Seiten, die eigene Lehre oder
         // eigene Lernende voraussetzen; die rendern ohne Daten genauso.

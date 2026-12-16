@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung;
 
 use advanced_testcase;
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\persistent\zuordnung;
@@ -778,7 +779,7 @@ final class api_test extends advanced_testcase {
         $von = strtotime('2027-08-01 00:00:00');
         $zuordnung = $this->lege_zuordnung_an((int) $berufsbildner->id, (int) $lernende->id, $von);
 
-        $this->expectException(\moodle_exception::class);
+        $this->expectException(moodle_exception::class);
         api::beende_zuordnung((int) $zuordnung->get('id'), $von - 1);
     }
 
@@ -1328,7 +1329,7 @@ final class api_test extends advanced_testcase {
         try {
             api::set_zuordnung((int) $zweite->id, (int) $lernende->id, 'AU_EFZ', $von);
             $this->fail('Erwartet: zuordnung:fehler_gleicher_beginn');
-        } catch (\moodle_exception $e) {
+        } catch (moodle_exception $e) {
             $this->assertSame('zuordnung:fehler_gleicher_beginn', $e->errorcode);
         }
 
@@ -1361,7 +1362,7 @@ final class api_test extends advanced_testcase {
         );
         $this->lege_zuordnung_an((int) $b->id, (int) $lernende->id, strtotime('2027-08-01'));
 
-        $this->expectException(\moodle_exception::class);
+        $this->expectException(moodle_exception::class);
         $this->expectExceptionMessage(get_string('zuordnung:fehler_ueberschneidung', 'local_berufsbildung'));
         api::beende_zuordnung((int) $erste->get('id'), strtotime('2027-12-31 23:59:59'));
     }

@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
-use context_system;
+use core\context;
 use local_berufsbildung\hook\fachvorgesetztenrechte_sammeln;
 use local_berufsbildung\hook\leitungsrechte_sammeln;
 use local_berufsbildung\local\hooks;
@@ -80,7 +80,7 @@ class leitungsrolle_service {
             $wiederhergestellt++;
         }
 
-        $systemid = context_system::instance()->id;
+        $systemid = context\system::instance()->id;
         foreach ($capabilities ?? $this->gemeldete_capabilities() as $capability) {
             // Eine Capability eines deinstallierten Plugins gibt es nicht mehr;
             // assign_capability() wuerde dafuer werfen.

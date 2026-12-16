@@ -28,7 +28,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\external;
 
-use context_system;
+use core\context;
+use core\exception\invalid_parameter_exception;
 use core_external\external_api;
 use core_external\external_function_parameters;
 use core_external\external_multiple_structure;
@@ -91,13 +92,13 @@ class import_versetzungsplan extends external_api {
             'rueckgang_bestaetigt' => $rueckgangbestaetigt,
         ]);
 
-        $context = context_system::instance();
+        $context = context\system::instance();
         self::validate_context($context);
         require_capability('local/berufsbildung:importplan', $context);
 
         $inhalt = base64_decode($csvdaten, true);
         if ($inhalt === false) {
-            throw new \invalid_parameter_exception('csvdaten ist nicht gueltig Base64-kodiert.');
+            throw new invalid_parameter_exception('csvdaten ist nicht gueltig Base64-kodiert.');
         }
 
         global $USER;

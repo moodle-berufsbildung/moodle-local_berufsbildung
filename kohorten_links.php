@@ -25,13 +25,17 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
+use core\user;
+use core_table\output\html_table;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\kohorten_link;
 use local_berufsbildung\service\kohorten_resolver;
 
 admin_externalpage_setup('local_berufsbildung_kohortenlinks');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/kohorten_links.php'));
+$PAGE->set_url(new url('/local/berufsbildung/kohorten_links.php'));
 $titel = get_string('kohortenlink:uebersicht', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -40,7 +44,7 @@ hilfe_link::fuer_seite('berufsbildung-globale-gruppen');
 echo $OUTPUT->header();
 
 echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
-    new moodle_url('/local/berufsbildung/kohorten_link_anlegen.php'),
+    new url('/local/berufsbildung/kohorten_link_anlegen.php'),
     get_string('kohortenlink:neu', 'local_berufsbildung')
 ), 'mb-3');
 
@@ -64,17 +68,17 @@ if (empty($links)) {
 
     foreach ($links as $link) {
         $cohortid = (int) $link->get('cohortid');
-        $berufsbildner = core_user::get_user((int) $link->get('berufsbildnerid'));
+        $berufsbildner = user::get_user((int) $link->get('berufsbildnerid'));
         $aktiv = (bool) $link->get('aktiv');
 
-        $toggleurl = new moodle_url('/local/berufsbildung/kohorten_link_umschalten.php', [
+        $toggleurl = new url('/local/berufsbildung/kohorten_link_umschalten.php', [
             'id' => $link->get('id'),
             'sesskey' => sesskey(),
         ]);
         $toggletext = $aktiv
             ? get_string('kohortenlink:deaktivieren', 'local_berufsbildung')
             : get_string('kohortenlink:aktivieren', 'local_berufsbildung');
-        $loeschenurl = new moodle_url('/local/berufsbildung/kohorten_link_loeschen.php', [
+        $loeschenurl = new url('/local/berufsbildung/kohorten_link_loeschen.php', [
             'id' => $link->get('id'),
         ]);
 

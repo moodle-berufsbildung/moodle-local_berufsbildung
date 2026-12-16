@@ -25,13 +25,17 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\html_writer;
+use core\url;
+use core\user;
+use core_table\output\html_table;
 use local_berufsbildung\api;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\aufloesung;
 
 admin_externalpage_setup('local_berufsbildung_aufloesung');
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/aufloesungen.php'));
+$PAGE->set_url(new url('/local/berufsbildung/aufloesungen.php'));
 $titel = get_string('aufloesung:uebersicht', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
@@ -41,7 +45,7 @@ echo $OUTPUT->header();
 
 echo html_writer::tag('p', get_string('aufloesung:beschreibung', 'local_berufsbildung'));
 echo html_writer::div(\local_berufsbildung\output\knopf::haupt(
-    new moodle_url('/local/berufsbildung/aufloesung_bearbeiten.php'),
+    new url('/local/berufsbildung/aufloesung_bearbeiten.php'),
     get_string('aufloesung:neu', 'local_berufsbildung')
 ), 'mb-3');
 
@@ -65,9 +69,9 @@ $table->head = [
 
 foreach ($eintraege as $eintrag) {
     $lernendeid = (int) $eintrag->get('lernendeid');
-    $lernende = core_user::get_user($lernendeid);
+    $lernende = user::get_user($lernendeid);
     $regulaer = api::get_regulaeres_ausbildungsende($lernendeid);
-    $person = (int) $eintrag->get('usermodified') > 0 ? core_user::get_user((int) $eintrag->get('usermodified')) : false;
+    $person = (int) $eintrag->get('usermodified') > 0 ? user::get_user((int) $eintrag->get('usermodified')) : false;
 
     $erfasst = userdate((int) $eintrag->get('timemodified'), $datum);
     if ($person !== false) {
@@ -82,18 +86,18 @@ foreach ($eintraege as $eintrag) {
 
     $aktionen = [
         html_writer::link(
-            new moodle_url('/local/berufsbildung/aufloesung_bearbeiten.php', ['lernendeid' => $lernendeid]),
+            new url('/local/berufsbildung/aufloesung_bearbeiten.php', ['lernendeid' => $lernendeid]),
             get_string('aufloesung:bearbeiten', 'local_berufsbildung')
         ),
         html_writer::link(
-            new moodle_url('/local/berufsbildung/aufloesung_aufheben.php', ['lernendeid' => $lernendeid]),
+            new url('/local/berufsbildung/aufloesung_aufheben.php', ['lernendeid' => $lernendeid]),
             get_string('aufloesung:aufheben', 'local_berufsbildung')
         ),
     ];
 
     $table->data[] = [
         $lernende !== false
-            ? html_writer::link(new moodle_url('/user/profile.php', ['id' => $lernendeid]), s(fullname($lernende)))
+            ? html_writer::link(new url('/user/profile.php', ['id' => $lernendeid]), s(fullname($lernende)))
             : '-',
         userdate((int) $eintrag->get('letzter_tag'), $datum),
         $regulaer !== null ? userdate($regulaer, $datum) : '-',

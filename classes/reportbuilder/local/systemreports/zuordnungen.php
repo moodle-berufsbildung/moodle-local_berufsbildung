@@ -26,17 +26,16 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\reportbuilder\local\systemreports;
 
-use context_system;
-use lang_string;
-use moodle_url;
-use pix_icon;
-use stdClass;
+use core\context;
+use core\lang_string;
+use core\url;
 use core_reportbuilder\local\entities\user;
 use core_reportbuilder\local\report\action;
 use core_reportbuilder\local\report\column;
 use core_reportbuilder\system_report;
 use local_berufsbildung\api;
 use local_berufsbildung\reportbuilder\local\entities\zuordnung;
+use stdClass;
 
 /**
  * Systemreport ueber alle Zuordnungen.
@@ -191,27 +190,27 @@ class zuordnungen extends system_report {
     protected function add_actions(): void {
         // Laufende Zuordnung: beenden.
         $this->add_action((new action(
-            new moodle_url('/local/berufsbildung/zuordnung_beenden.php', ['id' => ':id']),
-            new pix_icon('t/delete', '', 'core'),
+            new url('/local/berufsbildung/zuordnung_beenden.php', ['id' => ':id']),
+            new \core\output\pix_icon('t/delete', '', 'core'),
             [],
             false,
             new lang_string('zuordnung:beenden', 'local_berufsbildung')
         ))->add_callback(static function (stdClass $row): bool {
             return $row->gueltig_bis === null
-                && has_capability('local/berufsbildung:managezuordnung', context_system::instance());
+                && has_capability('local/berufsbildung:managezuordnung', context\system::instance());
         }));
 
         // Beendete Zuordnung: Enddatum bearbeiten oder leeren, um die
         // Zuordnung wieder laufend zu machen - dieselbe Seite wie oben.
         $this->add_action((new action(
-            new moodle_url('/local/berufsbildung/zuordnung_beenden.php', ['id' => ':id']),
-            new pix_icon('t/edit', '', 'core'),
+            new url('/local/berufsbildung/zuordnung_beenden.php', ['id' => ':id']),
+            new \core\output\pix_icon('t/edit', '', 'core'),
             [],
             false,
             new lang_string('zuordnung:bearbeiten', 'local_berufsbildung')
         ))->add_callback(static function (stdClass $row): bool {
             return $row->gueltig_bis !== null
-                && has_capability('local/berufsbildung:managezuordnung', context_system::instance());
+                && has_capability('local/berufsbildung:managezuordnung', context\system::instance());
         }));
 
         // Teilnahmeart der lernenden Person umstellen - je nach aktuellem
@@ -224,25 +223,25 @@ class zuordnungen extends system_report {
         ];
         foreach ($umstellungen as $art => $label) {
             $this->add_action((new action(
-                new moodle_url('/local/berufsbildung/teilnahmeart_setzen.php', ['userid' => ':lernendeid', 'art' => $art]),
-                new pix_icon('i/settings', '', 'core'),
+                new url('/local/berufsbildung/teilnahmeart_setzen.php', ['userid' => ':lernendeid', 'art' => $art]),
+                new \core\output\pix_icon('i/settings', '', 'core'),
                 [],
                 false,
                 new lang_string($label, 'local_berufsbildung')
             ))->add_callback(static function (stdClass $row) use ($art): bool {
                 return $row->teilnahmeart !== $art
-                    && has_capability('local/berufsbildung:managezuordnung', context_system::instance());
+                    && has_capability('local/berufsbildung:managezuordnung', context\system::instance());
             }));
         }
 
         $this->add_action((new action(
-            new moodle_url('/local/berufsbildung/zuordnung_loeschen.php', ['id' => ':id']),
-            new pix_icon('t/delete', '', 'core'),
+            new url('/local/berufsbildung/zuordnung_loeschen.php', ['id' => ':id']),
+            new \core\output\pix_icon('t/delete', '', 'core'),
             [],
             false,
             new lang_string('zuordnung:loeschen', 'local_berufsbildung')
         ))->add_callback(static function (): bool {
-            return has_capability('local/berufsbildung:managezuordnung', context_system::instance());
+            return has_capability('local/berufsbildung:managezuordnung', context\system::instance());
         }));
     }
 }

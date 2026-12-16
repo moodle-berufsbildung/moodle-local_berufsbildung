@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
+use core\context;
 use local_berufsbildung\persistent\block_fv;
 use PHPUnit\Framework\Attributes\CoversClass;
 
@@ -51,7 +51,7 @@ final class konto_bereinigung_service_test extends advanced_testcase {
         return $DB->record_exists('role_assignments', [
             'roleid' => (new fachvorgesetztenrolle_service())->rolle_id(),
             'userid' => $userid,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => 'local_berufsbildung',
         ]);
     }

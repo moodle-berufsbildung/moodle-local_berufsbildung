@@ -32,6 +32,10 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\output\html_writer;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\navigation\menuepunkt;
@@ -49,11 +53,11 @@ $collector = new collector();
 $quellen = $collector->get_stationen_quellen();
 if (!array_key_exists($quellekey, $quellen)) {
     // Etwa ein Lesezeichen auf ein inzwischen deinstalliertes Plugin.
-    redirect(new moodle_url('/local/berufsbildung/meine_lernenden.php'));
+    redirect(new url('/local/berufsbildung/meine_lernenden.php'));
 }
 
-$PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/berufsbildung/stationen.php', ['quelle' => $quellekey]));
+$PAGE->set_context(context\system::instance());
+$PAGE->set_url(new url('/local/berufsbildung/stationen.php', ['quelle' => $quellekey]));
 $titel = get_string('nav:meine_lernenden', 'local_berufsbildung');
 $PAGE->set_title($quellen[$quellekey] . ' – ' . $titel);
 $PAGE->set_heading($titel);
@@ -61,7 +65,7 @@ seitennavigation::markiere_hauptleiste(menuepunkt::MEINE_LERNENDEN);
 
 $namen = [];
 foreach (api::get_lernende_for($berufsbildnerid) as $lernendeid) {
-    $namen[$lernendeid] = fullname(core_user::get_user($lernendeid, '*', MUST_EXIST));
+    $namen[$lernendeid] = fullname(user::get_user($lernendeid, '*', MUST_EXIST));
 }
 core_collator::asort($namen);
 

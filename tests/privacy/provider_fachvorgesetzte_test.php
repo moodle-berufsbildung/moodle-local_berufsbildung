@@ -26,8 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\privacy;
 
-use context_system;
-use context_user;
+use core\context;
+use core\user;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
 use core_privacy\local\request\userlist;
@@ -87,7 +87,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         return $DB->record_exists('role_assignments', [
             'roleid' => (new fachvorgesetztenrolle_service())->rolle_id(),
             'userid' => $userid,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'component' => 'local_berufsbildung',
         ]);
     }
@@ -126,7 +126,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         $this->assertSame(0, (int) block_fv::get_record(['userid' => (int) $this->fv->id, 'blockid' => $this->blocka])
             ->get('usermodified'));
         $this->assertEquals(
-            [context_user::instance((int) $this->fv->id)->id],
+            [context\user::instance((int) $this->fv->id)->id],
             provider::get_contexts_for_userid((int) $this->fv->id)->get_contextids()
         );
     }
@@ -135,7 +135,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         $this->resetAfterTest();
         $this->lege_an();
 
-        $userlist = new userlist(context_user::instance((int) $this->fv->id), 'local_berufsbildung');
+        $userlist = new userlist(context\user::instance((int) $this->fv->id), 'local_berufsbildung');
         provider::get_users_in_context($userlist);
 
         $this->assertEquals([(int) $this->fv->id], $userlist->get_userids());
@@ -147,7 +147,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
 
         $this->export_all_data_for_user((int) $this->fv->id, 'local_berufsbildung');
 
-        $daten = writer::with_context(context_user::instance((int) $this->fv->id))
+        $daten = writer::with_context(context\user::instance((int) $this->fv->id))
             ->get_data([get_string('privacy:pfad_fachvorgesetzt', 'local_berufsbildung')]);
         $this->assertCount(2, $daten->abteilungen);
         $this->assertSame('A1', $daten->abteilungen[0]['nummer']);
@@ -159,7 +159,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         $this->resetAfterTest();
         $this->lege_an();
 
-        provider::delete_data_for_all_users_in_context(context_user::instance((int) $this->fv->id));
+        provider::delete_data_for_all_users_in_context(context\user::instance((int) $this->fv->id));
 
         $this->pruefe_entfernt();
     }
@@ -169,7 +169,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         $this->lege_an();
 
         provider::delete_data_for_user(new approved_contextlist(
-            \core_user::get_user((int) $this->fv->id, '*', MUST_EXIST),
+            user::get_user((int) $this->fv->id, '*', MUST_EXIST),
             'local_berufsbildung',
             provider::get_contexts_for_userid((int) $this->fv->id)->get_contextids()
         ));
@@ -182,7 +182,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         $this->lege_an();
 
         provider::delete_data_for_users(new approved_userlist(
-            context_user::instance((int) $this->fv->id),
+            context\user::instance((int) $this->fv->id),
             'local_berufsbildung',
             [(int) $this->fv->id]
         ));
@@ -207,7 +207,7 @@ final class provider_fachvorgesetzte_test extends \core_privacy\tests\provider_t
         $this->assertSame((int) $verwaltung->id, (int) $eintrag->get('usermodified'));
 
         provider::delete_data_for_user(new approved_contextlist(
-            \core_user::get_user((int) $verwaltung->id, '*', MUST_EXIST),
+            user::get_user((int) $verwaltung->id, '*', MUST_EXIST),
             'local_berufsbildung',
             provider::get_contexts_for_userid((int) $verwaltung->id)->get_contextids()
         ));

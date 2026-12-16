@@ -26,11 +26,14 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\service;
 
+use core\context;
+use core\exception\moodle_exception;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\event\aufloesung_aufgehoben;
 use local_berufsbildung\event\lehrvertrag_aufgeloest;
 use local_berufsbildung\persistent\aufloesung;
-use moodle_exception;
 
 /**
  * Eine Aufloesung ist ein vorgezogenes Lehrende: Ab dem Tag nach dem
@@ -177,7 +180,7 @@ class aufloesung_service {
         self::vergiss();
 
         lehrvertrag_aufgeloest::create([
-            'context' => \context_user::instance($lernendeid),
+            'context' => context\user::instance($lernendeid),
             'objectid' => (int) $datensatz->get('id'),
             'relateduserid' => $lernendeid,
             'other' => ['letzter_tag' => $letztertag, 'quelle' => $quelle],
@@ -207,7 +210,7 @@ class aufloesung_service {
         self::vergiss();
 
         aufloesung_aufgehoben::create([
-            'context' => \context_user::instance($lernendeid),
+            'context' => context\user::instance($lernendeid),
             'objectid' => $id,
             'relateduserid' => $lernendeid,
         ])->trigger();
@@ -297,15 +300,15 @@ class aufloesung_service {
      * @param int $erfasstvon
      */
     private function benachrichtige(aufloesung $datensatz, int $erfasstvon): void {
-        $empfaenger = get_users_by_capability(\context_system::instance(), self::CAPABILITY);
+        $empfaenger = get_users_by_capability(context\system::instance(), self::CAPABILITY);
         unset($empfaenger[$erfasstvon]);
         if (empty($empfaenger)) {
             return;
         }
 
-        $lernende = \core_user::get_user((int) $datensatz->get('lernendeid'));
-        $person = \core_user::get_user($erfasstvon);
-        $url = new \moodle_url('/local/berufsbildung/aufloesungen.php');
+        $lernende = user::get_user((int) $datensatz->get('lernendeid'));
+        $person = user::get_user($erfasstvon);
+        $url = new url('/local/berufsbildung/aufloesungen.php');
         $a = (object) [
             'lernende' => $lernende !== false ? fullname($lernende) : '-',
             'person' => $person !== false ? fullname($person) : '-',
@@ -317,7 +320,7 @@ class aufloesung_service {
             $nachricht = new \core\message\message();
             $nachricht->component = 'local_berufsbildung';
             $nachricht->name = self::NACHRICHT;
-            $nachricht->userfrom = \core_user::get_noreply_user();
+            $nachricht->userfrom = user::get_noreply_user();
             $nachricht->userto = $verwaltung;
             $nachricht->subject = get_string('aufloesung:nachricht_betreff', 'local_berufsbildung', $a);
             $nachricht->fullmessage = get_string('aufloesung:nachricht_text', 'local_berufsbildung', $a);

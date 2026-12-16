@@ -26,8 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\privacy;
 
-use context;
-use context_user;
+use core\context;
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
 use core_privacy\local\request\approved_userlist;
@@ -203,7 +202,7 @@ class provider implements
         global $DB;
 
         $context = $userlist->get_context();
-        if (!$context instanceof context_user) {
+        if (!$context instanceof context\user) {
             return;
         }
 
@@ -246,7 +245,7 @@ class provider implements
 
         $context = null;
         foreach ($contextlist->get_contexts() as $candidate) {
-            if ($candidate instanceof context_user && (int) $candidate->instanceid === $userid) {
+            if ($candidate instanceof context\user && (int) $candidate->instanceid === $userid) {
                 $context = $candidate;
                 break;
             }
@@ -528,7 +527,7 @@ class provider implements
      * @param context $context
      */
     public static function delete_data_for_all_users_in_context(context $context): void {
-        if (!$context instanceof context_user) {
+        if (!$context instanceof context\user) {
             return;
         }
         $userid = (int) $context->instanceid;
@@ -546,7 +545,7 @@ class provider implements
     public static function delete_data_for_user(approved_contextlist $contextlist): void {
         $userid = (int) $contextlist->get_user()->id;
         foreach ($contextlist->get_contexts() as $context) {
-            if ($context instanceof context_user && (int) $context->instanceid === $userid) {
+            if ($context instanceof context\user && (int) $context->instanceid === $userid) {
                 static::anonymisiere_bearbeitungsspuren($userid);
                 (new fachvorgesetzte_service())->entferne_person($userid);
                 static::zuordnung_loeschen_falls_account_geloescht($userid);
@@ -562,7 +561,7 @@ class provider implements
      * @param approved_userlist $userlist
      */
     public static function delete_data_for_users(approved_userlist $userlist): void {
-        if (!$userlist->get_context() instanceof context_user) {
+        if (!$userlist->get_context() instanceof context\user) {
             return;
         }
         foreach ($userlist->get_userids() as $userid) {

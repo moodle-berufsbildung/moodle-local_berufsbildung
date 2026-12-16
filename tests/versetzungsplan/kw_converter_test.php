@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\versetzungsplan;
 
 use advanced_testcase;
-use coding_exception;
+use core\exception\coding_exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**

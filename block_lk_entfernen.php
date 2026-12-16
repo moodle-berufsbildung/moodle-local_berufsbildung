@@ -24,17 +24,19 @@
 
 require_once(__DIR__ . '/../../config.php');
 
+use core\context;
+use core\url;
 use local_berufsbildung\persistent\block_lk;
 
 require_login();
-require_capability('local/berufsbildung:manageblocks', context_system::instance());
+require_capability('local/berufsbildung:manageblocks', context\system::instance());
 require_sesskey();
 
 $id = required_param('id', PARAM_INT);
 $blockid = required_param('blockid', PARAM_INT);
 
-$PAGE->set_context(context_system::instance());
-$PAGE->set_url(new moodle_url('/local/berufsbildung/block_lk_entfernen.php', ['id' => $id, 'blockid' => $blockid]));
+$PAGE->set_context(context\system::instance());
+$PAGE->set_url(new url('/local/berufsbildung/block_lk_entfernen.php', ['id' => $id, 'blockid' => $blockid]));
 
 $verknuepfung = new block_lk($id);
 if ((int) $verknuepfung->get('blockid') === $blockid) {
@@ -42,7 +44,7 @@ if ((int) $verknuepfung->get('blockid') === $blockid) {
 }
 
 redirect(
-    new moodle_url('/local/berufsbildung/block_kompetenzen.php', ['id' => $blockid]),
+    new url('/local/berufsbildung/block_kompetenzen.php', ['id' => $blockid]),
     get_string('blocklk:entfernt', 'local_berufsbildung'),
     null,
     \core\output\notification::NOTIFY_SUCCESS

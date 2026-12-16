@@ -27,8 +27,8 @@ declare(strict_types=1);
 namespace local_berufsbildung\nachweis;
 
 use advanced_testcase;
+use core\exception\moodle_exception;
 use local_berufsbildung\persistent\zuordnung;
-use moodle_exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\DataProvider;
 

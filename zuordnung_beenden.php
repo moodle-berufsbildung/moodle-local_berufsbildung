@@ -26,6 +26,10 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\context;
+use core\output\html_writer;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\datum;
 use local_berufsbildung\form\zuordnung_beenden_form;
@@ -33,20 +37,20 @@ use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\zuordnung;
 
 admin_externalpage_setup('local_berufsbildung_zuordnung');
-require_capability('local/berufsbildung:managezuordnung', context_system::instance());
+require_capability('local/berufsbildung:managezuordnung', context\system::instance());
 
 $id = required_param('id', PARAM_INT);
 $zuordnung = new zuordnung($id);
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/zuordnung_beenden.php', ['id' => $id]));
+$PAGE->set_url(new url('/local/berufsbildung/zuordnung_beenden.php', ['id' => $id]));
 $titel = get_string('zuordnung:beenden', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-zuordnungen');
-$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new moodle_url('/local/berufsbildung/zuordnung.php'));
+$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new url('/local/berufsbildung/zuordnung.php'));
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/zuordnung.php');
+$returnurl = new url('/local/berufsbildung/zuordnung.php');
 
 $form = new zuordnung_beenden_form(null, ['gueltig_von' => (int) $zuordnung->get('gueltig_von')]);
 // Ein date_selector mit optional => true erwartet 0 statt null fuer "kein Datum".
@@ -75,8 +79,8 @@ if ($data = $form->get_data()) {
 echo $OUTPUT->header();
 
 $beschreibung = (object) [
-    'lernende' => fullname(core_user::get_user((int) $zuordnung->get('lernendeid'))),
-    'berufsbildner' => fullname(core_user::get_user((int) $zuordnung->get('berufsbildnerid'))),
+    'lernende' => fullname(user::get_user((int) $zuordnung->get('lernendeid'))),
+    'berufsbildner' => fullname(user::get_user((int) $zuordnung->get('berufsbildnerid'))),
 ];
 echo html_writer::tag('p', get_string('zuordnung:beenden_beschreibung', 'local_berufsbildung', $beschreibung));
 

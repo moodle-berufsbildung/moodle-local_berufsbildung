@@ -27,11 +27,12 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use calendar_event;
+use core\exception\moodle_exception;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\nachweis\collector;
 use local_berufsbildung\nachweis\faelligkeit;
-use moodle_exception;
-use moodle_url;
 use stdClass;
 
 /**
@@ -262,7 +263,7 @@ class termin_service {
     private function soll_termine(int $lernendeid): array {
         global $CFG;
 
-        $lernende = \core_user::get_user($lernendeid);
+        $lernende = user::get_user($lernendeid);
         if (!$lernende || $lernende->deleted) {
             return [];
         }
@@ -442,9 +443,9 @@ class termin_service {
      *
      * @param int $eventid
      * @param int $userid Wer den Termin oeffnete
-     * @return moodle_url
+     * @return url
      */
-    public function veralteten_termin_bereinigen(int $eventid, int $userid): moodle_url {
+    public function veralteten_termin_bereinigen(int $eventid, int $userid): url {
         global $DB;
 
         $lernendeid = $DB->get_field(
@@ -460,8 +461,8 @@ class termin_service {
         }
 
         return $eigene
-            ? new moodle_url('/local/berufsbildung/meine_lehre.php')
-            : new moodle_url('/local/berufsbildung/meine_lernenden.php');
+            ? new url('/local/berufsbildung/meine_lehre.php')
+            : new url('/local/berufsbildung/meine_lernenden.php');
     }
 
     /**

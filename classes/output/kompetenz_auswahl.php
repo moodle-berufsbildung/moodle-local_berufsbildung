@@ -27,9 +27,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
+use core\url;
 use core_competency\competency;
 use local_berufsbildung\service\kompetenz_baum;
-use moodle_url;
 
 /**
  * Die Auswahl folgt dem Rahmen statt einer flachen Liste: Bereich,
@@ -69,14 +69,14 @@ class kompetenz_auswahl {
      *
      * @param array $baum Ergebnis von service\kompetenz_baum::baum(), ungefiltert
      * @param array $zugeordnet competencyid => beliebiger Wert, geprueft wird nur der Schluessel
-     * @param moodle_url $actionurl Ziel des Formulars
+     * @param url $actionurl Ziel des Formulars
      * @param int $blockid
      * @param string $suchbegriff Aktiver Filter, leer wenn keiner gesetzt ist
      */
     public static function render(
         array $baum,
         array $zugeordnet,
-        moodle_url $actionurl,
+        url $actionurl,
         int $blockid,
         string $suchbegriff = ''
     ): string {
@@ -178,7 +178,7 @@ class kompetenz_auswahl {
             ];
         }
 
-        $seite = new moodle_url('/local/berufsbildung/block_kompetenzen.php');
+        $seite = new url('/local/berufsbildung/block_kompetenzen.php');
 
         return $OUTPUT->render_from_template('local_berufsbildung/kompetenz_auswahl', [
             'action' => $actionurl->out(false),
@@ -187,7 +187,7 @@ class kompetenz_auswahl {
             'bereiche' => $bereiche,
             'hatbereiche' => !empty($bereiche),
             'sucheaction' => $seite->out(false),
-            'zuruecksetzenurl' => (new moodle_url($seite, ['id' => $blockid]))->out(false),
+            'zuruecksetzenurl' => (new url($seite, ['id' => $blockid]))->out(false),
             'suchbegriff' => $suchbegriff,
             'suchaktiv' => $suchaktiv,
             'suchelabel' => get_string('blocklk:suche', 'local_berufsbildung'),

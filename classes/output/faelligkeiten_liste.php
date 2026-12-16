@@ -26,7 +26,8 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\output;
 
-use html_writer;
+use core\output\html_writer;
+use core\url;
 
 /**
  * Eine nach Datum vorbereitete Liste von fälligen Aufgaben.
@@ -57,7 +58,7 @@ final class faelligkeiten_liste {
                 ? html_writer::tag('strong', s($zeile->name)) . html_writer::div(s($zeile->bezeichnung))
                 : html_writer::tag('strong', s($zeile->bezeichnung));
             $inhalt .= html_writer::link(
-                new \moodle_url($zeile->url),
+                new url($zeile->url),
                 $beschreibung . html_writer::div(
                     $status,
                     $zeile->ueberfaellig ? status_ton::text_ueberfaellig() . ' small' : 'text-muted small'

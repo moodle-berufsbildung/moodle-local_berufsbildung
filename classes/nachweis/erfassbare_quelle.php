@@ -26,7 +26,7 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\nachweis;
 
-use moodle_url;
+use core\url;
 
 /**
  * Zusaetzlich zu `provider` implementierbar von Quellen, bei denen die
@@ -44,9 +44,9 @@ interface erfassbare_quelle {
      * Identitaetspruefung uebernimmt, nicht der Provider selbst.
      *
      * @param int $lernendeid
-     * @return moodle_url|null
+     * @return url|null
      */
-    public function get_erfassen_url(int $lernendeid): ?moodle_url;
+    public function get_erfassen_url(int $lernendeid): ?url;
 
     /**
      * Beschriftung der Erfassen-Schaltflaeche. Muss die eigene Quelle

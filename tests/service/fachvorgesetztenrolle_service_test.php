@@ -27,7 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\service;
 
 use advanced_testcase;
-use context_system;
+use core\context;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -70,7 +70,7 @@ final class fachvorgesetztenrolle_service_test extends advanced_testcase {
 
         $wert = $DB->get_field('role_capabilities', 'permission', [
             'roleid' => $roleid,
-            'contextid' => context_system::instance()->id,
+            'contextid' => context\system::instance()->id,
             'capability' => $capability,
         ]);
 
@@ -106,7 +106,7 @@ final class fachvorgesetztenrolle_service_test extends advanced_testcase {
     public function test_observer_laeuft_nach_entzogener_capability(): void {
         $this->resetAfterTest();
         $roleid = $this->rolle();
-        $systemid = context_system::instance()->id;
+        $systemid = context\system::instance()->id;
         $this->assertNotContains(self::CAPABILITY, (new fachvorgesetztenrolle_service())->gemeldete_capabilities());
         assign_capability(self::CAPABILITY, CAP_ALLOW, $roleid, $systemid);
         set_role_contextlevels($roleid, []);
@@ -124,7 +124,7 @@ final class fachvorgesetztenrolle_service_test extends advanced_testcase {
     public function test_observer_stellt_gemeldete_capability_wieder_her(): void {
         $this->resetAfterTest();
         $roleid = $this->rolle();
-        $systemid = context_system::instance()->id;
+        $systemid = context\system::instance()->id;
         $gemeldet = array_values(array_filter(
             (new fachvorgesetztenrolle_service())->gemeldete_capabilities(),
             static fn(string $capability): bool => (bool) get_capability_info($capability)

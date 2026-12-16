@@ -27,6 +27,10 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\versetzungsplan;
 
+use core\context;
+use core\exception\moodle_exception;
+use core\url;
+use core\user;
 use core_text;
 use local_berufsbildung\api;
 use local_berufsbildung\persistent\block;
@@ -349,7 +353,7 @@ class import_service {
      * @param int $importid ID der wartenden Lieferung
      * @param int $entschiedenvon userid der freigebenden Person
      * @return array Ergebnis wie verarbeiten()
-     * @throws \moodle_exception wenn die Lieferung nicht (mehr) auf Freigabe wartet
+     * @throws moodle_exception wenn die Lieferung nicht (mehr) auf Freigabe wartet
      */
     public function freigeben(int $importid, int $entschiedenvon): array {
         global $DB;
@@ -362,7 +366,7 @@ class import_service {
             $this->entscheide($wartend, 'freigegeben', $entschiedenvon);
             $ergebnis = $this->verarbeiten($csvinhalt, (string) $wartend->get('quelle'), $entschiedenvon, false, true);
             if ($ergebnis['status'] === 'fehlgeschlagen') {
-                throw new \moodle_exception(
+                throw new moodle_exception(
                     'planfreigabe:fehlgeschlagen',
                     'local_berufsbildung',
                     '',
@@ -384,7 +388,7 @@ class import_service {
      *
      * @param int $importid ID der wartenden Lieferung
      * @param int $entschiedenvon userid der verwerfenden Person
-     * @throws \moodle_exception wenn die Lieferung nicht (mehr) auf Freigabe wartet
+     * @throws moodle_exception wenn die Lieferung nicht (mehr) auf Freigabe wartet
      */
     public function verwerfen(int $importid, int $entschiedenvon): void {
         $this->entscheide($this->wartende_lieferung($importid), 'verworfen', $entschiedenvon);
@@ -644,13 +648,13 @@ class import_service {
      *
      * @param int $importid
      * @return plan_import
-     * @throws \moodle_exception wenn sie nicht (mehr) auf Freigabe wartet,
+     * @throws moodle_exception wenn sie nicht (mehr) auf Freigabe wartet,
      *  etwa weil eine andere Person schneller entschieden hat
      */
     private function wartende_lieferung(int $importid): plan_import {
         $wartend = plan_import::get_record(['id' => $importid, 'status' => 'zur_freigabe']);
         if ($wartend === false) {
-            throw new \moodle_exception('planfreigabe:nicht_mehr_offen', 'local_berufsbildung');
+            throw new moodle_exception('planfreigabe:nicht_mehr_offen', 'local_berufsbildung');
         }
 
         return $wartend;
@@ -731,13 +735,13 @@ class import_service {
     private function benachrichtige_freigabe(plan_import $wartend, int $ausgefuehrtvon, int $personenvorher): void {
         // Site-Admins haben jede Capability, tauchen in
         // get_users_by_capability() aber nur mit passender Rolle auf.
-        $empfaenger = get_users_by_capability(\context_system::instance(), self::CAPABILITY_FREIGABE);
+        $empfaenger = get_users_by_capability(context\system::instance(), self::CAPABILITY_FREIGABE);
         foreach (get_admins() as $admin) {
             $empfaenger[(int) $admin->id] = $admin;
         }
         unset($empfaenger[$ausgefuehrtvon]);
 
-        $url = new \moodle_url('/local/berufsbildung/plan_freigabe.php');
+        $url = new url('/local/berufsbildung/plan_freigabe.php');
         $a = (object) [
             'personen' => (int) $wartend->get('personen_verarbeitet'),
             'vorher' => $personenvorher,
@@ -750,7 +754,7 @@ class import_service {
             $nachricht = new \core\message\message();
             $nachricht->component = 'local_berufsbildung';
             $nachricht->name = self::NACHRICHT_FREIGABE;
-            $nachricht->userfrom = \core_user::get_noreply_user();
+            $nachricht->userfrom = user::get_noreply_user();
             $nachricht->userto = $person;
             $nachricht->subject = get_string('planfreigabe:nachricht_betreff', 'local_berufsbildung');
             $nachricht->fullmessage = get_string('planfreigabe:nachricht_text', 'local_berufsbildung', $a);

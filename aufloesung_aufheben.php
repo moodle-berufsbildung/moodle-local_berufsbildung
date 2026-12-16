@@ -25,6 +25,8 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\service\aufloesung_service;
@@ -34,13 +36,13 @@ admin_externalpage_setup('local_berufsbildung_aufloesung');
 $lernendeid = required_param('lernendeid', PARAM_INT);
 $bestaetigt = optional_param('bestaetigt', 0, PARAM_BOOL);
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/aufloesung_aufheben.php', ['lernendeid' => $lernendeid]));
+$PAGE->set_url(new url('/local/berufsbildung/aufloesung_aufheben.php', ['lernendeid' => $lernendeid]));
 $titel = get_string('aufloesung:aufheben', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-aufloesung');
 
-$returnurl = new moodle_url('/local/berufsbildung/aufloesungen.php');
+$returnurl = new url('/local/berufsbildung/aufloesungen.php');
 $bestehend = api::get_aufloesung($lernendeid);
 if ($bestehend === null) {
     redirect($returnurl);
@@ -56,7 +58,7 @@ if ($bestaetigt && confirm_sesskey()) {
     );
 }
 
-$person = core_user::get_user($lernendeid);
+$person = user::get_user($lernendeid);
 $regulaer = api::get_regulaeres_ausbildungsende($lernendeid);
 $datum = get_string('strftimedate', 'langconfig');
 
@@ -67,7 +69,7 @@ echo $OUTPUT->confirm(
         'letzter_tag' => userdate($bestehend->letzter_tag, $datum),
         'regulaer' => $regulaer !== null ? userdate($regulaer, $datum) : '-',
     ]),
-    new moodle_url($PAGE->url, ['bestaetigt' => 1, 'sesskey' => sesskey()]),
+    new url($PAGE->url, ['bestaetigt' => 1, 'sesskey' => sesskey()]),
     $returnurl
 );
 echo $OUTPUT->footer();

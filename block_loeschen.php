@@ -25,6 +25,8 @@
 require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
+use core\output\single_button;
+use core\url;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\persistent\block;
 use local_berufsbildung\service\block_loesch_service;
@@ -34,18 +36,18 @@ admin_externalpage_setup('local_berufsbildung_bloecke');
 $id = required_param('id', PARAM_INT);
 $bestaetigt = optional_param('bestaetigt', 0, PARAM_BOOL);
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/block_loeschen.php', ['id' => $id]));
+$PAGE->set_url(new url('/local/berufsbildung/block_loeschen.php', ['id' => $id]));
 $titel = get_string('block:loeschen', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-ausbildungsbloecke');
 $PAGE->navbar->add(
     get_string('bloecke:uebersicht', 'local_berufsbildung'),
-    new moodle_url('/local/berufsbildung/bloecke.php')
+    new url('/local/berufsbildung/bloecke.php')
 );
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/bloecke.php');
+$returnurl = new url('/local/berufsbildung/bloecke.php');
 $block = block::get_record(['id' => $id]);
 if (!$block) {
     // Schon geloescht, etwa durch einen zweiten Klick.
@@ -89,7 +91,7 @@ echo $OUTPUT->header();
 echo $OUTPUT->confirm(
     $frage,
     new single_button(
-        new moodle_url('/local/berufsbildung/block_loeschen.php', ['id' => $id, 'bestaetigt' => 1, 'sesskey' => sesskey()]),
+        new url('/local/berufsbildung/block_loeschen.php', ['id' => $id, 'bestaetigt' => 1, 'sesskey' => sesskey()]),
         get_string('delete'),
         'post'
     ),

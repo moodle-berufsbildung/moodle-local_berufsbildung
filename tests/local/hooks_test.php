@@ -26,6 +26,9 @@ declare(strict_types=1);
 
 namespace local_berufsbildung\local;
 
+use core\exception\coding_exception;
+use core\exception\moodle_exception;
+use core\url;
 use local_berufsbildung\dashboard\teil;
 use local_berufsbildung\hilfe\abschnitt;
 use local_berufsbildung\hilfe\sammlung;
@@ -67,7 +70,7 @@ require_once(__DIR__ . '/../fixtures/collector_test_provider.php');
 #[CoversClass(fachvorgesetztenrechte_sammeln::class)]
 final class hooks_test extends \advanced_testcase {
     public function test_komponente_muss_gueltig_sein(): void {
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         (new hilfe_sammeln())->hinzufuegen('keine Komponente', static fn(): array => []);
     }
 
@@ -100,7 +103,7 @@ final class hooks_test extends \advanced_testcase {
         $this->setUser($this->getDataGenerator()->create_user());
         $this->redirectHook(hilfe_sammeln::class, static function (hilfe_sammeln $hook): void {
             $hook->hinzufuegen('local_kaputt', static function (): array {
-                throw new \moodle_exception('kaputt');
+                throw new moodle_exception('kaputt');
             });
             $hook->hinzufuegen('local_testhilfe', static fn(): array => [
                 new abschnitt(abschnitt::LERNENDE, 'testhilfe-erste', 'Erste', 'local_berufsbildung/hilfe/meine_lehre'),
@@ -118,10 +121,10 @@ final class hooks_test extends \advanced_testcase {
 
     public function test_menuepunkte_ohne_den_scheiternden_beitrag(): void {
         $this->resetAfterTest();
-        $punkt = new menuepunkt(menuepunkt::MEINE_LEHRE, 'Test', new \moodle_url('/'), 'testpunkt');
+        $punkt = new menuepunkt(menuepunkt::MEINE_LEHRE, 'Test', new url('/'), 'testpunkt');
         $this->redirectHook(menuepunkte_sammeln::class, static function (menuepunkte_sammeln $hook) use ($punkt): void {
             $hook->hinzufuegen('local_kaputt', static function (): array {
-                throw new \moodle_exception('kaputt');
+                throw new moodle_exception('kaputt');
             });
             $hook->hinzufuegen('local_testmenue', static fn(): array => [$punkt, 'kein menuepunkt']);
         });

@@ -25,6 +25,7 @@
 namespace local_berufsbildung\output;
 
 use advanced_testcase;
+use core\url;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -71,7 +72,7 @@ final class seitenkopf_test extends advanced_testcase {
         $ohne = $this->getDataGenerator()->create_user();
 
         $html = seitenkopf::render((int) $ohne->id, [
-            'zurueck' => [new \core\url('/local/berufsbildung/meine_lehre.php'), 'Alle Berichte'],
+            'zurueck' => [new url('/local/berufsbildung/meine_lehre.php'), 'Alle Berichte'],
             'titel' => 'Bericht <1>',
             'angaben' => [
                 kopfangaben::angabe(kopfangaben::ZEITRAUM, '1. August 2026 – 31. Januar 2027'),

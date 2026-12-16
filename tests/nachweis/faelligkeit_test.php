@@ -27,6 +27,7 @@ declare(strict_types=1);
 namespace local_berufsbildung\nachweis;
 
 use advanced_testcase;
+use core\exception\coding_exception;
 use PHPUnit\Framework\Attributes\CoversClass;
 
 /**
@@ -157,7 +158,7 @@ final class faelligkeit_test extends advanced_testcase {
         $this->assertFalse($zustaendige->im_kalender_von(true));
         $this->assertTrue($zustaendige->im_kalender_von(false));
 
-        $this->expectException(\coding_exception::class);
+        $this->expectException(coding_exception::class);
         new faelligkeit('test', 'Test', time(), 'https://example.com', null, true, 'beide');
     }
 

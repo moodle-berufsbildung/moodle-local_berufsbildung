@@ -27,23 +27,27 @@ require_once(__DIR__ . '/../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 require_once($CFG->dirroot . '/cohort/lib.php');
 
+use core\context;
+use core\exception\moodle_exception;
+use core\url;
+use core\user;
 use local_berufsbildung\api;
 use local_berufsbildung\form\zuordnung_form;
 use local_berufsbildung\output\hilfe_link;
 use local_berufsbildung\service\kohorten_resolver;
 
 admin_externalpage_setup('local_berufsbildung_zuordnung');
-require_capability('local/berufsbildung:managezuordnung', context_system::instance());
+require_capability('local/berufsbildung:managezuordnung', context\system::instance());
 
-$PAGE->set_url(new moodle_url('/local/berufsbildung/zuordnung_anlegen.php'));
+$PAGE->set_url(new url('/local/berufsbildung/zuordnung_anlegen.php'));
 $titel = get_string('zuordnung:anlegen', 'local_berufsbildung');
 $PAGE->set_title($titel);
 $PAGE->set_heading($titel);
 hilfe_link::fuer_seite('berufsbildung-zuordnungen');
-$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new moodle_url('/local/berufsbildung/zuordnung.php'));
+$PAGE->navbar->add(get_string('zuordnung:uebersicht', 'local_berufsbildung'), new url('/local/berufsbildung/zuordnung.php'));
 $PAGE->navbar->add($titel);
 
-$returnurl = new moodle_url('/local/berufsbildung/zuordnung.php');
+$returnurl = new url('/local/berufsbildung/zuordnung.php');
 
 $cohorts = [];
 foreach (cohort_get_all_cohorts(0, 0)['cohorts'] as $cohort) {
@@ -82,7 +86,7 @@ if ($data = $form->get_data()) {
             $angelegt++;
         } catch (moodle_exception $e) {
             \core\notification::warning(get_string('zuordnung:nicht_angelegt', 'local_berufsbildung', (object) [
-                'name' => fullname(core_user::get_user((int) $lernendeid)),
+                'name' => fullname(user::get_user((int) $lernendeid)),
                 'grund' => $e->getMessage(),
             ]));
         }
