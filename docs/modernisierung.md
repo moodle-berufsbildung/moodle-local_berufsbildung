@@ -256,9 +256,9 @@ auch in eigenen Berichten nutzbar sind. Pro Liste entscheiden; kein Muss.
 4. ~~**M1** Hooks: zuerst local_berufsbildung 3.0.0, dann die vier anderen.~~
    Umgesetzt am 14.12.2026.
 5. ~~**Plugin-eigene Punkte** (siehe deren Pläne), vor allem der Umbau von
-   local_uekkn.~~ Erledigt am 16.12.2026. Offen bleiben bewusst Schritt 3
-   von R2 in local_bildungsbericht (bei der nächsten inhaltlichen Änderung)
-   und B1 im Block (frühestens nach einem Semester im Betrieb).
+   local_uekkn.~~ Erledigt am 16.12.2026. Offen bleibt bewusst Schritt 3
+   von R2 in local_bildungsbericht (bei der nächsten inhaltlichen Änderung).
+   B1 im Block (Reife stabil) erledigt am 16.12.2026 (1.0.0).
 6. ~~**M4** Uhr, je Plugin.~~ Erledigt am 16.12.2026.
 7. ~~**M5** Klassennamen, je Plugin in einem eigenen Commit.~~ Erledigt am
    16.12.2026.
