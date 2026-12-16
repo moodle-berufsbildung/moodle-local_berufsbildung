@@ -87,6 +87,26 @@ final class alterung_service_test extends advanced_testcase {
         $this->assertSame((int) $import->get('id'), (int) $service->veralteter_import($grenze + 1)->get('id'));
     }
 
+    /**
+     * Ohne Stichtag gilt die Uhr von Moodle: zehn Tage nach dem Import noch
+     * aktuell, eine Sekunde spaeter veraltet.
+     */
+    public function test_ohne_stichtag_gilt_die_uhr(): void {
+        $this->resetAfterTest();
+        set_config('versetzungsplan_alterung_tage', 10, 'local_berufsbildung');
+        $uhr = $this->mock_clock_with_frozen();
+
+        $import = $this->importiere('2027-W15');
+        $service = new alterung_service();
+        $this->assertSame($uhr->time(), (int) $import->get('zeitpunkt'));
+
+        $uhr->bump(10 * DAYSECS);
+        $this->assertNull($service->veralteter_import());
+
+        $uhr->bump();
+        $this->assertSame((int) $import->get('id'), (int) $service->veralteter_import()->get('id'));
+    }
+
     public function test_ausgeschaltet_meldet_nichts(): void {
         $this->resetAfterTest();
         $sink = $this->redirectMessages();

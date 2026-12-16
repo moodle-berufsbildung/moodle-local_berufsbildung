@@ -106,7 +106,7 @@ class kohorten_sync_service {
         $entfernt = array_diff($getracktelernendeids, $aktuellemitglieder);
 
         $erzeugt = 0;
-        $jetzt = time();
+        $jetzt = \core\di::get(\core\clock::class)->time();
         $rolle = (string) $link->get('rolle');
         foreach ($neu as $lernendeid) {
             $lernendeid = (int) $lernendeid;

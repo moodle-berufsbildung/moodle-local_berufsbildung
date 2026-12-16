@@ -384,7 +384,7 @@ if (empty($eintraege)) {
         // Ohne die Nachweise einer Quelle mit Stationen: ein freigegebener
         // Bildungsbericht steht in deren Zeitleiste und ist keine Taetigkeit.
         $nachweise = array_values(array_filter(
-            $collector->get_nachweise($berufsbildnerid, $lernendeid, 0, time()),
+            $collector->get_nachweise($berufsbildnerid, $lernendeid, 0, \core\di::get(\core\clock::class)->time()),
             static fn ($nachweis): bool => !isset($stationen[$nachweis->quellekey])
         ));
         $taetigkeiten = nachweis_liste::render(

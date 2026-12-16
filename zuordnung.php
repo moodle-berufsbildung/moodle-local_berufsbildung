@@ -44,7 +44,7 @@ $filter = [
 ];
 $seite = optional_param('page', 0, PARAM_INT);
 
-$jetzt = time();
+$jetzt = \core\di::get(\core\clock::class)->time();
 $context = context_system::instance();
 $uebersicht = new zuordnung_uebersicht(
     new zuordnung_uebersicht_service($jetzt),

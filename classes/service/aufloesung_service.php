@@ -265,7 +265,7 @@ class aufloesung_service {
      * @return int Anzahl geloeschter Aufloesungen
      */
     public function bereinigen(?int $stichtag = null): int {
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
         $retentionmonate = min(120, max(1, (int) (get_config('local_berufsbildung', 'retention_monate') ?: 12)));
 
         $anzahl = 0;

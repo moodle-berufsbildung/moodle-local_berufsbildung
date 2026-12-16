@@ -152,7 +152,7 @@ final class faelligkeit {
      * @return bool
      */
     public function ist_ueberfaellig(?int $jetzt = null): bool {
-        return ($jetzt ?? time()) >= self::ueberfaellig_ab($this->datum);
+        return ($jetzt ?? \core\di::get(\core\clock::class)->time()) >= self::ueberfaellig_ab($this->datum);
     }
 
     /**

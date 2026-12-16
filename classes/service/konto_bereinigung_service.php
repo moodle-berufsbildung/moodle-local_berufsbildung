@@ -119,7 +119,7 @@ class konto_bereinigung_service {
                      OR EXISTS (SELECT 1 FROM {local_berufsbildung_aufloesung} al WHERE al.lernendeid = u.id)
                      OR EXISTS (SELECT 1 FROM {local_berufsbildung_teilnahmeprofil} t WHERE t.userid = u.id)
                      OR EXISTS (SELECT 1 FROM {local_berufsbildung_block_fv} f WHERE f.userid = u.id))",
-            ['jetzt' => time()]
+            ['jetzt' => \core\di::get(\core\clock::class)->time()]
         );
 
         foreach ($userids as $userid) {

@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.3.0] — 2026-12-16
+
+### Geändert
+
+- **Zeit über `\core\clock`** (Modernisierung M4): API, Fälligkeiten, Zuordnungen, Auflösungen, Aufbewahrung, Rollen- und Kohortenabgleich sowie Import, Alterung und Verlauf des Versetzungsplans lesen die Zeit über die Uhr von Moodle statt über `time()`. Neue Tests mit angehaltener Uhr für Überfälligkeit, Alterung des Versetzungsplans und anstehende Löschungen. Für die Bedienung ändert sich nichts.
+
 ## [3.2.0] — 2026-12-15
 
 ### Neu

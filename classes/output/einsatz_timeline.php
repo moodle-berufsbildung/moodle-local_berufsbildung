@@ -91,7 +91,7 @@ class einsatz_timeline {
             return '';
         }
 
-        $jetzt ??= time();
+        $jetzt ??= \core\di::get(\core\clock::class)->time();
         ksort($semestergrenzen);
 
         // Die Gruppen entstehen in der Reihenfolge, in der die Einsaetze

@@ -275,6 +275,24 @@ final class zuordnung_retention_service_test extends advanced_testcase {
     }
 
     /**
+     * Ohne Stichtag gilt die Uhr von Moodle: eine Sekunde vor dem
+     * Aufbewahrungsende angekuendigt, ab dem Aufbewahrungsende faellig.
+     */
+    public function test_anstehende_loeschungen_ohne_stichtag_gilt_die_uhr(): void {
+        $this->resetAfterTest();
+
+        $lernendeid = $this->lege_lernende_mit_zuordnung_an('2022');
+        $ende = api::get_aufbewahrungsende($lernendeid);
+        $uhr = $this->mock_clock_with_frozen($ende - 1);
+        $service = new zuordnung_retention_service();
+
+        $this->assertFalse($service->anstehende_loeschungen()[0]['faellig']);
+
+        $uhr->bump();
+        $this->assertTrue($service->anstehende_loeschungen()[0]['faellig']);
+    }
+
+    /**
      * Eine Aufbewahrungspflicht zaehlt, wenn sie am Aufbewahrungsende gilt -
      * auch wenn sie erst nach dem Stichtag beginnt. Endet sie vorher, wird
      * trotzdem geloescht.

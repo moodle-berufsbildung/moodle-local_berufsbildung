@@ -89,6 +89,21 @@ final class faelligkeit_test extends advanced_testcase {
     }
 
     /**
+     * Ohne Zeitpunkt gilt die Uhr von Moodle: am letzten Tag der Frist noch
+     * nicht ueberfaellig, eine Sekunde nach Mitternacht schon.
+     */
+    public function test_ohne_zeitpunkt_gilt_die_uhr(): void {
+        $this->resetAfterTest();
+        $frist = $this->am('14:30:00');
+        $uhr = $this->mock_clock_with_frozen($this->am('23:59:59'));
+
+        $this->assertFalse($this->faelligkeit($frist)->ist_ueberfaellig());
+
+        $uhr->bump();
+        $this->assertTrue($this->faelligkeit($frist)->ist_ueberfaellig());
+    }
+
+    /**
      * Im Kalender stehen Faelligkeiten am Ende ihres Tages, oder des
      * abweichenden Kalenderdatums.
      */

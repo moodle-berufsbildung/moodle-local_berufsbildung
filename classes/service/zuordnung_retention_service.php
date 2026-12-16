@@ -89,7 +89,7 @@ class zuordnung_retention_service {
     public function anstehende_loeschungen(?int $stichtag = null): array {
         global $DB;
 
-        $stichtag ??= time();
+        $stichtag ??= \core\di::get(\core\clock::class)->time();
         $vorschaubis = $stichtag + self::VORSCHAU_TAGE * DAYSECS;
 
         $anstehend = [];
