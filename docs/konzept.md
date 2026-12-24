@@ -571,13 +571,13 @@ public function get_nachweise(int $abrufendeid, int $lernendeid, int $von, int $
 
 Nachweise sieht heute nur die lernende Person selbst und, wer für sie zuständig ist. Der Stichtag der Berechtigung lässt sich mitgeben, damit ein abgeschlossener Bericht auch nach dem Ende der Zuordnung lesbar bleibt (Architekturregel 3).
 
-**Offen, nicht umgesetzt:** Eine Capability `local/berufsbildung:viewallnachweise` (System), mit der die Ausbildungsleitung die Nachweise aller Lernenden sieht, ohne selbst zugeordnet zu sein. Sie erweitert den Zugriff auf Leistungsdaten deutlich; vor einer Umsetzung ist zu klären, wer diese Sicht wofür braucht.
+**Entschieden am 24.12.2026, wird nicht umgesetzt:** Eine Capability `local/berufsbildung:viewallnachweise` (System), mit der die Ausbildungsleitung die Nachweise aller Lernenden an einem Ort sieht, ohne selbst zugeordnet zu sein. Die `viewall`-Rechte der einzelnen Plugins reichen; eine gemeinsame Sicht würde den Zugriff auf Leistungsdaten ohne Bedarf erweitern.
 
 ### Übersichtsseite
 
 Die Nachweise der eigenen Lernenden stehen auf „Meine Lernenden" (`meine_lernenden.php`), je Person in der aufklappbaren Kachel, und je Quelle mit Stationen als eigener Reiter (`stationen.php`). Der Berufsbildner braucht dafür keine Kurseinschreibung; die Berechtigung kommt aus der Zuordnung.
 
-**Offen, nicht umgesetzt:** Die ursprünglich geplante eigene Seite `nachweise.php` mit allen Nachweisen je Person, nach Datum sortiert und nach Quelle filterbar. Sie hängt an der Entscheidung zu `viewallnachweise` oben; für die eigenen Lernenden deckt „Meine Lernenden" den Zweck ab.
+**Wird nicht umgesetzt:** Die ursprünglich geplante eigene Seite `nachweise.php` mit allen Nachweisen je Person, nach Datum sortiert und nach Quelle filterbar. Sie entfällt mit `viewallnachweise` oben; für die eigenen Lernenden deckt „Meine Lernenden" den Zweck ab.
 
 Das ist die dritte eigenständige Verwendung des Basis-Plugins und ein guter Beleg dafür, dass die Trennung trägt.
 
