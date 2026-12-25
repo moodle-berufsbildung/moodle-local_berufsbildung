@@ -54,6 +54,7 @@ class konto_bereinigung_service {
         'local_berufsbildung_aufbewahrung',
         'local_berufsbildung_aufloesung',
         'local_berufsbildung_teilnahmeprofil',
+        'local_berufsbildung_loeschwarnung',
     ];
 
     /**
@@ -92,6 +93,8 @@ class konto_bereinigung_service {
         if ($email !== null && $email !== '') {
             (new import_service())->verwerfe_lieferungen_mit_mailadresse($email);
         }
+        // Wem eine Loeschung gemeldet wurde, ist nur dazu da, nicht zweimal zu warnen.
+        $DB->delete_records('local_berufsbildung_loeschwarnung', ['empfaengerid' => $userid]);
         foreach (self::TABELLEN_MIT_BEARBEITUNG as $tabelle) {
             $DB->set_field($tabelle, 'usermodified', 0, ['usermodified' => $userid]);
         }

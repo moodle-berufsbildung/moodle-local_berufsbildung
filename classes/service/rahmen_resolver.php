@@ -85,7 +85,9 @@ class rahmen_resolver {
      * @return string[]
      */
     public function alle_codes(string $konfiguration): array {
-        return array_keys($this->parse($konfiguration));
+        // PHP macht aus einem rein numerischen Code wie '86911' einen
+        // Integer-Schluessel; zugesagt sind Strings.
+        return array_map('strval', array_keys($this->parse($konfiguration)));
     }
 
     /**

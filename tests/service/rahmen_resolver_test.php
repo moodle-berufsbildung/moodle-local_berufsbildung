@@ -80,6 +80,10 @@ final class rahmen_resolver_test extends advanced_testcase {
         $this->assertSame(['AU_EFZ', 'PM_EFZ'], $resolver->alle_codes($konfiguration));
     }
 
+    public function test_alle_codes_liefert_auch_numerische_codes_als_string(): void {
+        $this->assertSame(['86911', 'AU_EFZ'], (new rahmen_resolver())->alle_codes("86911=au-2022\nAU_EFZ=au-2022"));
+    }
+
     public function test_alle_codes_bei_leerer_konfiguration_liefert_leeres_array(): void {
         $resolver = new rahmen_resolver();
 

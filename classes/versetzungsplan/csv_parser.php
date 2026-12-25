@@ -137,7 +137,9 @@ class csv_parser {
             $zeilennummer = $index + 2; // Zeile 1 ist die Kopfzeile.
             $werte = str_getcsv($roh, ';', '"', '\\');
 
-            $email = trim((string) ($werte[$spaltenindex['email']] ?? ''));
+            // Klein wie beim Zuordnen der Konten (import_service): sonst gaelten zwei
+            // Schreibweisen als zwei Personen, und Ueberschneidungen blieben unbemerkt.
+            $email = trim(mb_strtolower((string) ($werte[$spaltenindex['email']] ?? '')));
             $block = trim((string) ($werte[$spaltenindex['block']] ?? ''));
             $bemerkung = isset($spaltenindex['bemerkung']) ? trim((string) ($werte[$spaltenindex['bemerkung']] ?? '')) : '';
 

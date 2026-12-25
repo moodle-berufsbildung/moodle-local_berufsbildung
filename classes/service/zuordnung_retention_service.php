@@ -30,6 +30,7 @@ use local_berufsbildung\api;
 use local_berufsbildung\navigation\sichtbarkeit;
 use local_berufsbildung\persistent\aufbewahrung;
 use local_berufsbildung\persistent\einsatz_aenderung;
+use local_berufsbildung\persistent\loeschwarnung;
 use local_berufsbildung\persistent\teilnahmeprofil;
 use local_berufsbildung\persistent\zuordnung;
 
@@ -121,10 +122,45 @@ class zuordnung_retention_service {
     }
 
     /**
+     * Ab wann die Daten dieser Person tatsaechlich geloescht werden: das
+     * Ende der Aufbewahrungsfrist oder, wenn dann eine Aufbewahrungspflicht
+     * gilt, der Moment nach deren Ende. Ist die Frist schon abgelaufen,
+     * zaehlt eine heute geltende Aufbewahrungspflicht.
+     *
+     * @param int $lernendeid
+     * @return int|null Timestamp, auch in der Vergangenheit; null, wenn die
+     *         Aufbewahrungspflicht unbefristet ist oder Beruf und Jahrgang fehlen
+     */
+    public function loeschtermin(int $lernendeid): ?int {
+        $ablauf = api::get_aufbewahrungsende($lernendeid);
+        if ($ablauf === null) {
+            return null;
+        }
+
+        $beginn = max($ablauf, \core\di::get(\core\clock::class)->time());
+        $termin = $beginn;
+        // Nach Beginn sortiert genuegt ein Durchgang: Ein Vermerk, der erst
+        // nach dem Termin beginnt, haelt die Loeschung nicht mehr auf.
+        foreach (aufbewahrung::get_records(['lernendeid' => $lernendeid], 'gueltig_von') as $vermerk) {
+            if ((int) $vermerk->get('gueltig_von') > $termin) {
+                break;
+            }
+            $bis = $vermerk->get('gueltig_bis');
+            if ($bis === null) {
+                return null;
+            }
+            $termin = max($termin, (int) $bis + 1);
+        }
+
+        return $termin === $beginn ? $ablauf : $termin;
+    }
+
+    /**
      * Loescht alle Zuordnungen dieser Person, unabhaengig von gueltig_bis,
      * sowie bereits abgelaufene Aufbewahrungsvermerke (deren Grund entfaellt
-     * mit den Daten, auf die sie sich bezogen), Teilnahmeprofil, Termine und
-     * das Aenderungsprotokoll ihrer Einsaetze.
+     * mit den Daten, auf die sie sich bezogen), Teilnahmeprofil, Termine, die
+     * Vorwarnungen vor der Loeschung und das Aenderungsprotokoll ihrer
+     * Einsaetze.
      *
      * @param int $lernendeid
      * @return int Anzahl geloeschter Zuordnungen
@@ -143,6 +179,9 @@ class zuordnung_retention_service {
         }
         foreach (teilnahmeprofil::get_records(['userid' => $lernendeid]) as $profil) {
             $profil->delete();
+        }
+        foreach (loeschwarnung::get_records(['lernendeid' => $lernendeid]) as $warnung) {
+            $warnung->delete();
         }
         // Anders als die Einsaetze selbst kein Ausbildungsnachweis, nur die
         // Spur, was die Importe geaendert haben.

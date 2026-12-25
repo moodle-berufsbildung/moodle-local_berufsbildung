@@ -39,6 +39,7 @@ use local_berufsbildung\output\einsatz_karte;
 use local_berufsbildung\output\einsatz_timeline;
 use local_berufsbildung\output\faelligkeiten_liste;
 use local_berufsbildung\output\hilfe_link;
+use local_berufsbildung\output\knopf;
 use local_berufsbildung\output\kompetenzraster;
 use local_berufsbildung\output\nachweis_liste;
 use local_berufsbildung\output\naechster_schritt;
@@ -164,6 +165,12 @@ if ($stand !== null) {
     }
 
     echo html_writer::end_tag('div');
+
+    // Alle fertigen Dokumente der Lehre an einem Ort, siehe dossier.php.
+    echo html_writer::div(knopf::neben(
+        new url('/local/berufsbildung/dossier.php'),
+        get_string('dossier:titel', 'local_berufsbildung')
+    ), 'local-berufsbildung-herokarte-aktionen');
 
     if (!$istbeendet) {
         // Direktlinks zum Erfassen, pro registrierter Quelle, die eine

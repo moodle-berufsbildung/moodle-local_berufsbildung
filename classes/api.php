@@ -423,20 +423,30 @@ class api {
         }
 
         $startmonat = get_config('local_berufsbildung', 'startmonat');
-        $lehrdauerstandard = get_config('local_berufsbildung', 'lehrdauer_semester');
         $startmonat = min(12, max(1, $startmonat !== false ? (int) $startmonat : 8));
-        $lehrdauerstandard = min(8, max(1, $lehrdauerstandard !== false ? (int) $lehrdauerstandard : 8));
-
-        $berufdauerkonfiguration = get_config('local_berufsbildung', 'beruf_dauer');
-        $berufdauerkonfiguration = $berufdauerkonfiguration !== false ? (string) $berufdauerkonfiguration : '';
-        $lehrdauer = (new lehrdauer_resolver())->loese_auf((string) $beruf, $berufdauerkonfiguration, $lehrdauerstandard);
 
         return [
             'beruf' => (string) $beruf,
             'jahrgang' => $jahrgang,
             'startmonat' => $startmonat,
-            'lehrdauer' => $lehrdauer,
+            'lehrdauer' => self::get_lehrdauer_semester((string) $beruf),
         ];
+    }
+
+    /**
+     * Lehrdauer eines Berufs in Semestern: die Abweichung aus der
+     * Einstellung "beruf_dauer", sonst die allgemeine Lehrdauer. Haengt nur
+     * an der Einstellung, deshalb ohne Stichtag.
+     *
+     * @param string $beruf Beruf-Code, z. B. 'AU_EFZ'
+     * @return int 1 bis 8
+     */
+    public static function get_lehrdauer_semester(string $beruf): int {
+        $standard = get_config('local_berufsbildung', 'lehrdauer_semester');
+        $standard = min(8, max(1, $standard !== false ? (int) $standard : 8));
+        $jeberuf = get_config('local_berufsbildung', 'beruf_dauer');
+
+        return (new lehrdauer_resolver())->loese_auf($beruf, $jeberuf !== false ? (string) $jeberuf : '', $standard);
     }
 
     /**

@@ -1,0 +1,79 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_berufsbildung/dossier
+
+    Das Gesamtdossier einer Person (dossier.php): Einleitung, Hinweise, der
+    Download als ZIP und die Dokumente je Bereich.
+
+    Context variables required for this template:
+    * einleitung - string, Klartext
+    * hinweise - fertige Hinweise (output\hinweis), HTML
+    * hasdateien - bool, ob es etwas herunterzuladen gibt
+    * zipurl - string
+    * bereiche - Liste mit titel und dokumente (bezeichnung, stand, hinweis, url, aktion)
+    * leer - bool
+
+    Example context (json):
+    {
+        "einleitung": "Dein Dossier enthält deine fertigen Dokumente als PDF.",
+        "hinweise": [],
+        "hasdateien": true,
+        "zipurl": "#",
+        "bereiche": [
+            {
+                "titel": "Bildungsberichte",
+                "dokumente": [
+                    {"bezeichnung": "1. Semester", "stand": "Stand 31.01.27", "hinweis": "", "url": "", "aktion": ""},
+                    {"bezeichnung": "2. Semester", "stand": "", "hinweis": "Noch kein PDF.", "url": "#", "aktion": "Öffnen"}
+                ]
+            }
+        ],
+        "leer": false
+    }
+}}
+<div class="local-berufsbildung-dossier">
+    <p>{{einleitung}}</p>
+    {{#hinweise}}
+        <div class="mb-3">{{{.}}}</div>
+    {{/hinweise}}
+    {{#hasdateien}}
+        <p class="mb-4"><a class="btn btn-primary" href="{{zipurl}}">{{#str}} dossier:herunterladen, local_berufsbildung {{/str}}</a></p>
+    {{/hasdateien}}
+    {{#bereiche}}
+        <section class="card mb-3">
+            <div class="card-body">
+                <h2 class="h5">{{titel}}</h2>
+                <ul class="list-unstyled mb-0">
+                    {{#dokumente}}
+                        <li class="d-flex flex-wrap justify-content-between align-items-center gap-2 py-2">
+                            <div>
+                                <div>{{bezeichnung}}</div>
+                                {{#stand}}<div class="small text-muted">{{stand}}</div>{{/stand}}
+                                {{#hinweis}}<div class="small text-warning-emphasis">{{hinweis}}</div>{{/hinweis}}
+                            </div>
+                            {{#url}}<a class="btn btn-outline-primary btn-sm" href="{{url}}">{{aktion}}</a>{{/url}}
+                        </li>
+                    {{/dokumente}}
+                </ul>
+            </div>
+        </section>
+    {{/bereiche}}
+    {{#leer}}
+        <p class="text-muted local-berufsbildung-leer">{{#str}} dossier:keine_dokumente, local_berufsbildung {{/str}}</p>
+    {{/leer}}
+</div>

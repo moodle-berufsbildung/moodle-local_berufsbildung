@@ -56,4 +56,12 @@ $messageproviders = [
             'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
         ],
     ],
+    // Die Aufbewahrungsfrist laeuft ab, siehe service\loeschwarnung_service.
+    // Auch per E-Mail: nach Lehrabschluss oeffnet kaum jemand noch Moodle.
+    'loeschwarnung' => [
+        'defaults' => [
+            'popup' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+            'email' => MESSAGE_PERMITTED + MESSAGE_DEFAULT_ENABLED,
+        ],
+    ],
 ];

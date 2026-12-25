@@ -207,6 +207,14 @@ if ($hassiteconfig) {
         PARAM_INT
     ));
 
+    $settings->add(new admin_setting_configtext(
+        'local_berufsbildung/loeschwarnung_tage',
+        new lang_string('settings:loeschwarnung_tage', 'local_berufsbildung'),
+        new lang_string('settings:loeschwarnung_tage_desc', 'local_berufsbildung'),
+        '30',
+        PARAM_INT
+    ));
+
     // Ausgeschaltet entfernt der naechste Lauf von task\sync_termine alle
     // Termine wieder, siehe service\termin_service.
     $settings->add(new admin_setting_configcheckbox(

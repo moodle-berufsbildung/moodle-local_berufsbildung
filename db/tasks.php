@@ -100,4 +100,15 @@ $tasks = [
         'dayofweek' => '0',
         'disabled' => 0,
     ],
+    // Vor dem Ablauf der Aufbewahrungsfrist, je Person und Termin einmal.
+    [
+        'classname' => 'local_berufsbildung\task\warne_vor_loeschung',
+        'blocking' => 0,
+        'minute' => 'R',
+        'hour' => '6',
+        'day' => '*',
+        'month' => '*',
+        'dayofweek' => '*',
+        'disabled' => 0,
+    ],
 ];

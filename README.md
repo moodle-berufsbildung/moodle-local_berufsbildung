@@ -191,7 +191,7 @@ Wie bei den Menüpunkten liefert das Plugin nur, was die angemeldete Person öff
 
 ## Geplante Aufgaben
 
-Fünf geplante Aufgaben (*Website-Administration ▸ Server ▸ Geplante Aufgaben*):
+Die wichtigsten geplanten Aufgaben (*Website-Administration ▸ Server ▸ Geplante Aufgaben*):
 
 | Task | Wann | Was |
 |---|---|---|
@@ -199,6 +199,7 @@ Fünf geplante Aufgaben (*Website-Administration ▸ Server ▸ Geplante Aufgabe
 | `task\sync_role_assignments` | stündlich, Minute zufällig | gleicht die Rollen *Berufsbildner/in* und *Ausbildungsplanung* mit den Zuordnungen ab |
 | `task\sync_termine` | stündlich, Minute zufällig | gleicht die Fälligkeiten aller Quellen mit den Terminen im Moodle-Kalender ab |
 | `task\pruefe_planalterung` | täglich 06:xx | meldet einen veralteten Versetzungsplan den Site-Admins, wenn *Alterung den Site-Admins melden* eingeschaltet ist |
+| `task\warne_vor_loeschung` | täglich 06:xx | meldet der lernenden Person und den zuletzt zuständigen Berufsbildner/innen, dass die Aufbewahrungsfrist abläuft, mit Link zum Dossier (*Vorwarnung vor der Löschung*, Standard 30 Tage) |
 | `task\zuordnung_retention` | sonntags 03:30 | löscht Zuordnungen nach Ablauf der Aufbewahrungsfrist |
 
 ## Öffentliche API
@@ -241,6 +242,8 @@ api::termine_nachfuehren(int $lernendeid): void
 Alle Stichtag-Parameter akzeptieren `null` für "jetzt" — nie stillschweigend annehmen. Nach einer Auflösung des Lehrvertrags rechnen `get_ausbildungsende()`, `get_ausbildungsstand()`, `get_ausbildungsphase()` und `get_semester_grenzen()` mit dem letzten Tag des Lehrverhältnisses; `get_regulaeres_ausbildungsende()` liefert das Ende ohne Auflösung. Die vollständige Liste mit Beschreibungen steht in [classes/api.php](classes/api.php).
 
 **Nachweisquellen.** Ein aufsetzendes Plugin meldet sich über den Hook `hook\nachweisquellen_sammeln` an, mit einem Objekt, das `\local_berufsbildung\nachweis\provider` umsetzt. Optionale Interfaces im selben Namespace erweitern eine Quelle: `erfassbare_quelle`, `quelle_mit_hinweis`, `quelle_mit_faelligkeiten`, `quelle_mit_zusammenfassung`, `quelle_mit_ausstehenden`, `quelle_mit_zustaendigen_aktion`, `quelle_mit_schnellaktion` und `quelle_mit_dokumentation` (vollständige Einträge mit Texten und Bildern, `collector::get_dokumentation()`). `nachweis\collector` prüft die Zuständigkeit, bevor er eine Quelle fragt (Architekturregel 7). Angemeldet sind heute `local_lerndokumentation`, `local_uekkn` und `local_bildungsbericht`. Alle Erweiterungspunkte und der Übergang von den alten `lib.php`-Callbacks (bis 4.0) stehen in [docs/konzept.md](https://github.com/moodle-berufsbildung/moodle-local_berufsbildung/blob/main/docs/konzept.md), Abschnitt 6.
+
+**Gesamtdossier.** Fertige Dokumente meldet ein aufsetzendes Plugin über den Hook `hook\dossier_sammeln` an, mit einer Closure `function(int $lernendeid): dossier\dokument[]`. Es liefert nur, was die angemeldete Person dort auch einzeln öffnen darf: `dokument::vorhanden()` mit der abgelegten Datei, `dokument::fehlt()` mit dem Grund, wenn es zu einem fertigen Dokument noch kein PDF gibt. `dossier.php` prüft davor die Zuständigkeit (heute oder am Lehrende). Scheitert eine Closure, nennt die Seite den Bereich als fehlend.
 
 ## Datenschutz und Aufbewahrung
 

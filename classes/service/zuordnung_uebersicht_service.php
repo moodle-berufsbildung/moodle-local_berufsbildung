@@ -208,7 +208,7 @@ final class zuordnung_uebersicht_service {
 
         $extern = array_flip($this->uek_externe());
         $ohne = [];
-        foreach ($this->personen_mit_lehrdaten() as $userid) {
+        foreach (self::personen_mit_lehrdaten() as $userid) {
             if (isset($zugeordnet[$userid]) || isset($extern[$userid])) {
                 continue;
             }
@@ -274,7 +274,7 @@ final class zuordnung_uebersicht_service {
      *
      * @return int[] userids
      */
-    private function personen_mit_lehrdaten(): array {
+    public static function personen_mit_lehrdaten(): array {
         global $DB;
 
         $feldberuf = get_config('local_berufsbildung', 'profilefield_beruf') ?: 'beruf';

@@ -61,6 +61,19 @@ final class einrichtung_pruefung_test extends advanced_testcase {
     }
 
     /**
+     * Ein rein numerischer Code mit Rahmen, aber ohne Block, bricht die
+     * Pruefung nicht ab.
+     */
+    public function test_numerischer_beruf_ohne_block(): void {
+        $this->resetAfterTest();
+        set_config('beruf_rahmen_mapping', '86911=au-2022', 'local_berufsbildung');
+        set_config('beruf_wahlpflicht_hk', '', 'local_berufsbildung');
+        $this->rahmen('au-2022');
+
+        $this->assertContains('keine_bloecke', $this->codes((new einrichtung_pruefung())->pruefe())['86911']);
+    }
+
+    /**
      * Ein vollstaendig eingerichteter Beruf hat keine Befunde.
      */
     public function test_vollstaendig_eingerichtet(): void {

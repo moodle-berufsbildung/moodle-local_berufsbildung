@@ -128,6 +128,14 @@ class provider implements
             'usermodified' => 'privacy:metadata:teilnahmeprofil:usermodified',
         ], 'privacy:metadata:teilnahmeprofil');
 
+        $collection->add_database_table('local_berufsbildung_loeschwarnung', [
+            'lernendeid' => 'privacy:metadata:loeschwarnung:lernendeid',
+            'empfaengerid' => 'privacy:metadata:loeschwarnung:empfaengerid',
+            'loeschung_ab' => 'privacy:metadata:loeschwarnung:loeschung_ab',
+            'gesendet_am' => 'privacy:metadata:loeschwarnung:gesendet_am',
+            'usermodified' => 'privacy:metadata:loeschwarnung:usermodified',
+        ], 'privacy:metadata:loeschwarnung');
+
         $collection->add_database_table('local_berufsbildung_block', [
             'usermodified' => 'privacy:metadata:block:usermodified',
         ], 'privacy:metadata:block');
@@ -178,6 +186,8 @@ class provider implements
                      OR EXISTS (SELECT 1 FROM {event} ev WHERE ev.component = :komponente AND ev.instance = :uid10)
                      OR EXISTS (SELECT 1 FROM {local_berufsbildung_einsatz_aenderung} ea WHERE ea.userid = :uid12)
                      OR EXISTS (SELECT 1 FROM {local_berufsbildung_block_fv} fv WHERE fv.userid = :uid13)
+                     OR EXISTS (SELECT 1 FROM {local_berufsbildung_loeschwarnung} lw
+                                 WHERE lw.lernendeid = :uid15 OR lw.empfaengerid = :uid16)
                      OR {$bearbeitet}
                    )";
 
@@ -187,6 +197,7 @@ class provider implements
             'uid1' => $userid, 'uid2' => $userid, 'uid3' => $userid, 'uid4' => $userid, 'uid5' => $userid,
             'uid6' => $userid, 'uid7' => $userid, 'uid8' => $userid, 'uid9' => $userid, 'uid10' => $userid,
             'uid11' => $userid, 'uid12' => $userid, 'uid13' => $userid, 'uid14' => $userid,
+            'uid15' => $userid, 'uid16' => $userid,
             'komponente' => termin_service::KOMPONENTE,
         ] + $bearbeitetparams);
 
@@ -226,6 +237,8 @@ class provider implements
             || $DB->record_exists('event', ['component' => termin_service::KOMPONENTE, 'instance' => $userid])
             || $DB->record_exists('local_berufsbildung_einsatz_aenderung', ['userid' => $userid])
             || $DB->record_exists('local_berufsbildung_block_fv', ['userid' => $userid])
+            || $DB->record_exists('local_berufsbildung_loeschwarnung', ['lernendeid' => $userid])
+            || $DB->record_exists('local_berufsbildung_loeschwarnung', ['empfaengerid' => $userid])
             || self::hat_bearbeitet($userid);
 
         if ($hasdata) {
@@ -394,6 +407,24 @@ class provider implements
                     'teilnahmeart' => $profil->art,
                     'geaendert_am' => transform::datetime((int) $profil->timemodified),
                 ]
+            );
+        }
+
+        $warnungen = array_values($DB->get_records_select(
+            'local_berufsbildung_loeschwarnung',
+            'lernendeid = :uid1 OR empfaengerid = :uid2',
+            ['uid1' => $userid, 'uid2' => $userid],
+            'gesendet_am ASC, id ASC'
+        ));
+        if (!empty($warnungen)) {
+            writer::with_context($context)->export_data(
+                [get_string('privacy:pfad_loeschwarnungen', 'local_berufsbildung')],
+                (object) ['mitteilungen' => array_map(static fn ($w): array => [
+                    'lernende' => transform::user((int) $w->lernendeid),
+                    'empfaenger' => transform::user((int) $w->empfaengerid),
+                    'loeschung_ab' => transform::datetime((int) $w->loeschung_ab),
+                    'gesendet_am' => transform::datetime((int) $w->gesendet_am),
+                ], $warnungen)]
             );
         }
 

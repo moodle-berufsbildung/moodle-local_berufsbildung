@@ -1,5 +1,28 @@
 # Changelog
 
+## [3.6.0] — 2026-12-25
+
+### Neu
+
+- **Dossier**: Eine Seite mit allen fertigen Dokumenten einer Person aus Lerndokumentation, Bildungsbericht und üK, herunterladbar als ein ZIP. Erreichbar für Lernende über *Meine Lehre*, für zuständige Berufsbildner/innen über *Meine Lernenden*. Jedes Plugin liefert nur, was die Person dort auch einzeln öffnen darf; fehlt ein PDF, steht dort weshalb. Das ZIP entsteht auf Abruf und wird nirgends gespeichert, jeder Download steht im Log.
+- **Vorwarnung vor der Löschung**: 30 Tage vor dem Ablauf der Aufbewahrungsfrist erhalten die lernende Person und die zuletzt zuständigen Berufsbildner/innen eine Mitteilung mit Datum und Link zum Dossier. Der Vorlauf ist einstellbar, 0 schaltet sie aus. Bei einer befristeten Aufbewahrungspflicht zählt deren Ende, bei einer unbefristeten entfällt die Mitteilung.
+- Für aufsetzende Plugins: Hook `hook\dossier_sammeln` mit `dossier\dokument`.
+
+### Datenschutz
+
+- Neue Tabelle `local_berufsbildung_loeschwarnung`: wem welche Löschung gemeldet wurde. Sie steht im Datenexport und verschwindet mit den Daten der lernenden Person.
+
+## [3.5.0] — 2026-12-25
+
+### Neu
+
+- `api::get_lehrdauer_semester()`: Lehrdauer eines Berufs in Semestern, für die aufsetzenden Plugins.
+
+### Behoben
+
+- **Ausbildungsblöcke mit rein numerischem Berufscode**: Hatte ein Beruf wie «86911» einen Kompetenzrahmen, aber noch keinen Block, brach die Seite mit einem Fehler ab.
+- **Versetzungsplan, Mailadresse in zwei Schreibweisen**: Überschneidende Einsätze derselben Person werden auch erkannt, wenn ihre Mailadresse in der Datei einmal gross und einmal klein geschrieben ist.
+
 ## [3.4.0] — 2026-12-16
 
 ### Geändert

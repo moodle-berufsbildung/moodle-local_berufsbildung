@@ -460,6 +460,9 @@ if (empty($eintraege)) {
         echo html_writer::div(html_writer::link(
             $profilurl,
             get_string('meine_lernenden:profil_oeffnen', 'local_berufsbildung')
+        ) . ' · ' . html_writer::link(
+            new url('/local/berufsbildung/dossier.php', ['userid' => $lernendeid]),
+            get_string('dossier:titel', 'local_berufsbildung')
         ), 'mt-3');
 
         // Die Teilnahmeart wird hier nicht umgestellt: sie ist Stammdatum

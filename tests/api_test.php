@@ -517,6 +517,19 @@ final class api_test extends advanced_testcase {
         $this->assertSame(7, api::get_ausbildungsstand((int) $lernende->id, $waehrendsemester7)->semester);
     }
 
+    public function test_get_lehrdauer_semester(): void {
+        $this->resetAfterTest();
+        set_config('lehrdauer_semester', '6', 'local_berufsbildung');
+        set_config('beruf_dauer', 'AU_EFZ=8', 'local_berufsbildung');
+
+        $this->assertSame(8, api::get_lehrdauer_semester('AU_EFZ'));
+        $this->assertSame(6, api::get_lehrdauer_semester('PM_EFZ'));
+
+        // Ausserhalb von 1 bis 8 gilt die Grenze.
+        set_config('lehrdauer_semester', '12', 'local_berufsbildung');
+        $this->assertSame(8, api::get_lehrdauer_semester('PM_EFZ'));
+    }
+
     public function test_get_kompetenzrahmen_for_beruf_konfigurierter_beruf(): void {
         $this->resetAfterTest();
         set_config('beruf_rahmen_mapping', "AU_EFZ=au-2022\nPM_EFZ=pm-2022", 'local_berufsbildung');
